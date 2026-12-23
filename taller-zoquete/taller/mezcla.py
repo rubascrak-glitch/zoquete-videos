@@ -1,0 +1,93 @@
+# Mezcla: voz/*.wav + musica/<ep>.mp3 + sfx/ (kit CC0) -> mezcla.wav y tiempos.json.  python3 mezcla.py <episodio>
+import sys,re,json,glob,os,importlib.util as iu,numpy as np,soundfile as sf,librosa
+from scipy.signal import butter,sosfilt,resample_poly
+from scipy.ndimage import uniform_filter1d as U
+DIR=sys.argv[1].rstrip('/');EP=os.path.basename(DIR);H=os.path.dirname(os.path.abspath(__file__));SR=48000;NE=int(EP[:2])
+sp=iu.spec_from_file_location('g',DIR+'/guion.py');G=iu.module_from_spec(sp);sp.loader.exec_module(G);L=G.L
+rng=np.random.default_rng(NE)
+def filt(x,f,ty):return sosfilt(butter(2,f,ty,fs=SR,output='sos'),x)
+def pausas(a,mx=.13):
+    a=a.astype(float);e=U(abs(a),720);on=e>.012*max(1,abs(a).max()/.5);i=np.flatnonzero(on);a=a[max(0,i[0]-400):i[-1]+1600];on=on[max(0,i[0]-400):i[-1]+1600]
+    ed=np.flatnonzero(np.diff(np.r_[0,(~on).astype(int),0]));o=[];p=0;R=[];n=0;K=int(mx*SR)
+    for x,y in zip(ed[::2],ed[1::2]):
+        if x<2000 or y>len(a)-3000 or y-x<SR*.045:continue
+        if y-x>K:
+            c=x+K//2;d=y-K//2;s=a[p:c].copy();s[-200:]*=np.linspace(1,0,200);o.append(s);n+=len(s);R.append((n-K//2,n+K//2));p=d
+        else:R.append((n+x-p,n+y-p))
+    o.append(a[p:]);return np.concatenate(o),R
+t=0;tl=[];V=[]
+for i,(who,tx,_,gap,*cap) in enumerate(L):
+    a,r=sf.read(f'{DIR}/voz/{i:02d}.wav');a=librosa.resample(a,orig_sr=r,target_sr=SR)
+    if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
+    a,ru=pausas(a,.12 if who=='N' else .15)
+    a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
+    if who=='Z':a=a+.25*filt(a,[110,260],'band')
+    rm=np.sqrt(U(a**2,960))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
+    a=a/np.sqrt((a[abs(a)>.02]**2).mean())*.15;a=np.tanh(a*1.4)/1.4
+    d=len(a)/SR;w=tx.split();c=np.array([len(re.sub(r'\W','',x))+1.6+(1.5 if re.search(r'[.,:!?]$',x) else 0) for x in w],float);e=np.concatenate([[0],np.cumsum(c)/c.sum()*d])
+    pw=[j for j,x in enumerate(w[:-1]) if re.search(r'[.,:!?]$',x)]
+    if pw and ru:                                              # casa cada signo con la pausa real mas cercana
+        cut=[(0,0,0)];last=0
+        for j in pw:
+            z=[(abs((p+q)/2/SR-e[j+1]),p/SR,q/SR) for p,q in ru if p/SR>last+.08]
+            if z and min(z)[0]<.45:_,p,q=min(z);cut.append((j+1,p,q));last=q
+        cut.append((len(w),d,d))
+        for A,B in zip(cut,cut[1:]):
+            c2=c[A[0]:B[0]];e[A[0]:B[0]]=A[2]+np.r_[0,np.cumsum(c2)[:-1]]/c2.sum()*(B[1]-A[2])
+    tl.append(dict(who=who,text=tx,t0=round(t,3),t1=round(t+d,3),end=round(t+d+gap,3),words=[dict(w=x,t=round(t+e[j],3)) for j,x in enumerate(cap[0].split() if cap else w)]))
+    V.append((t,a));t+=d+gap
+D=t;N=int(D*SR)+SR;v=np.zeros(N);s=np.zeros(N)
+for a0,a in V:i=int(a0*SR);v[i:i+len(a)]+=a
+# --- efectos
+J={x['id']:x for x in json.load(open(H+'/sfx/sounds.json'))['sounds']} if os.path.exists(H+'/sfx/sounds.json') else {}
+F={os.path.basename(p)[:-4]:p for p in glob.glob(H+'/sfx/**/*.wav',recursive=True)};C={}
+def kit(n):
+    if n not in C:
+        a,_=sf.read(F[n]);a=a.mean(1) if a.ndim>1 else a;C[n]=(a/abs(a).max(),J[n]['sync']['at'])
+    return C[n]
+tt=lambda d:np.arange(int(d*SR))/SR
+def viento():x=tt(1.4);return filt(rng.standard_normal(len(x)),[250,1100],'band')*np.sin(np.pi*x/1.4)*(1+.4*np.sin(9*x))
+def grillo():x=tt(.5);return np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*24*x)>.1)*np.sin(np.pi*x/.5)
+SY=dict(wind=viento,crick=grillo)
+M=dict(pop='pop-small-in pop-medium-bubble pop-medium-in pop-small-bubble pop-large-in pop-large-bubble',whoosh='whoosh-fast-medium swish-hard zip-in-medium whoosh-fast-hard swipe-fast-firm swish-medium zip-in-hard',
+ thud='impact-heavy-firm impact-deep-hard impact-heavy-hard boom-hit-medium impact-deep-firm',boing='move-spring move-bounce notification-failure-wobble transform-stretch',ding='tone-ding-high notification-success-pluck tone-ding-mid shimmer-short-bright notification-success-bubble',
+ tromb='notification-failure-fall notification-failure-deflate',crack='impact-medium-hard click-snap-firm',scratch='mechanical-ratchet-heavy zip-out-hard',splash='props-splash',freeze='shimmer-medium-sparkle',hit='impact-medium-firm',
+ magic='shimmer-medium-bright appear-materialise notification-success-sparkle shimmer-short-sparkle',clac='mechanical-latch-heavy mechanical-lock-light',bonk='foley-wood-touch',rise='transform-grow transform-inflate transform-fill',drill='mechanical-ratchet-light')
+M={k:x.split() for k,x in M.items()};cnt={k:NE+j for j,k in enumerate(M)}
+def pon(n,at,g):
+    if n in SY:a,y=SY[n](),0
+    elif n in F:a,y=kit(n)
+    else:
+        q=M[n][cnt[n]%len(M[n])];cnt[n]+=1;a,y=kit(q)
+        if n=='bonk':b,yb=kit('impact-light-hard');z=np.zeros(max(len(a),len(b))+SR//4);z[:len(a)]+=a;o=int((y-yb)*SR);o=max(0,o);z[o:o+len(b)]+=.6*b;a=z
+    i=int((at-y)*SR)
+    if i<0:a=a[-i:];i=0
+    a=a[:max(0,N-i)];s[i:i+len(a)]+=a*g
+def q(i,w=None):
+    if w is None:return tl[i]['t0']
+    if w=='fin':return tl[i]['t1']
+    if isinstance(w,int):return tl[i]['words'][w]['t']
+    return next(x['t'] for x in tl[i]['words'] if w in x['w'].lower())
+for i,x in enumerate(tl):
+    if x['who']=='Z':pon('whoosh',x['t0'],.4);pon('foley-wood-touch',x['t0']+.05,.4)
+    elif i:pon('whoosh',x['t0'],.26)
+for c in G.SFX:
+    n,i,w,off,g=c[:5]
+    for r in range(c[5] if len(c)>5 else 1):pon(n,q(i,w)+off+r*(c[6] if len(c)>6 else 0),g)
+if hasattr(G,'CTA'):                                          # cierre y aviso a mitad de video
+    k=len(tl)-1;tl[k]['cta']=1;pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,'suscr')+.05,.8);pon('notification-success-ding-ding',q(k,'suscr')+.12,.4)
+    pon('impact-heavy-firm',.06,.55)                        # golpe inicial
+    c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2.2];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
+    pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
+# --- musica
+m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),duration=D+1);m=np.pad(m,(0,max(0,N-len(m))))[:N]
+lv=np.sqrt(U(m**2,SR))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],'band') # hueco para la voz
+g=np.ones(N)
+for x,dx,y,dy in G.CALLA:g[int((q(*x)+dx)*SR):int((q(*y)+dy)*SR)]=.12
+e=U(abs(v),7200);g*=1-.5*np.clip(e/.05,0,1);g=U(g,2400);m*=g
+pan=np.roll(m,int(.012*SR));v*=1.5;s*=.68;m*=.8
+o=np.stack([v+m+s,v+.75*m+.25*pan+s],1)[:int(D*SR)];o=np.tanh(o*1.1);o/=abs(o).max()/.95;o[-960:]*=np.linspace(1,0,960)[:,None]
+sf.write(DIR+'/mezcla.wav',o,SR);bo=[float(np.sqrt((v[int(k*SR/30):int((k+1)*SR/30)+1]**2).mean())) for k in range(int(D*30)+2)];mb=np.percentile(bo,93);bo=[round(min(1,x/mb),2) for x in bo]
+json.dump(dict(D=D,aviso=locals().get('aviso',-1),boca=bo,lines=tl),open(DIR+'/tiempos.json','w'),ensure_ascii=False,indent=1)
+r=lambda x:round(20*np.log10(np.sqrt((x**2).mean())),1);print(EP,'dur',round(D,2),'voz',r(v),'musica',r(m),'sfx',r(s));
+if '-v' in sys.argv:[print(i,x['who'],x['t0'],x['t1'],' '.join(f"{y['w']}@{y['t']-x['t0']:.2f}" for y in x['words'])) for i,x in enumerate(tl)]
