@@ -28,7 +28,7 @@ function actua(i,t,p){const [b,k]=golpe(i,t),h=t>L[i].t1,s=Math.sin(t*5);if(p.ar
  return {...p,arms:1,armL:up?[-120,-60+40*Math.sin(t*26)]:lado?[-110-20*b,60-190*b]:[-90,120+20*s],armR:up?[120,-60-40*Math.sin(t*26)]:!lado?[120+20*b,50-190*b]:[90,120-20*s],brow:(p.brow||0)-8*b}}
 let FONDO=0;
 function close(i,t,o){const q=L[i],a=t-q.t0,e=P(t,q.t0-.04,.42),[sx,sy]=shake(t,o.sh||0),[b]=golpe(i,t),f=o.f(a),ri=f.mouth==='laugh'?Math.abs(Math.sin(t*15)):0;
- const z=(o.z||1.72)*.86*(1+(o.push||0)*a),sal=e<1?Math.pow(1-e,2)*1500-120*Math.sin(e*3.14):0,sq=e<1?1+.22*Math.cos(e*9)*(1-e):1+.055*b-.05*ri;
+ const m=q.words.find(x=>x.t-q.t0>.75&&q.t1-x.t>.25),z=(o.z||1.72)*.86*(1+(o.push||0)*a)*(m?1+.13*el(P(t,m.t-.04,.4)):1),sal=e<1?Math.pow(1-e,2)*1500-120*Math.sin(e*3.14):0,sq=e<1?1+.22*Math.cos(e*9)*(1-e):1+.055*b-.05*ri;
  FONDO=1;const pre=i?sceneAt(q.t0-.09):rays(540,960,o.c1,o.c2,t);FONDO=0;
  const lineas=[...Array(22)].map((_,j)=>{const g=j/22*6.283+Math.floor(t*12)*.13,r0=760+90*Math.sin(j*7+Math.floor(t*12)),w=.035;return `<path d="M${540+Math.cos(g)*r0} ${1000+Math.sin(g)*r0}L${540+Math.cos(g-w)*1500} ${1000+Math.sin(g-w)*1500}L${540+Math.cos(g+w)*1500} ${1000+Math.sin(g+w)*1500}z"/>`}).join('');
  return `<g filter="url(#desen)">${G(cam(540,960,1.12+.05*a),pre)}</g><rect x="-300" y="-300" width="1700" height="2500" fill="${o.c1}" opacity=".5"/><g fill="#fff" opacity=".5">${lineas}</g>`+(o.under||'')
@@ -37,8 +37,8 @@ function close(i,t,o){const q=L[i],a=t-q.t0,e=P(t,q.t0-.04,.42),[sx,sy]=shake(t,
 // Zoquete pequeno dentro de la escena: pies en (x,y)
 const mini=(x,y,s,t,o={})=>{const j=o.salta?Math.abs(Math.sin(t*o.salta)):0,sq=1-.12*(o.salta?1-j:0)+.02*Math.sin(t*6);return G(`translate(${x} ${y-j*(o.alto||60)}) rotate(${o.rot||0}) scale(${s*(2-sq)*(o.dir||1)} ${s*sq}) translate(0 -336)`,zoquete({mouth:'flat',lid:.4,arms:1,armL:[-70,130+12*Math.sin(t*5)],armR:[70,130-12*Math.sin(t*5)],leaf:8*Math.sin(t*4),...o.p}))};
 const arrow=(x,y,s,c,r=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<path d="M-34-110H34V10H78L0 96-78 10H-34Z" fill="${c}" stroke="${INK}" stroke-width="16" stroke-linejoin="round"/>`);
-let OV='';
-const big=(...a)=>{if(!FONDO)OV+=big0(...a);return ''},big0=(s,x,y,z,f,t,a,r=-5)=>t<a?'':G(`translate(${x} ${y}) rotate(${r}) scale(${el(P(t,a,.45))})`,txt(s,0,0,z,f));
+let OV='',HIT=0;
+const big=(...a)=>{if(!FONDO)OV+=big0(...a);return ''},CONF=['#FFD21F','#FF3B30','#3FE06B','#1D9BFF','#FF6FB4','#fff'],estallido=(x,y,z,t,a)=>{const p=P(t,a,.75);if(p<=0||p>=1)return'';const e=eo(p);return `<ellipse cx="${x}" cy="${y-z*.35}" rx="${120+620*e}" ry="${50+260*e}" fill="none" stroke="#fff" stroke-width="${26*(1-p)}"/>`+[...Array(22)].map((_,j)=>{const g=j*2.399,d=(330+(j*97)%330)*e;return `<rect x="-14" y="-9" width="28" height="18" rx="4" fill="${CONF[j%6]}" stroke="${INK}" stroke-width="5" transform="translate(${x+Math.cos(g)*d} ${y-z*.35+Math.sin(g)*d*.75+520*p*p}) rotate(${j*40+t*500}) scale(${1.5*(1-p*.7)})"/>`}).join('')},big0=(s,x,y,z,f,t,a,r=-5)=>t<a?'':(HIT=Math.max(HIT,t-a<.35?1-(t-a)/.35:0),estallido(x,y,z,t,a))+G(`translate(${x} ${y}) rotate(${r}) scale(${el(P(t,a,.45))*(1+.03*Math.sin((t-a)*14))})`,txt(s,0,0,Math.min(z,1240/s.length),f));
 const flash=(...a)=>{if(!FONDO)OV+=flash0(...a);return ''},flash0=(t,a,c='#fff')=>a>.05&&t>=a&&t<a+.13?`<rect width="1080" height="1920" fill="${c}" opacity="${.8*(1-(t-a)/.13)}"/>`:'';
 const Q=(i,w)=>w===undefined?L[i].t0:w==='fin'?L[i].t1:(L[i].words.find(x=>x.w.toLowerCase().includes(w))||(()=>{throw Error('palabra '+i+' '+w)})()).t;
 const idx=t=>{let i=L.length-1;while(i>0&&t<L[i].t0-.04)i--;return i};
@@ -55,7 +55,7 @@ function caps(t){let i=L.length-1;while(i>0&&t<L[i].t0-.04)i--;const q=L[i],w=q.
  return G(`translate(540 372) scale(${.6+.4*k}) rotate(${q.who==='Z'?-3:0})`,txt(s.map((x,j)=>`<tspan fill="${u[j]===c?(q.who==='Z'?'#B6F03C':'#FFD21F'):'#fff'}">${x}</tspan>`).join(' '),0,0,z,'#fff','xml:space="preserve"',.15))}
 
 // Planos: corte de camara en cada pausa del narrador
-const PL=[];L.forEach((q,i)=>{let u=q.t0;PL.push({i,t:q.t0,k:0,z:1.04,x:0});if(q.who==='N')q.words.forEach((w,j)=>{const f=j&&/[.,:!?]$/.test(q.words[j-1].w);if((f&&w.t-u>.75||w.t-u>1.5)&&q.t1-w.t>.45){u=w.t;const k=PL[PL.length-1].k+1;PL.push({i,t:w.t,k,z:[1.04,1.19,1.08,1.24][k%4],x:[0,-22,26,0][k%4]})}})});
+const PL=[];L.forEach((q,i)=>{let u=q.t0;PL.push({i,t:q.t0,k:0,z:1.04,x:0});if(q.who==='N')q.words.forEach((w,j)=>{const f=j&&/[.,:!?]$/.test(q.words[j-1].w);if((f&&w.t-u>.5||w.t-u>1.05)&&q.t1-w.t>.35){u=w.t;const k=PL[PL.length-1].k+1;PL.push({i,t:w.t,k,z:[1.04,1.19,1.08,1.24][k%4],x:[0,-30,32,0][k%4]})}})});
 const DEFS=[0,1,2,3].map(k=>`<filter id="boil${k}" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="1" seed="${k+3}"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')+`<filter id="desen" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>`;
 // Botones de like y suscripcion: a, b = instante en que se pulsan
 const PULG='M-58-8H-24V70H-58zM-12 62V-6L16-66Q42-66 34-34L28-12H58Q76-10 72 10L58 58Q54 70 40 70H4z';
@@ -71,9 +71,9 @@ function cierre(i,t){const o=typeof FIN==='undefined'?{}:FIN,A=Q(i,'like'),B=Q(i
 // Aviso corto a mitad de video, encima de los subtitulos
 const aviso=t=>{const u=TL.aviso;if(!(u>0)||t<u||t>u+2.3)return'';const k=back(P(t,u,.3))-eo(P(t,u+2.05,.25));return botones(560,mix(-120,186,k),.54,t,u+.75,u+1.3)};
 // Gancho: texto grande desde el primer fotograma. GANCHO=[texto,tamano,color,hasta()]
-const gancho=t=>{if(typeof GANCHO==='undefined')return'';const [x,z,c,h]=GANCHO,f=h();if(t>=f)return'';return G(`translate(540 1690) rotate(${-5+1.2*Math.sin(t*22)}) scale(${(1.08-.08*eo(P(t,0,.35)))*(1+.025*Math.sin(t*13))*(1-P(t,f-.08,.08)*.9)})`,txt(x,0,0,Math.min(z,1280/x.length),c))};
+const gancho=t=>{if(typeof GANCHO==='undefined')return'';const [x,z,c,h]=GANCHO,f=h();if(t>=f)return'';return G(`translate(540 1690) rotate(${-5+1.2*Math.sin(t*22)}) scale(${(1.16-.16*eo(P(t,0,.3)))*(1+.045*Math.sin(t*13))*(1-P(t,f-.08,.08)*.9)})`,txt(x,0,0,Math.min(z,1280/x.length),c))};
 const escena=t=>L[idx(t)].cta?cierre(idx(t),t):sceneAt(t);
 window.draw=t=>{OV='';const p=PL.filter(x=>t>=x.t-.04).pop()||PL[0],Z=L[p.i].who==='Z',a=t-p.t,e=p.k===0&&p.i?eo(P(t,p.t-.04,.17)):1,d=p.i%2?1:-1;
- const z0=1+.14*(1-eo(P(t,0,.4))),z=z0*(Z?1.02:(p.z+.045*Math.min(a,2.5)+.05*(1-eo(P(a,0,.16)))*(p.k?1:0))*(1+.1*(1-e))),x=(Z?0:p.x)+7*Math.sin(t*1.7)+(1-e)*230*d,y=6*Math.sin(t*2.3+1);
- const sc=escena(t)+(typeof extra==='function'&&!Z?extra(p.i,t):'');
- document.getElementById('s').innerHTML=`<defs>${DEFS}</defs><g filter="url(#boil${Math.floor(t*8)%4})">${G(`translate(540 1000) rotate(${.5*Math.sin(t*1.3)}) scale(${z*(1+.12*(1-e))} ${z}) translate(${-540+x} ${-1000+y})`,sc)}</g>`+OV+gancho(t)+caps(t)+aviso(t)};
+ const z0=1+.42*(1-eo(P(t,0,.38))),z=z0*(Z?1.02:(p.z+.045*Math.min(a,2.5)+.05*(1-eo(P(a,0,.16)))*(p.k?1:0))*(1+.1*(1-e))),x=(Z?0:p.x)+7*Math.sin(t*1.7)+(1-e)*230*d,y=6*Math.sin(t*2.3+1);
+ HIT=0;const sc0=escena(t);const [hx,hy]=shake(t,26*HIT*HIT+(t<.4?30*(1-t/.4):0));const barrido=!Z&&p.k===0&&p.i&&e<1||Z&&e<1?[...Array(9)].map((_,j)=>`<rect x="${mix(-1300,1300,P(t,p.t-.04,.17))*d-(j*131)%500}" y="${60+j*215}" width="${700+(j*173)%500}" height="${16+(j*7)%26}" rx="12" fill="#fff" opacity="${.85*(1-e)}"/>`).join(''):'';const sc=sc0+(typeof extra==='function'&&!Z?extra(p.i,t):'');
+ document.getElementById('s').innerHTML=`<defs>${DEFS}</defs><g filter="url(#boil${Math.floor(t*8)%4})">${G(`translate(${540+hx} ${1000+hy}) rotate(${.5*Math.sin(t*1.3)}) scale(${z*(1+.12*(1-e))} ${z}) translate(${-540+x} ${-1000+y})`,sc)}</g>`+barrido+OV+gancho(t)+caps(t)+aviso(t)};

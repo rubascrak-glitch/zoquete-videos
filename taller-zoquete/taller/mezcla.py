@@ -1,10 +1,12 @@
 # Mezcla: voz/*.wav + musica/<ep>.mp3 + sfx/ (kit CC0) -> mezcla.wav y tiempos.json.  python3 mezcla.py <episodio>
-import sys,re,json,glob,os,importlib.util as iu,numpy as np,soundfile as sf,librosa
+import sys,re,json,glob,os,subprocess,importlib.util as iu,numpy as np,soundfile as sf,librosa
 from scipy.signal import butter,sosfilt,resample_poly
 from scipy.ndimage import uniform_filter1d as U
 DIR=sys.argv[1].rstrip('/');EP=os.path.basename(DIR);H=os.path.dirname(os.path.abspath(__file__));SR=48000;NE=int(EP[:2])
 sp=iu.spec_from_file_location('g',DIR+'/guion.py');G=iu.module_from_spec(sp);sp.loader.exec_module(G);L=G.L
 rng=np.random.default_rng(NE)
+VELOZ,AIRE=1.06,.5                                          # voz algo mas rapida y la mitad de silencio entre frases
+def veloz(a):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={VELOZ}','-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
 def filt(x,f,ty):return sosfilt(butter(2,f,ty,fs=SR,output='sos'),x)
 def pausas(a,mx=.13):
     a=a.astype(float);e=U(abs(a),720);on=e>.012*max(1,abs(a).max()/.5);i=np.flatnonzero(on);a=a[max(0,i[0]-400):i[-1]+1600];on=on[max(0,i[0]-400):i[-1]+1600]
@@ -19,7 +21,8 @@ t=0;tl=[];V=[]
 for i,(who,tx,_,gap,*cap) in enumerate(L):
     a,r=sf.read(f'{DIR}/voz/{i:02d}.wav');a=librosa.resample(a,orig_sr=r,target_sr=SR)
     if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
-    a,ru=pausas(a,.12 if who=='N' else .15)
+    a=veloz(a);gap=gap*AIRE if i<len(L)-1 else .3
+    a,ru=pausas(a,.08 if who=='N' else .1)
     a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
     if who=='Z':a=a+.25*filt(a,[110,260],'band')
     rm=np.sqrt(U(a**2,960))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
@@ -48,7 +51,8 @@ def kit(n):
 tt=lambda d:np.arange(int(d*SR))/SR
 def viento():x=tt(1.4);return filt(rng.standard_normal(len(x)),[250,1100],'band')*np.sin(np.pi*x/1.4)*(1+.4*np.sin(9*x))
 def grillo():x=tt(.5);return np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*24*x)>.1)*np.sin(np.pi*x/.5)
-SY=dict(wind=viento,crick=grillo)
+def campana():x=tt(1.8);return sum(g*np.sin(2*np.pi*620*k*x)*np.exp(-x*d) for k,g,d in[(.5,.5,2),(1,1,2.6),(1.19,.6,3.4),(1.5,.5,4),(2,.6,5),(2.74,.35,7),(3.76,.2,10)])/2.6*np.minimum(1,x/.002)
+SY=dict(wind=viento,crick=grillo,dong=campana)
 M=dict(pop='pop-small-in pop-medium-bubble pop-medium-in pop-small-bubble pop-large-in pop-large-bubble',whoosh='whoosh-fast-medium swish-hard zip-in-medium whoosh-fast-hard swipe-fast-firm swish-medium zip-in-hard',
  thud='impact-heavy-firm impact-deep-hard impact-heavy-hard boom-hit-medium impact-deep-firm',boing='move-spring move-bounce notification-failure-wobble transform-stretch',ding='tone-ding-high notification-success-pluck tone-ding-mid shimmer-short-bright notification-success-bubble',
  tromb='notification-failure-fall notification-failure-deflate',crack='impact-medium-hard click-snap-firm',scratch='mechanical-ratchet-heavy zip-out-hard',splash='props-splash',freeze='shimmer-medium-sparkle',hit='impact-medium-firm',
@@ -76,8 +80,8 @@ for c in G.SFX:
     for r in range(c[5] if len(c)>5 else 1):pon(n,q(i,w)+off+r*(c[6] if len(c)>6 else 0),g)
 if hasattr(G,'CTA'):                                          # cierre y aviso a mitad de video
     k=len(tl)-1;tl[k]['cta']=1;pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,'suscr')+.05,.8);pon('notification-success-ding-ding',q(k,'suscr')+.12,.4)
-    pon('impact-heavy-firm',.06,.55)                        # golpe inicial
-    c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2.2];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
+    pon('impact-heavy-firm',.06,.6);pon('bass-sub-drop-short',.08,.5);[pon('boom-hit-soft',x['t0'],.4) for x in tl[2::3]]                        # golpe inicial
+    c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2] or sorted([x for x in tl[2:-2] if x['who']=='N'],key=lambda x:x['t0']-x['t1'])[:3];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
     pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
 # --- musica
 m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),duration=D+1);m=np.pad(m,(0,max(0,N-len(m))))[:N]
@@ -85,7 +89,7 @@ lv=np.sqrt(U(m**2,SR))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],
 g=np.ones(N)
 for x,dx,y,dy in G.CALLA:g[int((q(*x)+dx)*SR):int((q(*y)+dy)*SR)]=.12
 e=U(abs(v),7200);g*=1-.5*np.clip(e/.05,0,1);g=U(g,2400);m*=g
-pan=np.roll(m,int(.012*SR));v*=1.5;s*=.68;m*=.8
+pan=np.roll(m,int(.012*SR));v*=1.5;s*=.8;m*=.8
 o=np.stack([v+m+s,v+.75*m+.25*pan+s],1)[:int(D*SR)];o=np.tanh(o*1.1);o/=abs(o).max()/.95;o[-960:]*=np.linspace(1,0,960)[:,None]
 sf.write(DIR+'/mezcla.wav',o,SR);bo=[float(np.sqrt((v[int(k*SR/30):int((k+1)*SR/30)+1]**2).mean())) for k in range(int(D*30)+2)];mb=np.percentile(bo,93);bo=[round(min(1,x/mb),2) for x in bo]
 json.dump(dict(D=D,aviso=locals().get('aviso',-1),boca=bo,lines=tl),open(DIR+'/tiempos.json','w'),ensure_ascii=False,indent=1)
