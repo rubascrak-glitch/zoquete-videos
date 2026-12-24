@@ -22,3 +22,12 @@
 8. **Vídeo:** `bash $T/todo_v6.sh NN`, unos 90 s; mejor en segundo plano.
 9. **Comprobar:** `bash $T/ver_v6.sh NN` (1080x1920, -14 LUFS, pico por debajo de -1) y `python3 $T/oye_v6t.py NN` (0,9 o más).
 10. **Publicar:** copiar a la raíz de la rama `videos` como `NN-nombre.mp4` con el número siguiente, añadirlo al final de `calendario.json` y enviarlo al usuario como `NN.mp4`.
+
+## Regla de ideas (manda sobre lo demás)
+El usuario solo quiere ideas que ya estén petando. Antes de escribir un guion:
+1. Ejecuta `python3 -I /home/user/taller-tmp/peta.py` (cópialo de `herramientas/`, junto a `comp.py`) y mira las visitas por hora de los Shorts recientes.
+2. Elige un tema con más de 100.000 visitas en dos canales distintos, como mínimo, y mejor si uno es de esta semana.
+3. Busca el tema concreto: si hay decenas de copias recientes con unas 1.000 visitas (Alcatraz, el hombre del aeropuerto), está quemado; elige otro.
+4. Guarda los enlaces y las visitas y enséñaselos al usuario con el vídeo.
+5. Copia la idea y la forma de contarla, no el guion ni los dibujos, y comprueba los datos.
+Ejemplo de formato: `shorts/26-bolos` (objeto cotidiano con un secreto).
