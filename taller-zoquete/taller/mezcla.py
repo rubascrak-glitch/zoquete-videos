@@ -82,6 +82,7 @@ if hasattr(G,'CTA'):                                          # cierre y aviso a
     k=len(tl)-1;tl[k]['cta']=1;pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,'suscr')+.05,.8);pon('notification-success-ding-ding',q(k,'suscr')+.12,.4)
     pon('impact-heavy-firm',.06,.6);pon('bass-sub-drop-short',.08,.5);[pon('boom-hit-soft',x['t0'],.4) for x in tl[2::3]]                        # golpe inicial
     c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2] or sorted([x for x in tl[2:-2] if x['who']=='N'],key=lambda x:x['t0']-x['t1'])[:3];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
+    if hasattr(G,'AVISO'):aviso=tl[G.AVISO]['t0']+.15
     pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
 # --- musica
 m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),duration=D+1);m=np.pad(m,(0,max(0,N-len(m))))[:N]
