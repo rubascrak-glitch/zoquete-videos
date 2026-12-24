@@ -30,4 +30,8 @@ El usuario solo quiere ideas que ya estén petando. Antes de escribir un guion:
 3. Busca el tema concreto: si hay decenas de copias recientes con unas 1.000 visitas (Alcatraz, el hombre del aeropuerto), está quemado; elige otro.
 4. Guarda los enlaces y las visitas y enséñaselos al usuario con el vídeo.
 5. Copia la idea y la forma de contarla, no el guion ni los dibujos, y comprueba los datos.
+6. Vale en español o en inglés (lo dijo el usuario): si ha explotado en inglés, se cuenta en español. `herramientas/copias.py "tema"` dice cuántas copias hay ya y con qué visitas.
+7. NexLev (plan gratis): funcionan `search_shorts_niche_finder_channels` (canales nuevos con `firstUploadAfter`), `get_video_transcript` y `get_bulk_video_transcripts` (2 al día) para leer la estructura.
+Canales nuevos de los que sacar temas (todos animación, empezaron hace menos de 4 meses): The Why Side, TheRealWhy, Things Explained, Weird Scenarios, QuirkyShift, Curious Q, Peekr3D, Curiously Engineered.
+Estructura que se repite: gancho con peligro o contradicción en la primera frase, una explicación por imagen, "y hay algo peor" a la mitad y última frase corta con giro. Entre 38 y 70 segundos.
 Ejemplo de formato: `shorts/26-bolos` (objeto cotidiano con un secreto).
