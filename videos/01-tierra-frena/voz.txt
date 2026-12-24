@@ -1,0 +1,163 @@
+# freno 0.5
+La Tierra acaba de frenar en seco.
+Y tú no.
+# velocidades 0.3
+Si estás en el ecuador, sales disparado hacia el este a mil seiscientos setenta kilómetros por hora.
+En Madrid, a unos mil doscientos setenta.
+# farola 0.5
+Mi plan era agarrarme a una farola.
+La farola tenía el mismo plan conmigo.
+# trampa 0.5
+Pero hay dos lugares en el planeta donde el frenazo casi ni se nota.
+Parecen el refugio perfecto.
+Lo parecen. Luego verás por qué son una trampa.
+# cuentas 0.4
+Y al final te digo dónde me quedaría yo. He hecho las cuentas con el mapa real de la Tierra, y la respuesta no me la esperaba.
+# titulo 0.8
+Por cierto, soy Zoquete. Un zoquete es un trozo de madera. Y también alguien a quien le cuesta entender las cosas.
+Yo soy las dos.
+# bus 0.5
+Para entender por qué sales volando, piensa en un autobús.
+Frena de golpe, y tú sigues hacia delante, hasta conocer muy de cerca al conductor.
+# planetabus 0.4
+Pues ahora mismo vas montado en uno.
+Se llama Tierra, da una vuelta al día, y no lleva cinturones.
+# cafe 0.4
+No lo notas porque todo se mueve contigo.
+El suelo, tu casa, el café, y hasta el aire que respiras.
+# escape 0.4
+Entonces, si el suelo se para, ¿acabas en el espacio?
+No. Para escapar de la Tierra hacen falta unos cuarenta mil kilómetros por hora.
+Tú vas a mil y pico.
+# ras 0.6
+Así que ni siquiera tienes el consuelo de ver las estrellas. Sales en horizontal, casi a ras de suelo.
+Y a ras de suelo hay cosas.
+Edificios, por ejemplo.
+# salto 0.5
+Ya sé lo que estás pensando. ¿Y si salto justo antes de que frene?
+Da igual. En el aire también ibas a toda velocidad. Solo caes un poco más tarde, y un poco más lejos.
+# bunker 0.6
+Vale. Pues me encierro en un búnker, atado a la pared y rodeado de colchones.
+Problema resuelto, ¿no?
+Es que todavía no ha llegado lo peor. He dicho que el suelo ha frenado. No he dicho nada del aire.
+# aire 0.4
+El aire también giraba con la Tierra.
+Y nadie le ha avisado.
+# tornado 0.4
+El viento más fuerte medido en un tornado rondó los quinientos kilómetros por hora.
+Fue en Oklahoma, en mil novecientos noventa y nueve, y arrancó casas enteras del suelo.
+# barras 0.4
+Este viento, en el ecuador, va a más del triple.
+Y no es una columna que pasa por tu calle. Es la atmósfera entera.
+# sonido 0.5
+Allí iría más rápido que el sonido. O sea, que no lo oirías venir.
+Me parece hasta de mala educación.
+# escombros 0.6
+Arranca árboles, coches y edificios. Y luego usa los árboles, los coches y los edificios contra lo que quede en pie.
+Mi búnker, de pronto, tiene unas vistas preciosas.
+# idea 0.4
+Vale. Entonces quizá el truco sea no estar en el suelo.
+# avion 0.5
+Estás en un avión, a diez mil metros, viendo una película mala. La Tierra frena.
+Y al principio puede que no notes casi nada.
+# zumo 0.5
+El avión vuela apoyado en el aire, y el aire sigue moviéndose igual que hace un segundo.
+Tú, tan tranquilo. Pides otro zumo.
+Hasta que alguien pregunta dónde vais a aterrizar.
+# pista 0.5
+Porque la pista está quieta, y tú pasas por encima a más de mil kilómetros por hora de propina.
+Y la pista ya no es una pista. Es una colección de trozos.
+El avión no te salva. Te deja verlo todo desde un buen asiento.
+# estacion 0.6
+Mejor le iría a la Estación Espacial. Su órbita no depende de que el suelo gire.
+Los astronautas estarían perfectamente. Solo que sin nadie a quien llamar.
+Y desde su ventana verían moverse algo mucho más pesado que el aire.
+# barreno 0.4
+Haz la prueba. Llena un barreño de agua, muévelo, y páralo de golpe.
+El barreño se para. El agua se va de excursión por el pasillo.
+# ola 0.5
+Con el océano pasa lo mismo, pero el pasillo es tu continente.
+El agua sigue hacia el este, y se sube a la tierra por las costas del oeste.
+No es una ola que rompe y se va. Es el mar cambiando de sitio.
+# chancla 0.5
+Yo una vez perdí una chancla en la playa, y me pareció una tragedia.
+# lista 0.5
+Así que la lista de sitios malos va creciendo.
+La costa, mal. La ciudad, mal. El ecuador, fatal.
+¿Te acuerdas del refugio perfecto? Es el momento de ir.
+# circulos 0.4
+Cuanto más te alejas del ecuador, más pequeño es el círculo que recorres cada día. Y más despacio vas.
+En el ecuador, mil seiscientos setenta. En Madrid, mil doscientos setenta.
+¿Y en el polo exacto?
+Cero.
+# pollo 0.5
+Allí solo das vueltas sobre ti mismo, como un pollo asado, pero muy lento. Una vuelta al día.
+# polo 1.4
+Así que estás en el Polo Sur, con tu café. La Tierra frena.
+Y a ti ni se te mueve el café.
+# maleta 0.6
+El viento y el caos acabarán llegando, claro. Pero el primer golpe te lo has ahorrado.
+Ya está. El Polo Sur. Hay hasta una base científica.
+Yo ya estaba haciendo la maleta. Y entonces miré qué hacía el mar después.
+# bulto 0.4
+La Tierra no es una bola perfecta. Al girar, se ensancha por el centro.
+El mar del ecuador está unos veintiún kilómetros más lejos del centro del planeta que el mar de los polos.
+Y el giro ayuda a mantener ahí toda esa agua. ¿Qué es lo que acabamos de quitar?
+El giro.
+# migra 5
+Sin él, el agua se va hacia los polos.
+Mira cómo cambia el mapa.
+# esri 1.2
+Unos cartógrafos de la empresa Esri lo calcularon en dos mil diez.
+Les salieron dos océanos enormes, uno en cada polo. Y en medio, un solo continente que da la vuelta entera al planeta.
+# micuenta 0.5
+Yo he repetido la cuenta a mi manera, y a mí me quedan algunos mares en el ecuador.
+Pero en lo importante coincidimos. El agua se va a los polos.
+# hundido 1.2
+¿Y mi refugio con café?
+Con más de cuatro kilómetros de agua encima.
+El mejor sitio del primer minuto es el peor sitio de después. Esa era la trampa.
+# alto 0.5
+Entonces, ¿al ecuador? Tampoco.
+Al irse el mar, esas tierras se quedan altísimas. Bogotá acabaría a casi siete kilómetros sobre el nuevo nivel del mar.
+Y a esa altura, respirar es un deporte.
+# sol 0.5
+Y aún falta mirar el reloj. Si la Tierra no gira, el Sol tarda un año entero en dar la vuelta al cielo.
+Unos seis meses de día, y unos seis meses de noche.
+# meses 0.5
+Medio año asándote, y medio año congelándote.
+Y yo que me quejo del cambio de hora.
+# luna 0.4
+Lo gracioso es que la Tierra está frenando de verdad. Ahora mismo.
+La Luna mueve las mareas, y las mareas van gastando el giro.
+# siglo 0.6
+Cada siglo, el día se alarga casi dos milésimas de segundo.
+Así que, si hoy se te está haciendo largo, técnicamente tienes razón.
+# siglos 0.5
+Hace seiscientos veinte millones de años, un día duraba solo unas veintidós horas.
+Dos horas menos para dormir. No me extraña que nadie construyera nada.
+Tranquilo, a ese ritmo no vas a salir volando. Pero yo te debo una respuesta.
+# repaso 0.6
+Repasemos, que hasta yo me pierdo.
+En el ecuador, te lanza el frenazo. En la costa, te barre el mar. En el polo, te ahogas después. Y en lo más alto, te quedas sin aire.
+¿Queda algún sitio libre?
+# pasos 0.4
+Primer paso. Que el frenazo te pille en un polo. Es donde menos golpe te llevas.
+Segundo paso. No te quedes. El mar viene hacia ti.
+Tercer paso. Busca la franja del planeta donde el mar apenas cambia de altura.
+# franja 0.5
+En las dos cuentas, la de Esri y la mía, esa franja cae alrededor de los cuarenta grados de latitud.
+Más al norte, París, bajo dos kilómetros de agua. Más al sur, Bogotá, casi sin aire.
+Y justo en medio, a cuarenta grados, ¿sabes qué hay?
+# madrid 1.0
+Madrid.
+La misma ciudad de la que salías volando al principio.
+# playa 0.8
+Seca, con aire, y en mi mapa, con el mar mucho más cerca que ahora.
+Siglos pidiendo playa, y solo había que parar el planeta.
+# camino 0.6
+Eso sí, desde el Polo Norte son cinco mil quinientos kilómetros. Con un océano pisándote las chanclas.
+Yo lo he pensado bien, y prefiero la farola.
+# final 3.5
+Aunque hay algo que frena la Tierra cada día, y está ahí arriba, tan tranquila.
+¿Qué pasaría si mañana desapareciera la Luna?
