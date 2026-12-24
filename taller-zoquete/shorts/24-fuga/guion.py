@@ -1,5 +1,5 @@
-L=[('N','Cuatro presos. Una fuga perfecta. ¡Y uno... se queda atascado!',1,.05),
-('Z','¡Eh! ¡Esperadme!',1,.15),
+L=[('N','Cuatro presos planean la fuga perfecta. ¡Y uno... se queda atascado!',1,.05),
+('Z','¡Eh, chicos! ¡Esperadme!',1,.15),
 ('N','Alcatraz, mil novecientos sesenta y dos. Una cárcel en una isla, rodeada de agua helada.',1,.12),
 ('N','Cuatro presos se fijan en la pared. Está tan vieja... que se deshace.',1,.12),
 ('N','Así que empiezan a rascar. Con cucharas. Cada noche. Durante meses.',1,.12),
@@ -19,7 +19,7 @@ L=[('N','Cuatro presos. Una fuga perfecta. ¡Y uno... se queda atascado!',1,.05)
 ('N','El FBI los busca diecisiete años. No encuentra a ninguno.',1,.2),
 ('N','¿Se ahogaron? ¿Escaparon? Solo quedó uno para contarlo.',1,.25)]
 CALLA=[((8,'cabezas'),-.25,(8,'cabezas'),.1),((13,'cuarto'),.3,(13,'fin'),.25),((17,'tres'),-.2,(17,'fin'),.1)]
-SFX=[('impact-heavy-hard',0,None,0,.6),('boing',0,'atascado',0,.6),('cinematic-metal-big',2,None,0,.5),('scratch',3,'deshace',-.2,.5),('foley-wood-touch',3,'deshace',.1,.6,4,.13),
+SFX=[('impact-heavy-hard',0,None,0,.22),('boing',0,'atascado',0,.6),('cinematic-metal-big',2,None,0,.5),('scratch',3,'deshace',-.2,.5),('foley-wood-touch',3,'deshace',.1,.6,4,.13),
 ('scratch',4,'rascar',0,.45),('scratch',4,'cada',0,.4),('scratch',4,'meses',0,.4),('pop',5,None,0,.5),('foley-wood-touch',6,'trepan',0,.5,5,.2),('impact-medium-hard',6,'taller',0,.6),
 ('foley-fabric-touch',7,'chubasqueros',0,.8),('foley-fabric-touch',7,'cosen',0,.8),('foley-fabric-touch',7,'pegan',0,.8),('celebration-popper',7,'balsa',0,.6),
 ('time-clock',8,'cuentan',0,.4),('pop',9,'papel',0,.6),('pop',9,'jabón',0,.6),('foley-fabric-touch',9,'pelo',0,.8),('foley-wood-touch',11,'guardia',0,.5,6,.35),
