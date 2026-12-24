@@ -1,0 +1,28 @@
+L=[('N','Cuatro presos. Una fuga perfecta. ¡Y uno... se queda atascado!',1,.05),
+('Z','¡Eh! ¡Esperadme!',1,.15),
+('N','Alcatraz, mil novecientos sesenta y dos. Una cárcel en una isla, rodeada de agua helada.',1,.12),
+('N','Cuatro presos se fijan en la pared. Está tan vieja... que se deshace.',1,.12),
+('N','Así que empiezan a rascar. Con cucharas. Cada noche. Durante meses.',1,.12),
+('Z','¡Suscríbete y te presto la mía!',1,.15),
+('N','Detrás hay un pasillo. Trepan por las tuberías... y arriba montan un taller secreto.',1,.12),
+('N','Roban más de cincuenta chubasqueros. Los cosen. Los pegan. ¡Y sale una balsa!',1,.15),
+('N','Pero falta lo peor. Los guardias cuentan cabezas... toda la noche.',1,.15),
+('N','¿La solución? Fabricar cabezas. Con papel, jabón... y pelo de la peluquería.',1,.12),
+('Z','¡Anda! ¡Si es más guapo que yo!',1,.2),
+('N','Once de junio. Las cabezas, a la cama. El guardia pasa con la linterna... y sigue andando.',1,.2),
+('N','¡Es la hora! Sale el primero. Sale el segundo. Sale el tercero.',1,.15),
+('N','Y el cuarto... no cabe.',1,.35),
+('N','Había reforzado su agujero con cemento. ¡Y se puso duro como una piedra!',1,.12),
+('Z','¡No me dejéis aquí!',1,.25),
+('N','Los otros tres llegan al agua... y desaparecen en la noche.',1,.3),
+('N','Por la mañana, hay tres cabezas que no se despiertan.',1,.2),
+('N','El FBI los busca diecisiete años. No encuentra a ninguno.',1,.2),
+('N','¿Se ahogaron? ¿Escaparon? Solo quedó uno para contarlo.',1,.25)]
+CALLA=[((8,'cabezas'),-.25,(8,'cabezas'),.1),((13,'cuarto'),.3,(13,'fin'),.25),((17,'tres'),-.2,(17,'fin'),.1)]
+SFX=[('impact-heavy-hard',0,None,0,.6),('boing',0,'atascado',0,.6),('cinematic-metal-big',2,None,0,.5),('scratch',3,'deshace',-.2,.5),('foley-wood-touch',3,'deshace',.1,.6,4,.13),
+('scratch',4,'rascar',0,.45),('scratch',4,'cada',0,.4),('scratch',4,'meses',0,.4),('pop',5,None,0,.5),('foley-wood-touch',6,'trepan',0,.5,5,.2),('impact-medium-hard',6,'taller',0,.6),
+('foley-fabric-touch',7,'chubasqueros',0,.8),('foley-fabric-touch',7,'cosen',0,.8),('foley-fabric-touch',7,'pegan',0,.8),('celebration-popper',7,'balsa',0,.6),
+('time-clock',8,'cuentan',0,.4),('pop',9,'papel',0,.6),('pop',9,'jabón',0,.6),('foley-fabric-touch',9,'pelo',0,.8),('foley-wood-touch',11,'guardia',0,.5,6,.35),
+('impact-deep-firm',12,None,0,.8),('appear-poof',12,'primero',0,.5),('appear-poof',12,'segundo',0,.5),('appear-poof',12,'tercero',0,.5),('boing',13,'cabe',0,.6),('impact-heavy-hard',14,'duro',0,.8),
+('props-splash',16,'agua',0,.7),('mechanical-ratchet-heavy',17,None,0,.4),('foley-paper-touch',18,'busca',0,.7),('time-clock-fast',18,'diecisiete',0,.4),('cinematic-metal-big',19,None,0,.35)]
+AVISO=5;CTA=1;L.append(('Z','¡Y yo sigo rascando! ¡Dale a laik y suscríbete!',1.08,.4,'¡Y yo sigo rascando! ¡Dale a like y suscríbete!'))

@@ -1,5 +1,16 @@
 # Cómo hacer un Short de Zoquete
 
+## Formato nuevo (desde el 24 de diciembre): úsalo por defecto
+- Motivo: la celda rosa (historia real, 80 s) se vio 87 s de media; los cortos de 25 s, unos 10 s.
+- Ejemplo completo: `shorts/24-fuga`. Una sola historia real de 50 a 80 s, con un misterio en la primera frase que se resuelve al final. Zoquete es un personaje DENTRO de la historia, no alguien que la comenta.
+- Pon `// ARTE` en la primera línea de `escena.js` para cargar `taller/arte.js`: `hum` (personas), `pz` (Zoquete con placa), `papel`, `muro`, `suelo`, `sombra`, `luz`, `haz`, `lamp`, `motas`, `borr`, `tubo`.
+- Cada escena: fondo, personajes, primer plano y una luz. Cambio visual cada segundo, más o menos.
+- La suscripción se pide dentro de la historia (hacia el segundo 13) y al final. Nada de pedirla en el arranque.
+- Comprueba los datos reales en dos fuentes y no digas lo que no puedas confirmar.
+- Hoja de control: `herramientas/hj.py <episodio> [líneas] [fotogramas por línea]`.
+
+## Pasos
+
 0. Si no existe `/home/user/zoquete/taller`: clonar la rama `videos` y ejecutar `bash taller-zoquete/preparar.sh`. T=/home/user/taller-tmp
 1. **Tema.** `python3 -I $T/sem.py` lista los Shorts en español con más visitas subidos esta semana. Elegir uno que encaje: regla absurda ("En mi pueblo…"), cárcel o historia real sorprendente, fecha del calendario, o segunda parte de lo que mejor vaya en el canal. Copiar la estructura, nunca el guion palabra por palabra ni los dibujos.
 2. **Datos.** Las historias reales se comprueban con dos fuentes antes de escribir.
