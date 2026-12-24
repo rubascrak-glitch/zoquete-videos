@@ -58,3 +58,12 @@ Son los umbrales que da él, no cifras oficiales de YouTube:
 > Antes de llegar allí hay un problema peor que salir volando: el aire tampoco ha frenado.
 
 (Respuesta aplazada: los polos, donde la velocidad de giro es prácticamente cero.)
+
+## Miniaturas de la competencia (vistas el 24-12-2026)
+
+- **Argo YTA:** mismo personaje en 3 de 4 miniaturas, una palabra enorme y una pantalla con un número. Se le reconoce sin leer el canal. Zoquete puede cumplir ese papel.
+- **ABISMO:** una escena gigante y realista con algo cotidiano al lado para dar escala, y de 2 a 5 palabras. Su mejor vídeo reciente (4,3 M) es un antes y después en dos mitades.
+- **Anatomía de un Hackeo:** plantilla fija: etiqueta roja, titular blanco y dato en amarillo.
+- **Neurika:** "¡Míralo antes de que lo borren!" y escenas falsas. No lo copiamos: promete lo que no hay.
+
+ABISMO rompe una regla de Argo: habla despacio y deja mirar la imagen varios segundos. Cada parada acerca más el objeto, así que el avance se ve. Cuando la imagen sea fuerte, callamos.
