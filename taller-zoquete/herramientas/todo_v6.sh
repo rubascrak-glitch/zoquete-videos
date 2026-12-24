@@ -1,0 +1,2 @@
+S=/home/user/taller-tmp; cd /home/user/zoquete
+for e in $*; do rm -rf $S/fr_$e; node taller/render.js shorts/$e $S/fr_$e && ffmpeg -v error -y -framerate 30 -i $S/fr_$e/%05d.jpg -i shorts/$e/mezcla.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.78:level=false" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -shortest -movflags +faststart shorts/$e/zoquete-$e-v6.mp4 && rm -rf $S/fr_$e && echo ok $e; done; echo FIN
