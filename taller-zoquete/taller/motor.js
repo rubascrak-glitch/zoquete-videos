@@ -29,7 +29,7 @@ function actua(i,t,p){const [b,k]=golpe(i,t),h=t>L[i].t1,s=Math.sin(t*5);if(p.ar
 let FONDO=0;
 function close(i,t,o){const q=L[i],a=t-q.t0,e=P(t,q.t0-.04,.42),[sx,sy]=shake(t,o.sh||0),[b]=golpe(i,t),f=o.f(a),ri=f.mouth==='laugh'?Math.abs(Math.sin(t*15)):0;
  const m=q.words.find(x=>x.t-q.t0>.75&&q.t1-x.t>.25),z=(o.z||1.72)*.86*(1+(o.push||0)*a)*(m?1+.13*el(P(t,m.t-.04,.4)):1),sal=e<1?Math.pow(1-e,2)*1500-120*Math.sin(e*3.14):0,sq=e<1?1+.22*Math.cos(e*9)*(1-e):1+.055*b-.05*ri;
- FONDO=1;const pre=i?sceneAt(q.t0-.09):rays(540,960,o.c1,o.c2,t);FONDO=0;
+ const ant=FONDO;FONDO=1;const pre=i?sceneAt(q.t0-.09):rays(540,960,o.c1,o.c2,t);FONDO=ant;
  const lineas=[...Array(22)].map((_,j)=>{const g=j/22*6.283+Math.floor(t*12)*.13,r0=760+90*Math.sin(j*7+Math.floor(t*12)),w=.035;return `<path d="M${540+Math.cos(g)*r0} ${1000+Math.sin(g)*r0}L${540+Math.cos(g-w)*1500} ${1000+Math.sin(g-w)*1500}L${540+Math.cos(g+w)*1500} ${1000+Math.sin(g+w)*1500}z"/>`}).join('');
  return `<g filter="url(#desen)">${G(cam(540,960,1.12+.05*a),pre)}</g><rect x="-300" y="-300" width="1700" height="2500" fill="${o.c1}" opacity=".5"/><g fill="#fff" opacity=".5">${lineas}</g>`+(o.under||'')
  +`<ellipse cx="${540+sx}" cy="${960+338*z}" rx="${250*z}" ry="${34*z}" fill="${INK}" opacity="${.4*e}"/>`
