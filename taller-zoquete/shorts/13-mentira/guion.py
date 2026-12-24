@@ -1,4 +1,4 @@
-L=[('N','En mi pueblo, si mientes... ¡te crece la hoja!',1,.05),
+L=[('N','Si mientes en mi pueblo... ¡te crece la hoja!',1,.05),
 ('Z','¡Yo no miento nunca!',1,.1),
 ('N','Y zas. La hoja crece un palmo.',1,.1),
 ('Z','Bueno... casi nunca.',1,.08),

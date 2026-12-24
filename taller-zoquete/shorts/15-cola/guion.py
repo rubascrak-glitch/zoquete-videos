@@ -1,4 +1,4 @@
-L=[('N','En mi pueblo, si ves una cola... ¡te pones en la cola!',1,.05),
+L=[('N','Si ves una cola en mi pueblo... ¡te pones!',1,.05),
 ('Z','¿Y qué dan?',1,.1),
 ('N','Ni idea. Pero de ahí no se mueve nadie.',1,.1),
 ('Z','¡Uy! ¡Entonces es algo buenísimo!',1,.1),

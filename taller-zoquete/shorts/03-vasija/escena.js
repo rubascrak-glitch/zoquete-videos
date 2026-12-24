@@ -11,7 +11,7 @@ const palace=(t,n=0)=>bg(n?'#1B1D5C':'#C4232B',n?'#5B3FA8':'#FF7A3D')+(n?[...Arr
 const rings=(x,y,t,c='#fff')=>[0,1,2,3].map(k=>{const p=(t*1.1+k/4)%1;return `<ellipse cx="${x}" cy="${y}" rx="${p*620}" ry="${p*200}" fill="none" stroke="${c}" stroke-width="${18*(1-p)}"/>`}).join('');
 const city=(x,s=1)=>[0,1,2].map(k=>G(`translate(${x+k*210} ${GY}) scale(${s})`,`<rect x="-70" y="-130" width="140" height="130" fill="#FFE3AE" ${SK(10)}/><path d="M-116-124Q-60-150-44-206H44Q60-150 116-124z" fill="#C4232B" ${SK(10)}/><rect x="-24" y="-74" width="48" height="74" fill="#7A3F1B" ${SK(8)}/>`)).join('');
 function sceneAt(t){const i=idx(t),q=L[i],a=t-q.t0;switch(i){
- case 0:{const k=Q(0,'nadie'),[x,y]=shake(t,t<k?13:2);return palace(t)+rings(540,1430,t,'#FFD21F')+G(`translate(${540+x} ${1040+y}) rotate(${t<k?3*Math.sin(t*50):0}) scale(${1.12-.12*eo(P(t,0,.4))+.04*a})`,vase(t,{m:t<k?'eek':'meh',d:P(t,Q(0,'terremoto'),.3)}))+flash(t,0)+big('¿TERREMOTO?',620,1750,96,'#FFD21F',t,Q(0,'terremoto'),-5)}
+ case 0:{const k=Q(0,'jarrón'),[x,y]=shake(t,t<k?13:2);return palace(t)+rings(540,1430,t,'#FFD21F')+G(`translate(${540+x} ${1040+y}) rotate(${t<k?3*Math.sin(t*50):0}) scale(${1.12-.12*eo(P(t,0,.4))+.04*a})`,vase(t,{m:t<k?'eek':'meh',d:P(t,.25,.3)}))+flash(t,0)+big('¿UN JARRÓN?',600,1750,120,'#FFD21F',t,Q(0,'jarrón'),-5)}
  case 1:return close(1,t,{c1:'#FF3B30',c2:'#FF6A3D',push:.05,f:a=>({mouth:a<.85?'talk':'laugh',open:talk(1,t),lid:.42,browL:15,browR:15})});
  case 2:{const k=Q(2,'inventor'),u=eo(P(t,k+.35,.5));return palace(t)+G('translate(600 1060) scale(.86)',vase(t,{m:'ok'})+(u<1?G(`translate(${u*700} ${-u*760}) rotate(${u*60})`,`<path d="M-470 440Q-440-200-150-440H150Q440-200 470 440Q380 380 300 440T100 440T-100 440T-300 440T-470 440z" fill="#7A3BFF" ${SK(16)}/>`):''))+(t>k-.3?man(mix(-200,170,eo(P(t,k-.3,.4))),1610,1.45,{c:'#1D4DFF',hat:'#25100A',beard:1,b:[80,-90],a:[-40,70]}):'')+big('AÑO 132',500,1760,130,'#FFD21F',t,Q(2,'treinta'),-4)}
  case 3:{const k=Q(3,'ocho'),b=Q(3,'debajo')-.1,n=Math.min(8,1+Math.floor((t-k)/.07));const z=t<b?1.12:1.25,cy=t<b?1000:mix(1000,800,eo(P(t,b,.25)));return palace(t)+G(`translate(540 ${cy}) scale(${z*.88})`,vase(t,{m:'meh'}))+(t<b?big(n+' DRAGONES',600,1740,100,'#3FE06B',t,k,-4):t>L[3].words.filter(w=>w.w.includes('ocho'))[1].t-.05?big('8 SAPOS',620,1740,140,'#B6F03C',t,L[3].words.filter(w=>w.w.includes('ocho'))[1].t-.05,-4):'')}
@@ -31,7 +31,7 @@ function sceneAt(t){const i=idx(t),q=L[i],a=t-q.t0;switch(i){
 }}
 
 function extra(i,t){switch(i){
- case 0:return mini(205,1590,.46,t,{salta:t<Q(0,'nadie')?16:0,alto:50,p:{lid:t<Q(0,'nadie')?0:.45,mouth:t<Q(0,'nadie')?'o':'smirk',px:.6,py:-.3}});
+ case 0:return mini(205,1590,.46,t,{salta:t<Q(0,'jarrón')?16:0,alto:50,p:{lid:t<Q(0,'jarrón')?0:.45,mouth:t<Q(0,'jarrón')?'o':'smirk',px:.6,py:-.3}});
  case 2:return t>Q(2,'inventor')+.4?mini(880,1590,.44,t,{dir:-1,p:{lid:.05,mouth:'o',px:.6,py:-.4}}):'';
  case 3:return mini(200,1640,.42,t,{p:{lid:.3,lidR:.05,mouth:'flat',px:.7,py:-.4,browL:12,browR:-18}});
  case 5:return t<Q(5,'soltaba')-.1?mini(860,GY+240,.6,t,{salta:18,alto:80,dir:-1,p:{lid:0,mouth:'o',armL:[-110,-150],armR:[110,-150]}}):'';
@@ -42,4 +42,4 @@ function extra(i,t){switch(i){
 }return ''}
 
 const FIN={c1:'#19B34A'};
-const GANCHO=['¿UN JARRÓN?',140,'#FFD21F',()=>Q(0,'terremoto')];
+const GANCHO=['¡TERREMOTO!',150,'#FF3B30',()=>Q(0,'jarrón')];

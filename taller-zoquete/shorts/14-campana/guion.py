@@ -1,4 +1,4 @@
-L=[('N','Hubo gente que inventó ataúdes... ¡con campana!',1,.05),
+L=[('N','¡Este ataúd lleva una campana!',1,.05),
 ('Z','¿Para qué, si estás muerto?',1,.1),
 ('N','Pues por si acaso... no lo estabas.',1,.12),
 ('N','En el siglo diecinueve, muchísima gente tenía miedo a que la enterraran viva.',1,.08),

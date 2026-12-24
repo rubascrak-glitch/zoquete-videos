@@ -1,4 +1,4 @@
-L=[('N','Muchas clases tienen la ventana a la izquierda... ¡a propósito!',1,.05),
+L=[('N','¿Ventana a la izquierda? ¡Es a propósito!',1,.05),
 ('Z','¡Claro! ¡Para mirar palomas!',1,.1),
 ('N','No. Es por tu mano.',1,.12),
 ('Z','¿Por mi mano?',1,.1),

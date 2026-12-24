@@ -1,4 +1,4 @@
-L=[('N','En mi pueblo, si te ríes de una idea... ¡la tienes que hacer tú!',1,.05),
+L=[('N','Si te ríes de una idea... ¡la haces tú! Normas de mi pueblo.',1,.05),
 ('Z','¡Eso no va a pasar!',1,.1),
 ('N','Un vecino propone un puente... hecho de pan.',1,.08),
 ('Z','¿De pan? ¡Jajajá, qué risa!',1,.12),
@@ -13,7 +13,7 @@ L=[('N','En mi pueblo, si te ríes de una idea... ¡la tienes que hacer tú!',1,
 ('N','Dicen que todavía está fregando platos.',1,.12),
 ('Z','Vale. Era buena idea.',1,.75)]
 CALLA=[((6,None),0,(6,'¡ja'),0),((9,'fin'),-.2,(10,None),.2),((11,'oh'),-.1,(12,None),0)]
-SFX=[('notification-attention-clear',0,None,0,.3),('props-shop-bell',0,'tienes',0,0.30),('impact-deep-firm',0,'tú',0,.7),('boing',1,None,0,.3),('pop',2,'propone',0,.5),('pop',2,'pan',0,.6),
+SFX=[('notification-attention-clear',0,None,0,.3),('props-shop-bell',0,'haces',0,0.30),('impact-deep-firm',0,'tú',0,.7),('boing',1,None,0,.3),('pop',2,'propone',0,.5),('pop',2,'pan',0,.6),
 ('props-shop-bell',3,'fin',-.05,0.42),('impact-heavy-hard',3,'fin',.05,.5),('foley-fabric-touch',4,'amasando',-.4,.8,4,.18),('notification-success-soft',4,'acaba',0,.35),('pop',4,'comen',0,.5,8,.09),('crack',4,'patos',0,.4),
 ('pop',5,'paraguas',0,.5),('pop',5,'peces',0,.5),('time-clock-fast',6,None,0,.4),('props-shop-bell',6,'fin',-.05,0.42),('impact-heavy-hard',6,'fin',.05,.5),
 ('props-splash',7,'zoquete',0,.8),('pop-large-bubble',7,'buceando',0,.5,3,.2),('appear-flip-quick',7,'repartiendo',.1,.5),('appear-flip-quick',7,'paraguas',.1,.5),('scratch',8,'acabó',0,.3),('impact-heavy-hard',8,'nunca',0,.6),

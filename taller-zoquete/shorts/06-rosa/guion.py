@@ -1,4 +1,4 @@
-L=[('N','Pintaron una celda de rosa... ¡para calmar a los presos!',1,.05),
+L=[('N','¡Una celda rosa para calmar a los presos!',1,.05),
 ('Z','¿Con pintura? ¡Ni de broma!',1,.1),
 ('N','Estados Unidos, mil novecientos setenta y nueve. Una cárcel militar.',1,.08),
 ('N','Un investigador decía que ese tono exacto... ¡te quitaba la fuerza!',1,.1),

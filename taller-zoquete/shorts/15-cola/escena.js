@@ -14,7 +14,7 @@ const zapato=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,`<path d="M-170 0V-15
 const cola=(t,x0,n,dx,s,y,o={})=>[...Array(n)].map((_,j)=>vec(x0+j*dx,y+4*Math.sin(t*4+j),s,j,o)).join('');
 const GANCHO=['¿QUÉ DAN?',160,'#FFD21F',()=>Q(0,'pones')-.2];
 function sceneAt(t){const i=idx(t),q=L[i];switch(i){
- case 0:{const k=Q(0,'pones')-.15;return campo(t,{p:1,sky1:'#FF6A3D',sky2:'#FFD27A'},cola(t,400,5,170,1.35,GY+230)+mini(mix(-160,190,eo(P(t,k-.3,.5))),GY+300,.7,t,{salta:t>k-.3?12:0,p:{lid:.1,mouth:t>k?'laugh':'o',px:.8}}))+big('¡A LA COLA!',540,1770,150,'#3FE06B',t,k,-4)}
+ case 0:{const k=Q(0,'pones')-.15;return campo(t,{p:1,sky1:'#12B5A6',sky2:'#D6FFF4'},cola(t,400,5,170,1.35,GY+230)+mini(mix(-60,190,eo(P(t,.1,.7))),GY+300,.7,t,{salta:t>k-.3?12:0,p:{lid:.1,mouth:t>k?'laugh':'o',px:.8}}))+big('¡A LA COLA!',540,1770,150,'#3FE06B',t,k,-4)}
  case 1:return close(1,t,{c1:'#1D4DFF',f:a=>({mouth:'talk',open:talk(1,t),lid:.15,browL:-14,browR:-14,px:.8})});
  case 2:{const p=Q(2,'pero');return campo(t,{p:1,sky1:'#35B6FF',sky2:'#D6F3FF',z:1.12},cola(t,330,5,190,1.6,GY+260,{m:'meh'})+(t<p?[330,520,710,900].map((x,j)=>txt('?',x,GY-270-20*Math.abs(Math.sin(t*6+j)),130,'#FFD21F')).join(''):''))+big('¡NADIE SE VA!',540,1770,140,'#fff',t,Q(2,'mueve')-.1,-3)}
  case 3:return close(3,t,{c1:'#FFB800',push:.12,f:a=>({mouth:t<Q(3,'entonces')?'o':'laugh',open:talk(3,t),lid:.02,browL:-18,browR:-18})});

@@ -9,7 +9,7 @@ const gente=(t)=>[90,250,860,1010].map((x,j)=>man(x,GY+230+(j%2)*40,1.05,{c:['#F
 function esc(t,o,s){const [a,b]=shake(t,o.sh||0);return G(cam((o.cx??540)+a,(o.cy??960)+b,o.z||1),world(o,t)+s)}
 const V0=via(0),V5=via(.5,300),LIN=s0=>s0;
 function sceneAt(t){const i=idx(t),q=L[i],a=t-q.t0,d=q.t1-q.t0;switch(i){
- case 0:{const k=Q(0,'lesionaba'),s=mix(1080,3400,P(t,0,d+.1));return esc(t,{sky1:'#FF6A3D',sky2:'#FFD27A',sh:t>k&&t<k+.4?16:3,z:1.05},poste()+rizo(V0)+coche(V0,s,t,t>k-.3?'eek':'ok')+gente(t))+flash(t,0)+big('¡CRAC!',540,1690,190,'#FFD21F',t,k,-8)}
+ case 0:{const k=Q(0,'lesionaba'),s=mix(1080,3400,P(t,0,d+.1));return esc(t,{sky1:'#1D7BFF',sky2:'#BFF0FF',sh:t>k&&t<k+.4?16:3,z:1.05},poste()+rizo(V0)+coche(V0,s,t,t>k-.3?'eek':'ok')+gente(t))+flash(t,0)+big('¡CRAC!',540,1690,190,'#FFD21F',t,k,-8)}
  case 1:return close(1,t,{c1:'#FF3B30',push:.05,f:a=>({mouth:'talk',open:talk(1,t),lid:.42,browL:15,browR:15})});
  case 2:{const k=Q(2,'rizo'),e=io(P(t,k,1)),R=290,c=2*Math.PI*R;return esc(t,{sky1:'#E0A96D',sky2:'#FFE9C2',z:1.02},poste()+rizo(V0,'#B06A32')+coche(V0,mix(200,3300,P(t,q.t0,2.2)),t,'ok')+(e>0?`<circle cx="540" cy="${GY-26-R}" r="${R-60}" fill="none" stroke="#3FE06B" stroke-width="22" stroke-dasharray="${2*Math.PI*(R-60)*e} 9999" transform="rotate(-90 540 ${GY-26-R})" stroke-linecap="round"/>`:''))+big('1895',540,1660,230,'#FFD21F',t,Q(2,'año'),-4)}
  case 3:return close(3,t,{c1:'#1D4DFF',z:1.6,rot:-5,f:a=>({mouth:'talk',open:talk(3,t),lid:.35,lidR:.1,browL:14,browR:-20,px:.4})});

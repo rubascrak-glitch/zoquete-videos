@@ -1,4 +1,4 @@
-L=[('N','Una de las primeras montañas rusas con rizo... ¡lesionaba el cuello!',1,.05),
+L=[('N','¡Esta montaña rusa lesionaba el cuello!',1,.05),
 ('Z','¡Si es solo un círculo!',1,.1),
 ('N','Nueva York, año mil ochocientos noventa y cinco. El rizo era un círculo perfecto.',1,.08),
 ('Z','¿Y qué tiene de malo?',1,.1),
@@ -12,7 +12,7 @@ L=[('N','Una de las primeras montañas rusas con rizo... ¡lesionaba el cuello!'
 ('N','Por eso, los rizos de hoy casi nunca son redondos.',1,.12),
 ('Z','Vale, me subo. ¡Paren esto, que me bajo!',1,.7)]
 CALLA=[((5,'ah'),-.1,(6,None),0),((12,None),0,(12,'¡paren'),0)]
-SFX=[('mechanical-ratchet-light',0,None,0,.4,3,.4),('whoosh-slow-hard',0,'montañas',.1,.7),('impact-heavy-hard',0,'lesionaba',.1,.7),('crack',0,'cuello',0,.4),('boing',1,None,0,.3),
+SFX=[('mechanical-ratchet-light',0,None,0,.4,3,.4),('whoosh-slow-hard',0,'montaña',.1,.7),('impact-heavy-hard',0,'lesionaba',.1,.7),('crack',0,'cuello',0,.4),('boing',1,None,0,.3),
 ('props-shop-bell',2,None,0,.3),('writing-marker-draw',2,'rizo',0,.7),('tone-ding-high',2,'perfecto',.1,.25),
 ('whoosh-fast-hard',4,'entras',0,.5),('impact-heavy-hard',4,'golpe',0,.9),('transform-shrink',4,'aplaste',0,.5),('boing',4,'asiento',0,.35),('crack',5,None,0,.35),('notification-failure-deflate',5,'fin',-.15,.35),
 ('digital-power-down',6,None,.1,.35),('impact-medium-hard',6,'duró',.05,.7),('crick',6,'décadas',-.1,.06),('wind',6,'desaparecieron',0,.5),
