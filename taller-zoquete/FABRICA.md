@@ -1,6 +1,16 @@
 # Cómo hacer un Short de Zoquete
 
-## Formato nuevo (desde el 24 de diciembre): úsalo por defecto
+## Formato LARGO (desde el 25 de diciembre): manda sobre todo lo de abajo
+Medido el 25 de diciembre: 5 de los 6 virales de referencia duran de 108 a 178 s, con unas 11 palabras por frase, 3,3 palabras por segundo y UN solo narrador. Los nuestros duraban de 21 a 48 s, con 4 o 5 palabras por frase, 4,5 palabras por segundo y una interrupción de Zoquete cada 2 a 5 s. La celda rosa del canal (80 s) conserva al 73 % de la gente hasta el final.
+- Duración: 75 a 110 s. Un narrador cuenta la historia seguida y en segunda persona ("Compras una casa vieja y en el sótano hay…").
+- Frases de 9 a 14 palabras, unidas con "así que", "pero", "y entonces". Velocidad de voz más tranquila: 3,3 a 3,8 palabras por segundo.
+- Zoquete es el protagonista que lo vive. Habla 3 o 4 veces como mucho, nunca para cortar la explicación.
+- Cadena: problema, solución, la solución crea otro problema peor; al menos cuatro eslabones. El final responde a la primera frase.
+- La suscripción se pide UNA vez, al final, en una frase corta.
+- Menos texto gigante, círculos y confeti: solo en los dos o tres golpes de la historia.
+- Pasa la medición antes de grabar: palabras por frase, palabras por segundo y cambios de voz.
+
+## Formato anterior (24 de diciembre)
 - Motivo: la celda rosa (historia real, 80 s) se vio 87 s de media; los cortos de 25 s, unos 10 s.
 - Ejemplo completo: `shorts/24-fuga`. Una sola historia real de 50 a 80 s, con un misterio en la primera frase que se resuelve al final. Zoquete es un personaje DENTRO de la historia, no alguien que la comenta.
 - Pon `// ARTE` en la primera línea de `escena.js` para cargar `taller/arte.js`: `hum` (personas), `pz` (Zoquete con placa), `papel`, `muro`, `suelo`, `sombra`, `luz`, `haz`, `lamp`, `motas`, `borr`, `tubo`.
