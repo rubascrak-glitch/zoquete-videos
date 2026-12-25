@@ -29,13 +29,14 @@ def cuerda(q,d,br=6):
 t1=L('freno',0,1.15);fe=P['velocidades']['t0'];pon(viento(t1+.3,180,900,.2,.3),0,.05);pon(golpe(3),t1,.95);u=viento(fe-t1+.5,150,2400,.25,.5);pon(u,t1,.42)
 for d_,p in((.35,-.5),(.9,.6),(1.35,-.3),(1.9,.2)):pon(choque(),t1+d_,.16,p)
 fa=P['farola']['t0'];t3=L('farola',1,.7);pon(viento(P['farola']['dur']+.3,150,2200,.05,.4),fa,.33);pon(golpe(1.2),fa+1.5,.5);pon(metal(1.6),fa+1.5,.20);pon(metal(2),t3-.35,.13);pon(choque(1.2),t3,.38);pon(golpe(1.8),t3,.6)
+MUS=len(sys.argv)>5  # con montaje de ritmo, la música va aparte (musica.py) y estos fondos se callan
 # música: acordes graves que cambian con cada plano y pulso creciente
 fin=P.get('bus',{'t0':T})['t0'];AC=[(fe,fa,(55,82.4,130.8)),(P['trampa']['t0'],P['cuentas']['t0'],(43.65,87.3,103.8,130.8)),(P['cuentas']['t0'],P['titulo']['t0'],(49,73.4,116.5,146.8)),(P['titulo']['t0'],min(T,fin+1.2),(55,82.4,110,130.8,164.8,220))]
 for a_,b_,q in AC:
     d=b_-a_+.8
-    for j,w in enumerate(q):x=cuerda(w,d);pon(f(x,900)*env(d,.7,.9),a_,.075,(-1)**j*.35)
+    for j,w in enumerate(() if MUS else q):x=cuerda(w,d);pon(f(x,900)*env(d,.7,.9),a_,.075,(-1)**j*.35)
 u0=P['trampa']['t0'];k=0
-while u0+k*.5<P['titulo']['t0']-.3:
+while not MUS and u0+k*.5<P['titulo']['t0']-.3:
     d=.32;u=np.arange(int(d*sr))/sr;pon(np.sin(2*np.pi*(55 if (k//8)%2==0 else 49)*u)*np.exp(-u*13),u0+k*.5,.16+.10*min(1,k/30));k+=1
 for i in('velocidades','trampa','cuentas'):pon(golpe(1.8),P[i]['t0'],.28)
 sb=P['titulo']['t0'];x=viento(1.6,400,6000,1.5,.08);pon(x*np.linspace(0,1,len(x))**2,sb-1.6,.32);pon(golpe(3.5),sb,.9)
@@ -66,6 +67,7 @@ if T>fin+5:
     def tic(b=1):u=np.arange(int(.05*sr))/sr;return (np.sin(2*np.pi*(2600 if b else 2050)*u)+.6*hp(R.normal(size=len(u)),3000))*np.exp(-u*130)
     def motor_(d,q=46):u=np.arange(int(d*sr))/sr;w=2*np.pi*np.cumsum(q*(1+.04*np.sin(u*1.3)))/sr;return f(sum(np.sin(h*w+h)/h for h in range(1,9))*(1+.2*np.sin(u*37)),420)
     def frenada(d=.75):u=np.arange(int(d*sr))/sr;w=2*np.pi*np.cumsum(1500-420*u/d+30*np.sin(u*160))/sr;return (np.sin(w)+.5*np.sin(1.51*w)+.5*f(R.normal(size=len(u)),1200,3200))*env(d,.03,.25)
+    if MUS:colch=arpegio=pulso=lambda *a,**k:None
     Am=[(45,57,60,64),(41,53,57,60),(48,55,60,64),(43,55,59,62)];Dm=[(38,53,57,62),(46,53,58,62),(41,53,57,60),(45,52,57,61)];Te=[(33,45,52,57),(33,44,53,56),(29,41,53,56),(32,44,52,59)];Do=[(48,60,64,67),(43,59,62,67),(45,57,60,64),(41,57,60,65)]
     # A: curiosidad y humor
     a_,b_=I('bus'),I('bunker');arpegio(a_+.3,b_,Am,.080);colch(a_,b_,Am,.060);pulso(I('planetabus'),I('ras'),33,.11,.6)
@@ -121,11 +123,23 @@ if T>fin+5:
         for j,q in enumerate(sorted({round(c,3) for c in ev['cortes']})[1:]):
             if lej(q):x=f(R.normal(size=len(u)),500,5200)*np.sin(np.pi*np.clip(u/.42,0,1))**2*(.4+u/.42);pon(x/np.abs(x).max(),q-.26,.17,(-1)**j*.5)
         for q,a,b in ev['pun']:
-            if a!=b:v_=np.arange(int(.16*sr))/sr;pon(np.sin(2*np.pi*(70*v_+55*(1-np.exp(-v_*40))/40))*np.exp(-v_*26),q,.34)
+            if a!=b:v_=np.arange(int(.16*sr))/sr;pon(np.sin(2*np.pi*(70*v_+55*(1-np.exp(-v_*40))/40))*np.exp(-v_*26),q,.20)
         ult=-9
         for a,b,s_ in sub:
             if any(c.isdigit() for c in s_) and a-ult>1.2:pon(pua(88,.5,.2),a+.05,.075,.25);pon(pua(95,.5,.2),a+.12,.060,-.25);ult=a
         pon(viento(.5,900,7000,.42,.05),P['titulo']['t0']+.6,.10)
 ir=R.normal(size=(int(1.8*sr),2))*np.exp(-np.arange(int(1.8*sr))/sr*3.4)[:,None];ir=np.column_stack([f(ir[:,0],5000),f(ir[:,1],5000)]);W=np.column_stack([fftconvolve(M[:,c],ir[:,c])[:n] for c in(0,1)]);M=M+W/np.abs(W).max()*np.abs(M).max()*.22
-du=1-.55*np.clip(sosfiltfilt(butter(1,3,'low',fs=sr,output='sos'),np.abs(v))*7,0,1);X=np.tanh(M*du[:,None]*1.05)*.8+v[:,None];X*=np.clip((T-t)/.35,0,1)[:,None];X=X/np.abs(X).max()*.89
+av=np.abs(v);lo=lambda q:np.clip(sosfiltfilt(butter(1,q,'low',fs=sr,output='sos'),av)*7,0,1);du=1-.55*lo(3);G=0
+if MUS:
+    from musica import *;I=lambda i:P[i]['t0']
+    SEC=[('velocidades','titulo','crece',116,LAm,1),('titulo','bus','fuerte',116,LAm,1.12),('bus','planetabus','divertido',108,LAm,1),('planetabus','ras','groove',106,LAm,1),('ras','suave','fuerte',118,TEN,1),('suave','bunker','divertido',104,DOM,.95),('bunker','aire','intriga',96,TEN,.95),
+     ('aire','idea','fuerte',122,LAm,1),('idea','pista','bossa',112,JAZ,1),('pista','estacion','groove',108,REm,1),('estacion','barreno','espacio',92,DOM,1),('barreno','ola','divertido',110,LAm,1),('ola','lista','fuerte',118,LAm,1),('lista','circulos','intriga',100,TEN,.95),('circulos','polo','groove',104,DOM,1),
+     ('polo','bulto','bossa',108,JAZ,1),('bulto','migra','intriga',100,TEN,1),('migra','hundido','fuerte',112,LAm,1),('hundido','peso','groove',106,REm,1),('peso','sol','divertido',108,LAm,1),('sol','luna','groove',104,TEN,1),('luna','repaso','espacio',96,LAm,1),('repaso','pasos','fuerte',116,TEN,1),('pasos','madrid','crece',118,LAm,1.03),('madrid','camino','final_feliz',116,DOM,1.15),('camino','final','divertido',108,LAm,1),('final',None,'espacio',90,LAm,1.05)]
+    G=compone(T,[(I(a),I(b) if b else T,*q) for a,b,*q in SEC],[(L('salto',1,-.35),.5),(L('sonido',1,-1.0),.6),(L('bulto',3),.55),(I('madrid'),.35),(I('titulo'),.22),(L('bici',1,.12),.4),(I('suave')+10.6,.35)])
+    # baja al hablar y sube en los huecos; el volumen final se mide contra la voz en la banda que sí suena en un móvil
+    bm=lambda x:np.sqrt((sosfilt(butter(2,[300,6000],'band',fs=sr,output='sos'),x)[av>.02]**2).mean());G*=(1-.42*lo(2.2))[:,None];G*=bm(v)/bm(G.mean(1))*10**(-float(sys.argv[6] if len(sys.argv)>6 else 11)/20)
+M*=(.85 if MUS else 1);X=np.tanh((M*du[:,None]+G)*1.05)*.8/(1 if not MUS else .8)+v[:,None];X*=np.clip((T-t)/.35,0,1)[:,None]
+if MUS:X=np.where(np.abs(X)>.72,np.sign(X)*(.72+.25*np.tanh((np.abs(X)-.72)/.25)),X)
+X=X/np.abs(X).max()*.89
+if MUS:np.savez(S+'/pistas.npz',v=v[::3].astype('f4'),g=G.mean(1)[::3].astype('f4'),m=(M*du[:,None]).mean(1)[::3].astype('f4'))
 wavfile.write(out,sr,(X*32767).astype(np.int16));print('ok',T,'s voz rms',round(float(np.sqrt((v**2).mean())),3),'fondo rms',round(float(np.sqrt(((M*du[:,None])**2).mean())),3))
