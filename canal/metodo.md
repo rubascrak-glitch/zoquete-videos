@@ -1,5 +1,7 @@
 # Método del canal
 
+El proceso que se sigue en cada vídeo está en `.claude/skills/nuevo-video/SKILL.md`. Aquí está el análisis del que sale.
+
 Sacado de los guiones de dos vídeos de Argo YTA (datos vistos el 24-12-2026):
 
 - `7iBBMzJmhi8`, "Así moneticé este canal faceless en 7 días": 51.000 visitas, 7:39
@@ -28,7 +30,7 @@ Copiamos la **estructura**. No copiamos frases, imágenes, miniaturas ni datos.
 4. Se abre la siguiente pregunta antes de cerrar la anterior.
 5. La respuesta principal va al final.
 6. No se anuncia el final: nada de "en resumen" ni "gracias por ver el vídeo".
-7. En cada minuto hay algo que solo diría Zoquete: opinión, broma o error propio.
+7. En cada minuto hay algo que solo podría decir el dueño del canal: opinión, broma o algo que le pasó.
 8. Frases cortas. Él habla a unas 185 palabras por minuto; 8 minutos son unas 1.450 palabras.
 9. Todo dato se comprueba antes de grabar.
 
@@ -61,7 +63,7 @@ Son los umbrales que da él, no cifras oficiales de YouTube:
 
 ## Miniaturas de la competencia (vistas el 24-12-2026)
 
-- **Argo YTA:** mismo personaje en 3 de 4 miniaturas, una palabra enorme y una pantalla con un número. Se le reconoce sin leer el canal. Zoquete puede cumplir ese papel.
+- **Argo YTA:** mismo personaje en 3 de 4 miniaturas, una palabra enorme y una pantalla con un número. Se le reconoce sin leer el canal. Nosotros no usamos personaje: nuestra marca es la imagen realista.
 - **ABISMO:** una escena gigante y realista con algo cotidiano al lado para dar escala, y de 2 a 5 palabras. Su mejor vídeo reciente (4,3 M) es un antes y después en dos mitades.
 - **Anatomía de un Hackeo:** plantilla fija: etiqueta roja, titular blanco y dato en amarillo.
 - **Neurika:** "¡Míralo antes de que lo borren!" y escenas falsas. No lo copiamos: promete lo que no hay.

@@ -1,0 +1,41 @@
+---
+name: nuevo-video
+description: Proceso fijo para crear cada vídeo largo del canal (tema, miniatura, título, guion, revisión cada 15 segundos, final enlazado y lectura de datos). Usar al empezar, escribir o revisar cualquier vídeo del canal.
+---
+# Nuevo vídeo, paso a paso
+
+Método sacado del vídeo `7iBBMzJmhi8` (Argo YTA). Se copia la estructura, nunca frases, imágenes ni datos. No se escribe el guion hasta tener miniatura y título.
+
+## 1. Diagnóstico del vídeo anterior
+Pedir a la persona dos números de YouTube Studio y arreglar primero lo que falle:
+- CTR por debajo del 6 %: fallan miniatura y título.
+- Duración media por debajo del 25-30 %: falla el guion. Buscar en la gráfica de retención el segundo exacto de cada caída.
+(Son los umbrales de Argo, no cifras oficiales.) Con el primer vídeo no hay datos: saltar.
+
+## 2. Miniatura primero, título después
+- Tres propuestas de miniatura. Una sola cosa en la imagen: lo que pasa en el vídeo. Tres palabras como mucho, que digan lo que el título no dice.
+- Prueba de un segundo: reducir a 168x94, tapar el título. Si no se entiende de qué va, se descarta.
+- Buscar en Nexlev los vídeos con más visitas del tema y copiar la FORMA del título. Comprobar las visitas con `youtube_video_details`: el buscador las devuelve cortadas.
+
+## 3. Primeros segundos
+- Escribir tres arranques. Marcar en rojo cada frase que no sea lo que promete la miniatura y quitarla.
+- Frase 1: lo que la persona vino a ver. Frase 2: abre una pregunta que se responde quedándose. Sin saludo ni presentación.
+
+## 4. Mitad del vídeo
+- Cada 10-15 segundos algo que no se espera: dato, giro o pregunta.
+- Abrir la siguiente pregunta antes de cerrar la anterior.
+- Generar la voz y pasar `python3 motor/revisa.py linea.json`. El programa solo caza lo mecánico: leer también cada trozo y marcar en rojo el que no aporte nada nuevo. Reescribir hasta que no quede ninguno.
+
+## 5. Final
+- La respuesta principal va al final de verdad. Prohibido "en resumen", "para terminar" y "gracias por ver".
+- Última frase: una pregunta que responde OTRO vídeo nuestro. Decidir ese vídeo antes de publicar.
+
+## 6. Lo que casi nadie hace
+- Cada minuto, al menos una cosa que solo podría decir el dueño del canal: opinión, broma o algo que le pasó.
+- Las anécdotas se le piden a la persona. No inventar vivencias y presentarlas como reales.
+- Nada de guion de IA tal cual ni copia de un viral: YouTube puede no monetizarlo por contenido reutilizado.
+
+## Antes de publicar
+- Más de 8 minutos. Cada dato, con su fuente en la descripción.
+- Imagen realista en 3D, sin personaje. Créditos de los modelos que lo exijan.
+- Marcar en YouTube el contenido alterado o sintético si procede, y decir que la voz es de IA si lo es.

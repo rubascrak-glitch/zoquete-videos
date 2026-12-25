@@ -1,600 +1,596 @@
 1
-00:00:00,349 --> 00:00:02,475
+00:00:00,349 --> 00:00:02,468
 La Tierra acaba de frenar en seco.
 
 2
-00:00:02,975 --> 00:00:03,641
+00:00:02,968 --> 00:00:03,670
 Y tú no.
 
 3
-00:00:04,391 --> 00:00:07,900
+00:00:04,420 --> 00:00:08,030
 Si estás en el ecuador, sales disparado hacia el este a mil seiscientos
 
 4
-00:00:07,900 --> 00:00:09,284
+00:00:08,030 --> 00:00:09,454
 setenta kilómetros por hora.
 
 5
-00:00:09,784 --> 00:00:12,346
+00:00:09,954 --> 00:00:12,331
 En Madrid, a unos mil doscientos setenta.
 
 6
-00:00:12,796 --> 00:00:14,994
+00:00:12,781 --> 00:00:15,073
 Mi plan era agarrarme a una farola.
 
 7
-00:00:15,494 --> 00:00:17,743
+00:00:15,573 --> 00:00:17,798
 La farola tenía el mismo plan conmigo.
 
 8
-00:00:18,493 --> 00:00:22,292
+00:00:18,548 --> 00:00:22,440
 Pero hay dos lugares en el planeta donde el frenazo casi ni se nota.
 
 9
-00:00:22,792 --> 00:00:24,350
+00:00:22,940 --> 00:00:24,549
 Parecen el refugio perfecto.
 
 10
-00:00:24,850 --> 00:00:27,426
+00:00:25,049 --> 00:00:27,622
 Lo parecen. Luego verás por qué son una trampa.
 
 11
-00:00:28,176 --> 00:00:31,940
+00:00:28,372 --> 00:00:32,102
 Y al final te digo dónde me quedaría yo. He hecho las cuentas con el mapa
 
 12
-00:00:31,940 --> 00:00:34,621
+00:00:32,102 --> 00:00:34,759
 real de la Tierra, y la respuesta no me la esperaba.
 
 13
-00:00:35,221 --> 00:00:38,768
-Por cierto, soy Zoquete. Un zoquete es un trozo de madera. Y también
+00:00:35,359 --> 00:00:37,465
+Vamos a frenar la Tierra, paso a paso.
 
 14
-00:00:38,768 --> 00:00:41,115
-alguien a quien le cuesta entender las cosas.
+00:00:37,965 --> 00:00:41,557
+Y a buscar el único rincón donde tendrías alguna posibilidad.
 
 15
-00:00:41,615 --> 00:00:42,725
-Yo soy las dos.
-
-16
-00:00:43,925 --> 00:00:47,268
+00:00:42,757 --> 00:00:46,129
 Para entender por qué sales volando, piensa en un autobús.
 
-17
-00:00:47,768 --> 00:00:51,763
+16
+00:00:46,629 --> 00:00:50,501
 Frena de golpe, y tú sigues hacia delante, hasta conocer muy de cerca al
 
-18
-00:00:51,763 --> 00:00:52,318
+17
+00:00:50,501 --> 00:00:51,039
 conductor.
 
-19
-00:00:53,068 --> 00:00:55,155
+18
+00:00:51,789 --> 00:00:53,785
 Pues ahora mismo vas montado en uno.
 
-20
-00:00:55,655 --> 00:00:59,017
+19
+00:00:54,285 --> 00:00:57,717
 Se llama Tierra, da una vuelta al día, y no lleva cinturones.
 
-21
-00:00:59,617 --> 00:01:02,042
+20
+00:00:58,317 --> 00:01:00,736
 No lo notas porque todo se mueve contigo.
 
-22
-00:01:02,542 --> 00:01:06,252
+21
+00:01:01,236 --> 00:01:04,924
 El suelo, tu casa, el café, y hasta el aire que respiras.
 
-23
-00:01:06,852 --> 00:01:09,924
+22
+00:01:05,524 --> 00:01:08,503
 Entonces, si el suelo se para, ¿acabas en el espacio?
 
-24
-00:01:10,424 --> 00:01:14,628
+23
+00:01:09,003 --> 00:01:13,363
 No. Para escapar de la Tierra hacen falta unos cuarenta mil kilómetros por
 
-25
-00:01:14,628 --> 00:01:14,912
+24
+00:01:13,363 --> 00:01:13,657
 hora.
 
-26
-00:01:15,412 --> 00:01:16,666
+25
+00:01:14,157 --> 00:01:15,420
 Tú vas a mil y pico.
 
-27
-00:01:17,266 --> 00:01:21,060
+26
+00:01:16,020 --> 00:01:19,722
 Así que ni siquiera tienes el consuelo de ver las estrellas. Sales en
 
-28
-00:01:21,060 --> 00:01:22,820
+27
+00:01:19,722 --> 00:01:21,439
 horizontal, casi a ras de suelo.
 
-29
-00:01:23,320 --> 00:01:25,134
+28
+00:01:21,939 --> 00:01:23,731
 Y a ras de suelo hay cosas.
 
-30
-00:01:25,634 --> 00:01:27,169
+29
+00:01:24,231 --> 00:01:25,813
 Edificios, por ejemplo.
 
-31
-00:01:28,069 --> 00:01:31,508
+30
+00:01:26,713 --> 00:01:30,303
 Ya sé lo que estás pensando. ¿Y si salto justo antes de que frene?
 
-32
-00:01:32,008 --> 00:01:36,453
+31
+00:01:30,803 --> 00:01:35,342
 Da igual. En el aire también ibas a toda velocidad. Solo caes un poco más
 
-33
-00:01:36,453 --> 00:01:38,097
+32
+00:01:35,342 --> 00:01:37,021
 tarde, y un poco más lejos.
 
-34
-00:01:38,847 --> 00:01:42,287
+33
+00:01:37,771 --> 00:01:41,169
 Vale. Pues me encierro en un búnker, atado a la pared y rodeado de
 
-35
-00:01:42,287 --> 00:01:42,808
+34
+00:01:41,169 --> 00:01:41,683
 colchones.
 
-36
-00:01:43,308 --> 00:01:44,660
+35
+00:01:42,183 --> 00:01:43,491
 Problema resuelto, ¿no?
 
-37
-00:01:45,160 --> 00:01:49,172
+36
+00:01:43,991 --> 00:01:47,983
 Es que todavía no ha llegado lo peor. He dicho que el suelo ha frenado. No
 
-38
-00:01:49,172 --> 00:01:50,419
+37
+00:01:47,983 --> 00:01:49,223
 he dicho nada del aire.
 
-39
-00:01:51,319 --> 00:01:53,203
+38
+00:01:50,123 --> 00:01:51,972
 El aire también giraba con la Tierra.
 
-40
-00:01:53,703 --> 00:01:54,943
+39
+00:01:52,472 --> 00:01:53,685
 Y nadie le ha avisado.
 
-41
-00:01:55,543 --> 00:01:59,543
+40
+00:01:54,285 --> 00:01:58,242
 El viento más fuerte medido en un tornado rondó los quinientos kilómetros
 
-42
-00:01:59,543 --> 00:02:00,036
+41
+00:01:58,242 --> 00:01:58,730
 por hora.
 
-43
-00:02:00,536 --> 00:02:04,190
+42
+00:01:59,230 --> 00:02:02,814
 Fue en Oklahoma, en mil novecientos noventa y nueve, y arrancó casas
 
-44
-00:02:04,190 --> 00:02:05,157
+43
+00:02:02,814 --> 00:02:03,762
 enteras del suelo.
 
-45
-00:02:05,757 --> 00:02:08,244
+44
+00:02:04,362 --> 00:02:06,760
 Este viento, en el ecuador, va a más del triple.
 
-46
-00:02:08,744 --> 00:02:12,260
+45
+00:02:07,260 --> 00:02:10,788
 Y no es una columna que pasa por tu calle. Es la atmósfera entera.
 
-47
-00:02:12,860 --> 00:02:16,681
+46
+00:02:11,388 --> 00:02:15,296
 Allí iría más rápido que el sonido. O sea, que no lo oirías venir.
 
-48
-00:02:17,181 --> 00:02:19,066
+47
+00:02:15,796 --> 00:02:17,679
 Me parece hasta de mala educación.
 
-49
-00:02:19,816 --> 00:02:23,976
+48
+00:02:18,429 --> 00:02:22,607
 Arranca árboles, coches y edificios. Y luego usa los árboles, los coches y
 
-50
-00:02:23,976 --> 00:02:26,281
+49
+00:02:22,607 --> 00:02:24,922
 los edificios contra lo que quede en pie.
 
-51
-00:02:26,781 --> 00:02:29,382
+50
+00:02:25,422 --> 00:02:28,094
 Mi búnker, de pronto, tiene unas vistas preciosas.
 
-52
-00:02:30,282 --> 00:02:33,631
+51
+00:02:28,994 --> 00:02:32,217
 Vale. Entonces quizá el truco sea no estar en el suelo.
 
-53
-00:02:34,231 --> 00:02:38,314
+52
+00:02:32,817 --> 00:02:36,938
 Estás en un avión, a diez mil metros, viendo una película mala. La Tierra
 
-54
-00:02:38,314 --> 00:02:38,650
+53
+00:02:36,938 --> 00:02:37,277
 frena.
 
-55
-00:02:39,150 --> 00:02:41,553
+54
+00:02:37,777 --> 00:02:40,123
 Y al principio puede que no notes casi nada.
 
-56
-00:02:42,303 --> 00:02:45,852
+55
+00:02:40,873 --> 00:02:44,374
 El avión vuela apoyado en el aire, y el aire sigue moviéndose igual que
 
-57
-00:02:45,852 --> 00:02:46,651
+56
+00:02:44,374 --> 00:02:45,163
 hace un segundo.
 
-58
-00:02:47,151 --> 00:02:49,194
+57
+00:02:45,663 --> 00:02:47,772
 Tú, tan tranquilo. Pides otro zumo.
 
-59
-00:02:49,694 --> 00:02:52,028
+58
+00:02:48,272 --> 00:02:50,664
 Hasta que alguien pregunta dónde vais a aterrizar.
 
-60
-00:02:52,778 --> 00:02:56,993
+59
+00:02:51,414 --> 00:02:55,571
 Porque la pista está quieta, y tú pasas por encima a más de mil kilómetros
 
-61
-00:02:56,993 --> 00:02:58,132
+60
+00:02:55,571 --> 00:02:56,694
 por hora de propina.
 
-62
-00:02:58,632 --> 00:03:02,186
+61
+00:02:57,194 --> 00:03:00,707
 Y la pista ya no es una pista. Es una colección de trozos.
 
-63
-00:03:02,686 --> 00:03:06,314
+62
+00:03:01,207 --> 00:03:04,991
 El avión no te salva. Te deja verlo todo desde un buen asiento.
 
-64
-00:03:07,064 --> 00:03:11,083
+63
+00:03:05,741 --> 00:03:09,858
 Mejor le iría a la Estación Espacial. Su órbita no depende de que el suelo
 
-65
-00:03:11,083 --> 00:03:11,355
+64
+00:03:09,858 --> 00:03:10,137
 gire.
 
-66
-00:03:11,855 --> 00:03:15,871
+65
+00:03:10,637 --> 00:03:14,719
 Los astronautas estarían perfectamente. Solo que sin nadie a quien llamar.
 
-67
-00:03:16,371 --> 00:03:19,739
+66
+00:03:15,219 --> 00:03:18,534
 Y desde su ventana verían moverse algo mucho más pesado que el aire.
 
-68
-00:03:20,639 --> 00:03:24,316
+67
+00:03:19,434 --> 00:03:23,023
 Haz la prueba. Llena un barreño de agua, muévelo, y páralo de golpe.
 
-69
-00:03:24,816 --> 00:03:28,279
+68
+00:03:23,523 --> 00:03:26,627
 El barreño se para. El agua se va de excursión por el pasillo.
 
-70
-00:03:28,879 --> 00:03:31,869
+69
+00:03:27,227 --> 00:03:30,272
 Con el océano pasa lo mismo, pero el pasillo es tu continente.
 
-71
-00:03:32,369 --> 00:03:36,023
+70
+00:03:30,772 --> 00:03:34,380
 El agua sigue hacia el este, y se sube a la tierra por las costas del
 
-72
-00:03:36,023 --> 00:03:36,341
+71
+00:03:34,380 --> 00:03:34,693
 oeste.
 
-73
-00:03:36,841 --> 00:03:40,333
+72
+00:03:35,193 --> 00:03:38,578
 No es una ola que rompe y se va. Es el mar cambiando de sitio.
 
-74
-00:03:41,083 --> 00:03:44,673
+73
+00:03:39,328 --> 00:03:43,071
 Yo una vez perdí una chancla en la playa, y me pareció una tragedia.
 
-75
-00:03:45,423 --> 00:03:47,843
+74
+00:03:43,821 --> 00:03:46,266
 Así que la lista de sitios malos va creciendo.
 
-76
-00:03:48,343 --> 00:03:51,446
+75
+00:03:46,766 --> 00:03:50,060
 La costa, mal. La ciudad, mal. El ecuador, fatal.
 
-77
-00:03:51,946 --> 00:03:54,996
+76
+00:03:50,560 --> 00:03:53,599
 ¿Te acuerdas del refugio perfecto? Es el momento de ir.
 
-78
-00:03:55,746 --> 00:03:59,723
+77
+00:03:54,349 --> 00:03:58,427
 Cuanto más te alejas del ecuador, más pequeño es el círculo que recorres
 
-79
-00:03:59,723 --> 00:04:01,325
+78
+00:03:58,427 --> 00:04:00,069
 cada día. Y más despacio vas.
 
-80
-00:04:01,825 --> 00:04:06,049
+79
+00:04:00,569 --> 00:04:04,864
 En el ecuador, mil seiscientos setenta. En Madrid, mil doscientos setenta.
 
-81
-00:04:06,549 --> 00:04:07,746
+80
+00:04:05,364 --> 00:04:06,532
 ¿Y en el polo exacto?
 
-82
-00:04:08,246 --> 00:04:08,633
+81
+00:04:07,032 --> 00:04:07,428
 Cero.
 
-83
-00:04:09,233 --> 00:04:13,402
+82
+00:04:08,028 --> 00:04:12,094
 Allí solo das vueltas sobre ti mismo, como un pollo asado, pero muy lento.
 
-84
-00:04:13,402 --> 00:04:14,416
+83
+00:04:12,094 --> 00:04:13,084
 Una vuelta al día.
 
-85
-00:04:15,166 --> 00:04:18,215
+84
+00:04:13,834 --> 00:04:16,849
 Así que estás en el Polo Sur, con tu café. La Tierra frena.
 
-86
-00:04:18,715 --> 00:04:20,339
+85
+00:04:17,349 --> 00:04:19,000
 Y a ti ni se te mueve el café.
 
-87
-00:04:22,439 --> 00:04:26,501
+86
+00:04:21,100 --> 00:04:25,248
 El viento y el caos acabarán llegando, claro. Pero el primer golpe te lo
 
-88
-00:04:26,501 --> 00:04:27,234
+87
+00:04:25,248 --> 00:04:25,996
 has ahorrado.
 
-89
-00:04:27,734 --> 00:04:30,739
+88
+00:04:26,496 --> 00:04:29,578
 Ya está. El Polo Sur. Hay hasta una base científica.
 
-90
-00:04:31,239 --> 00:04:35,154
+89
+00:04:30,078 --> 00:04:34,171
 Yo ya estaba haciendo la maleta. Y entonces miré qué hacía el mar después.
 
-91
-00:04:36,054 --> 00:04:40,008
+90
+00:04:35,071 --> 00:04:38,964
 La Tierra no es una bola perfecta. Al girar, se ensancha por el centro.
 
-92
-00:04:40,508 --> 00:04:44,439
+91
+00:04:39,464 --> 00:04:43,460
 El mar del ecuador está unos veintiún kilómetros más lejos del centro del
 
-93
-00:04:44,439 --> 00:04:46,162
+92
+00:04:43,460 --> 00:04:45,211
 planeta que el mar de los polos.
 
-94
-00:04:46,662 --> 00:04:50,293
+93
+00:04:45,711 --> 00:04:49,420
 Y el giro ayuda a mantener ahí toda esa agua. ¿Qué es lo que acabamos de
 
-95
-00:04:50,293 --> 00:04:50,646
+94
+00:04:49,420 --> 00:04:49,780
 quitar?
 
-96
-00:04:51,146 --> 00:04:51,777
+95
+00:04:50,280 --> 00:04:50,904
 El giro.
 
-97
-00:04:52,377 --> 00:04:54,812
+96
+00:04:51,504 --> 00:04:54,014
 Sin él, el agua se va hacia los polos.
 
-98
-00:04:55,312 --> 00:04:56,724
+97
+00:04:54,514 --> 00:04:55,902
 Mira cómo cambia el mapa.
 
-99
-00:05:04,224 --> 00:05:07,895
+98
+00:05:03,402 --> 00:05:06,998
 Unos cartógrafos de la empresa Esri lo calcularon en dos mil diez.
 
-100
-00:05:08,395 --> 00:05:12,401
+99
+00:05:07,498 --> 00:05:11,538
 Les salieron dos océanos enormes, uno en cada polo. Y en medio, un solo
 
-101
-00:05:12,401 --> 00:05:14,996
+100
+00:05:11,538 --> 00:05:14,156
 continente que da la vuelta entera al planeta.
 
-102
-00:05:16,796 --> 00:05:20,531
+101
+00:05:15,956 --> 00:05:19,673
 Yo he repetido la cuenta a mi manera, y a mí me quedan algunos mares en el
 
-103
-00:05:20,531 --> 00:05:20,935
+102
+00:05:19,673 --> 00:05:20,075
 ecuador.
 
-104
-00:05:21,435 --> 00:05:24,865
+103
+00:05:20,575 --> 00:05:24,194
 Pero en lo importante coincidimos. El agua se va a los polos.
 
-105
-00:05:25,615 --> 00:05:26,934
+104
+00:05:24,944 --> 00:05:26,259
 ¿Y mi refugio con café?
 
-106
-00:05:27,434 --> 00:05:29,711
+105
+00:05:26,759 --> 00:05:29,060
 Con más de cuatro kilómetros de agua encima.
 
-107
-00:05:30,211 --> 00:05:34,558
+106
+00:05:29,560 --> 00:05:33,951
 El mejor sitio del primer minuto es el peor sitio de después. Esa era la
 
-108
-00:05:34,558 --> 00:05:34,980
+107
+00:05:33,951 --> 00:05:34,378
 trampa.
 
-109
-00:05:36,780 --> 00:05:38,997
+108
+00:05:36,178 --> 00:05:38,341
 Entonces, ¿al ecuador? Tampoco.
 
-110
-00:05:39,497 --> 00:05:43,796
+109
+00:05:38,841 --> 00:05:43,089
 Al irse el mar, esas tierras se quedan altísimas. Bogotá acabaría a casi
 
-111
-00:05:43,796 --> 00:05:46,542
+110
+00:05:43,089 --> 00:05:45,803
 siete kilómetros sobre el nuevo nivel del mar.
 
-112
-00:05:47,042 --> 00:05:49,332
+111
+00:05:46,303 --> 00:05:48,635
 Y a esa altura, respirar es un deporte.
 
-113
-00:05:50,082 --> 00:05:54,033
+112
+00:05:49,385 --> 00:05:53,379
 Y aún falta mirar el reloj. Si la Tierra no gira, el Sol tarda un año
 
-114
-00:05:54,033 --> 00:05:55,922
+113
+00:05:53,379 --> 00:05:55,289
 entero en dar la vuelta al cielo.
 
-115
-00:05:56,422 --> 00:05:59,377
+114
+00:05:55,789 --> 00:05:58,720
 Unos seis meses de día, y unos seis meses de noche.
 
-116
-00:06:00,127 --> 00:06:03,127
+115
+00:05:59,470 --> 00:06:02,486
 Medio año asándote, y medio año congelándote.
 
-117
-00:06:03,627 --> 00:06:05,632
+116
+00:06:02,986 --> 00:06:04,932
 Y yo que me quejo del cambio de hora.
 
-118
-00:06:06,382 --> 00:06:09,736
+117
+00:06:05,682 --> 00:06:09,212
 Lo gracioso es que la Tierra está frenando de verdad. Ahora mismo.
 
-119
-00:06:10,236 --> 00:06:13,515
+118
+00:06:09,712 --> 00:06:13,278
 La Luna mueve las mareas, y las mareas van gastando el giro.
 
-120
-00:06:14,115 --> 00:06:17,326
+119
+00:06:13,878 --> 00:06:17,132
 Cada siglo, el día se alarga casi dos milésimas de segundo.
 
-121
-00:06:17,826 --> 00:06:21,242
+120
+00:06:17,632 --> 00:06:21,099
 Así que, si hoy se te está haciendo largo, técnicamente tienes razón.
 
-122
-00:06:22,142 --> 00:06:26,356
+121
+00:06:21,999 --> 00:06:26,295
 Hace seiscientos veinte millones de años, un día duraba solo unas veintidós
 
-123
-00:06:26,356 --> 00:06:26,693
+122
+00:06:26,295 --> 00:06:26,638
 horas.
 
-124
-00:06:27,193 --> 00:06:31,091
+123
+00:06:27,138 --> 00:06:31,024
 Dos horas menos para dormir. No me extraña que nadie construyera nada.
 
-125
-00:06:31,591 --> 00:06:35,648
+124
+00:06:31,524 --> 00:06:35,485
 Tranquilo, a ese ritmo no vas a salir volando. Pero yo te debo una
 
-126
-00:06:35,648 --> 00:06:36,262
+125
+00:06:35,485 --> 00:06:36,085
 respuesta.
 
-127
-00:06:37,012 --> 00:06:38,794
+126
+00:06:36,835 --> 00:06:38,694
 Repasemos, que hasta yo me pierdo.
 
-128
-00:06:39,294 --> 00:06:43,531
+127
+00:06:39,194 --> 00:06:43,436
 En el ecuador, te lanza el frenazo. En la costa, te barre el mar. En el
 
-129
-00:06:43,531 --> 00:06:47,232
+128
+00:06:43,436 --> 00:06:47,141
 polo, te ahogas después. Y en lo más alto, te quedas sin aire.
 
-130
-00:06:47,732 --> 00:06:49,126
+129
+00:06:47,641 --> 00:06:48,944
 ¿Queda algún sitio libre?
 
-131
-00:06:50,026 --> 00:06:54,032
+130
+00:06:49,844 --> 00:06:53,805
 Primer paso. Que el frenazo te pille en un polo. Es donde menos golpe te
 
-132
-00:06:54,032 --> 00:06:54,421
+131
+00:06:53,805 --> 00:06:54,190
 llevas.
 
-133
-00:06:54,921 --> 00:06:57,879
+132
+00:06:54,690 --> 00:06:57,724
 Segundo paso. No te quedes. El mar viene hacia ti.
 
-134
-00:06:58,379 --> 00:07:02,336
+133
+00:06:58,224 --> 00:07:02,260
 Tercer paso. Busca la franja del planeta donde el mar apenas cambia de
 
-135
-00:07:02,336 --> 00:07:02,732
+134
+00:07:02,260 --> 00:07:02,663
 altura.
 
-136
-00:07:03,332 --> 00:07:07,215
+135
+00:07:03,263 --> 00:07:07,083
 En las dos cuentas, la de Esri y la mía, esa franja cae alrededor de los
 
-137
-00:07:07,215 --> 00:07:08,671
+136
+00:07:07,083 --> 00:07:08,516
 cuarenta grados de latitud.
 
-138
-00:07:09,171 --> 00:07:13,724
+137
+00:07:09,016 --> 00:07:13,634
 Más al norte, París, bajo dos kilómetros de agua. Más al sur, Bogotá, casi
 
-139
-00:07:13,724 --> 00:07:14,277
+138
+00:07:13,634 --> 00:07:14,196
 sin aire.
 
-140
-00:07:14,777 --> 00:07:17,682
+139
+00:07:14,696 --> 00:07:17,567
 Y justo en medio, a cuarenta grados, ¿sabes qué hay?
 
-141
-00:07:18,432 --> 00:07:18,986
+140
+00:07:18,317 --> 00:07:18,950
 Madrid.
 
-142
-00:07:19,486 --> 00:07:22,295
+141
+00:07:19,450 --> 00:07:22,414
 La misma ciudad de la que salías volando al principio.
 
-143
-00:07:23,795 --> 00:07:27,103
+142
+00:07:23,914 --> 00:07:27,367
 Seca, con aire, y en mi mapa, con el mar mucho más cerca que ahora.
 
-144
-00:07:27,603 --> 00:07:30,883
+143
+00:07:27,867 --> 00:07:31,116
 Siglos pidiendo playa, y solo había que parar el planeta.
 
-145
-00:07:32,083 --> 00:07:36,080
+144
+00:07:32,316 --> 00:07:36,385
 Eso sí, desde el Polo Norte son cinco mil quinientos kilómetros. Con un
 
-146
-00:07:36,080 --> 00:07:37,769
+145
+00:07:36,385 --> 00:07:38,104
 océano pisándote las chanclas.
 
-147
-00:07:38,269 --> 00:07:40,692
+146
+00:07:38,604 --> 00:07:40,942
 Yo lo he pensado bien, y prefiero la farola.
 
-148
-00:07:41,592 --> 00:07:45,619
+147
+00:07:41,842 --> 00:07:45,868
 Aunque hay algo que frena la Tierra cada día, y está ahí arriba, tan
 
-149
-00:07:45,619 --> 00:07:46,211
+148
+00:07:45,868 --> 00:07:46,460
 tranquila.
 
-150
-00:07:46,711 --> 00:07:49,054
+149
+00:07:46,960 --> 00:07:49,414
 ¿Qué pasaría si mañana desapareciera la Luna?
 

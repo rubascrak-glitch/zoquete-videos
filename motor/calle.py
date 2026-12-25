@@ -5,7 +5,7 @@ def importa(ruta):
     a=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=ruta);bpy.context.view_layer.update();return [o for o in bpy.data.objects if o not in a]
 def coge(ruta,nombre):
     """importa un modelo y lo deja como colección instanciable, apoyado en z=0 y centrado"""
-    os_=importa(ruta);c=bpy.data.collections.new(nombre)
+    os_=importa(ruta);c=bpy.data.collections.new(nombre);c.use_fake_user=True
     for o in os_:
         for k in list(o.users_collection):k.objects.unlink(o)
         c.objects.link(o)
