@@ -3,9 +3,12 @@
 - **Vídeo:** `tiktok-6-pasos.mp4` (vertical, 1080x1920, 2:58)
 - **Portada:** `portada.jpg`
 
-## Texto (copiar y pegar)
-704.000 visitas con su PRIMER vídeo y sin enseñar la cara 🐄 Te cuento los 6 pasos. ¿En cuál fallas tú? 👇
-#youtube #canalsincara #crecerenyoutube #faceless #creadoresdecontenido
+## TikTok (copiar y pegar)
+Cómo crecer en YouTube SIN CARA: 704.000 visitas con su PRIMER vídeo 🐄 ¿En qué paso fallas tú? 👇
+#crecerenyoutube #canalsincara #youtube #faceless #creadoresdecontenido
+
+## Título para Shorts
+704.000 visitas SIN CARA con su primer vídeo 🐄 #shorts
 
 ## Comentario fijado
 Caso real: el canal Crónicas Del Ayer Pasado, en YouTube. No tengo relación con él. Visitas del 25 de diciembre de 2026. ¿Tú en qué paso fallas: 1, 2, 3, 4, 5 o 6?
