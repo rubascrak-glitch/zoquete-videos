@@ -6,4 +6,4 @@
 - Edificios de Madrid: Overture Maps Foundation, © OpenStreetMap contributors (ODbL)
 - Imagen aérea de Madrid: contiene datos modificados de Copernicus Sentinel 2026
 - Relieve: Terrain Tiles, AWS Open Data (Tilezen, varias fuentes)
-- Voz: sintética (Piper, davefx)
+- Voz: sintética (Supertonic 3, Supertone Inc., licencia MIT)
