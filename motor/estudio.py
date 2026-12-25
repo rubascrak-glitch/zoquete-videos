@@ -469,6 +469,30 @@ def p_guru():
     area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
     camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
     print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
+def p_seis():
+    """miniatura: «6 PASOS» en 3D junto al portátil; la pantalla se rellena después"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc=plato((.03,.02,.05),(.05,.04,.07),.24,700,300,900,halo=(.16,.05,.02));sc.view_settings.exposure=.05;q=random.Random(7)
+    for o in bpy.data.objects:
+        if o.type=='MESH':o.location.z-=1.5
+    ma=rugoso('estante',(.05,.025,.015),(.12,.06,.03),2,.6,.3)
+    for z in(.4,1.9,3.4):caja((0,6,z),(16,.7,.14),ma,.02)
+    for i in range(60):
+        z=(.47,1.97)[i%2];h=q.uniform(.6,1.15);caja((-7.6+i*.26,5.9,z+h/2),(.2,.5,h),laca(q.choice(((.35,.10,.04),(.10,.05,.20),(.30,.18,.05),(.05,.08,.16),(.20,.04,.06))),.5),.02)
+    punto((-4.5,4.6,3.0),(1,.42,.12),420,.3);punto((4.6,4.4,2.6),(1,.40,.12),420,.3);punto((.5,4.6,.9),(.55,.2,1),300,.3)
+    X=-2.22;AV=laca((1.0,.47,.005),.34);bl=laca((.92,.92,.92),.25);bl.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1);bl.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.22
+    fu=bpy.data.fonts.load(S+'/poppins900.ttf')
+    # cada texto se escala a su hueco: centro x, base z, ancho o alto
+    for s,cx_,y_,z_,an_,al_,ma_,gr in(('6',-2.18,-.35,.80,0,2.62,AV,.20),('PASOS',-2.03,-.75,-.03,2.42,0,bl,.10)):
+        o=texto(s,(0,y_,0),1,ma_,gr=gr,rz=0);o.data.font=fu;o.data.bevel_depth=.012;o.data.offset=-.006;o.data.space_character=1.05;o.data.bevel_resolution=4;o.data.resolution_u=24;bpy.context.view_layer.update();bb=[Vector(b) for b in o.bound_box];w0=max(b.x for b in bb)-min(b.x for b in bb);h0=max(b.y for b in bb)-min(b.y for b in bb);f=an_/w0 if an_ else al_/h0;o.scale=(f,f,1);o.rotation_euler=(math.radians(90),0,math.radians(5));mx_=(max(b.x for b in bb)+min(b.x for b in bb))/2;o.location=(cx_-mx_*f,y_,z_-min(b.y for b in bb)*f)
+    gr=laca((.20,.20,.24),.3);gr.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.8;w,h=4.26,2.48;cx,cz=1.58,1.02
+    caja((cx,.42,cz),(w+.20,.09,h+.20),laca((.01,.01,.012),.2),.07,6);caja((cx,.37,cz),(w,.02,h),brilla((1,1,1),.9),0)
+    caja((cx,-.55,cz-h/2-.20),(w+.5,1.9,.13),gr,.05,5)
+    for f in range(4):
+        for k in range(14):caja((cx-1.86+k*.286,.10-f*.24,cz-h/2-.125),(.24,.19,.03),laca((.02,.02,.03),.4),.02,2)
+    area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
+    camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
+    print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
 def p_escalera():
     """miniatura: seis escalones numerados que suben hasta una pantalla; las letras se ponen después"""
     from bpy_extras.object_utils import world_to_camera_view as wc

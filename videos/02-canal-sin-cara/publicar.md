@@ -8,8 +8,8 @@
 El título no dice «6 pasos» ni la cifra: eso ya lo dice la miniatura.
 
 ## Miniatura
-- `miniatura.jpg`: «6 PASOS», la escalera numerada y las 704.148 visitas. Es la principal.
-- `miniatura_B.jpg`: el gurú sin cara con «cópialo», para «Probar y comparar».
+- `miniatura.jpg`: «6 PASOS» en 3D, «cópialo» y el portátil con 704.148 visitas. Es la principal.
+- `miniatura_B.jpg`: la escalera de seis escalones, para «Probar y comparar».
 
 ## Descripción (copiar y pegar)
 Un canal de YouTube sin cara, abierto hace 20 días, y su primer vídeo ya lleva 704.000 visitas. Lo he destripado segundo a segundo: el título, la miniatura, los primeros segundos, la mitad, el final y lo que casi nadie hace. 6 pasos que puedes copiar en tu canal faceless.
@@ -30,7 +30,7 @@ EL CASO
 · El vídeo: https://www.youtube.com/watch?v=LRqhgDJvQHM
 · Los otros dos: https://www.youtube.com/watch?v=4VCZ13ONc1E y https://www.youtube.com/watch?v=ChmcxDfOoh4
 · Segundo ejemplo: Santiago Velasco, https://www.youtube.com/watch?v=rMQilGbg2m8
-· Visitas del 25 de diciembre de 2026; las de Santiago Velasco son aproximadas. Las escenas y las miniaturas que salen son recreaciones mías con muñecos, no imágenes de esos canales. Los comentarios están resumidos.
+· Visitas del 25 de diciembre de 2026; las de Santiago Velasco son aproximadas. Las escenas y las miniaturas que salen son recreaciones mías con muñecos, no imágenes de esos canales. Los comentarios están resumidos. La gráfica de la miniatura es un dibujo: solo se conoce el total.
 
 DATOS
 · 500 canales sin cara en español abiertos en 2026, sacados de la base de datos de Nexlev. Ojo: reúne canales que ya destacan, así que lo normal fuera de ella es peor.
