@@ -1,0 +1,18 @@
+# g3 0.35
+Tienes siete segundos.
+Y tú los gastas en decir hola.
+# tres_s 0.45
+Hola a todos, bienvenidos a mi canal, dale a me gusta.
+Y ya no queda nadie.
+# ctx3 0.35
+Mira cómo empieza uno con setecientas cuatro mil visitas.
+# frio 0.45
+Este empieza así. Enero de mil novecientos veinticinco. Tres de la madrugada. Cinco grados bajo cero.
+Ni hola. A los siete segundos, ya tienes frío.
+# truco3 0.45
+Escribe así tu primera frase. Un sitio, una hora, y un problema.
+Por ejemplo. Son las tres de la madrugada, y alguien llama a tu puerta.
+¿Ves? Ya quieres saber quién es.
+# cierre3 0.8
+El vídeo entero está en mi canal de YouTube. Crece Sin Cara.
+Y ahora dime. ¿Cuál es la primera frase de tu último vídeo?

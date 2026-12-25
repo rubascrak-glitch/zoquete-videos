@@ -73,4 +73,4 @@ const COL={0:['#2f8bff','#0f4fe0','#071d78'],1:['#2f8bff','#0f4fe0','#071d78'],2
 const TIT=['','¿DÓNDE FALLAS?','LA MINIATURA','EL PRINCIPIO','LA MITAD','EL FINAL','NO COPIES'];
 const fondo=id=>PASO[id]||(['gurus','solo','fila','vacas'].includes(id)?7:0);
 const HIT=p=>p.id=='cama'?[['L1',1.15]]:p.id=='solo'?[['L0',.02],['L1',.02]]:p.id=='fabrica'?[['L0',p.D(0)*.6]]:p.id=='clic'?[['L1',p.D(1)*.86]]:[];
-return {E,CAM,PASO,COL,TIT,fondo,HIT}};
+return {E,CAM,PASO,COL,TIT,fondo,HIT,U:{fon,per,cabeza,vaca,casa,bocadillo,cursor,reloj,video,AZ,VE,MO,BL,GR,PI,NA,MA}}};

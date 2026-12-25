@@ -1,0 +1,15 @@
+# g2 0.35
+¿Qué hay debajo de esta cama? Piénsalo un segundo.
+Este vídeo lleva setecientas cuatro mil visitas.
+# cama 0.5
+La miniatura es una familia, durmiendo en una cama.
+Y debajo de la cama, hay vacas.
+# clic 0.45
+¿Por qué hay vacas debajo de la cama?
+¿Lo notas? Eso que acabas de sentir, es un clic.
+# truco2 0.45
+Haz esta prueba. Mira tu miniatura un segundo, y tápala.
+Si no te ha nacido una pregunta, vuelve a empezar.
+Y mírala en el móvil, del tamaño de un sello. Si ahí no se ve la vaca, no hay vaca.
+# cierre2 0.8
+¿Que por qué había vacas? Lo cuento en el vídeo entero, en mi canal de YouTube. Crece Sin Cara.

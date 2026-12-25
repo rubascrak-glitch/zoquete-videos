@@ -1,0 +1,18 @@
+# g5 0.35
+La peor frase para acabar un vídeo, es esta.
+# cinco_s 0.45
+Bueno, pues eso es todo, gracias por ver el vídeo.
+¿Te ibas ya? Normal. Ahí nos vamos todos.
+# ctx5 0.35
+Mira cómo acaba uno con setecientas cuatro mil visitas.
+# abuelos 0.45
+Este termina con una pregunta. En casa de tus abuelos, ¿había brasero, o chimenea?
+No te pregunta si te ha gustado. Te pregunta algo que solo sabes tú.
+Trescientos cuarenta y tres comentarios.
+# truco5 0.45
+Haz tu pregunta así. Que se conteste con un recuerdo, y no con un sí.
+Mal. ¿Os ha gustado el vídeo?
+Bien. ¿Cuál es tu peor historia en el dentista?
+# cierre5 0.8
+El vídeo entero está en mi canal de YouTube. Crece Sin Cara.
+Y ahora te toca. ¿Cuál ha sido tu peor vídeo?
