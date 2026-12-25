@@ -29,7 +29,7 @@ def camara(f,**k):
         o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i);o.data.keyframe_insert('lens',frame=i)
     lineal(o);lineal(o.data)
 def ajusta(exp,obt=.5,look='AgX - Medium High Contrast'):
-    sc=bpy.context.scene;sc.cycles.samples=SPP;sc.render.resolution_x=W;sc.render.resolution_y=W*9//16;sc.render.fps=FPS;sc.view_settings.exposure=exp;sc.view_settings.look=look;sc.render.use_motion_blur=True;sc.render.motion_blur_shutter=obt;sc.cycles.use_animated_seed=True;return sc
+    sc=bpy.context.scene;sc.cycles.samples=SPP;sc.render.resolution_x=W;sc.render.resolution_y=W*9//16;sc.render.fps=FPS;sc.view_settings.exposure=exp;sc.view_settings.look=look;sc.render.use_motion_blur=ID in('freno','farola');sc.render.motion_blur_shutter=obt;sc.cycles.use_animated_seed=True;return sc
 P={}
 def abre_calle(g=160):
     bpy.ops.wm.open_mainfile(filepath=S+'/bl/c48.blend');sc=bpy.context.scene;sc.world.node_tree.nodes['giro'].inputs['Rotation'].default_value[2]=sc['sol_az']-math.radians(g);return sc
@@ -70,22 +70,37 @@ def farola():
         A=Vector((P0.x+20,P0.y,2.7)).lerp(med(t)[1]+Vector((0,.5,.35)),s);return (P0,A,mix(17,19,q),.10*math.sin(t*2.2)-.3*ss(t,t2,DUR))
     camara(c)
 P['farola']=farola
-def globo(sol=(-.75,-.55,.35),e_sol=4.2):
-    sc=ini(W,SPP);w=bpy.data.worlds.new('w');sc.world=w;n,l=nodos(w);im=n.new('ShaderNodeTexEnvironment');im.image=bpy.data.images.load(BM+'/night-sky.png');lp=n.new('ShaderNodeLightPath');l.new(im.outputs[0],n['Background'].inputs[0]);l.new(mate(n,l,'MULTIPLY',lp.outputs[0],.32),n['Background'].inputs[1])
+def galaxia(sc,centro,giro=35,via=.62,est=.8,hdr=None,gh=0,fh=1.0):
+    """cielo real de la NASA (Deep Star Maps 2020). centro: hacia dónde queda el centro galáctico. hdr: iluminación aparte, invisible a cámara"""
+    w=bpy.data.worlds.new('w');sc.world=w;n,l=nodos(w);g=lambda ra,de:Vector((math.cos(math.radians(de))*math.cos(math.radians(ra)),math.cos(math.radians(de))*math.sin(math.radians(ra)),math.sin(math.radians(de))))
+    a=g(266.4,-28.94);b=g(192.86,27.13);b=(b-a*a.dot(b)).normalized();d=Vector(centro).normalized();u=Vector((0,0,1));u=(u-d*d.dot(u)).normalized();u=Matrix.Rotation(math.radians(giro),3,d)@u
+    Sk=Matrix((a,b,a.cross(b))).transposed();Wo=Matrix((d,u,d.cross(u))).transposed();e=(Sk@Wo.transposed()).to_euler()
+    tc=n.new('ShaderNodeTexCoord');mp=n.new('ShaderNodeMapping');mp.inputs['Rotation'].default_value=e;l.new(tc.outputs[0],mp.inputs[0]);o=[]
+    for f,k in(('via.exr',via),('est.exr',est)):
+        i=n.new('ShaderNodeTexEnvironment');i.image=bpy.data.images.load(S+'/real/nasa/'+f,check_existing=True);l.new(mp.outputs[0],i.inputs[0]);v=n.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs['Scale'].default_value=k;ga=n.new('ShaderNodeGamma');ga.inputs[1].default_value=1.75 if f=='via.exr' else 1.25;l.new(i.outputs[0],ga.inputs[0]);l.new(ga.outputs[0],v.inputs[0]);o.append(v.outputs[0])
+    s=n.new('ShaderNodeVectorMath');l.new(o[0],s.inputs[0]);l.new(o[1],s.inputs[1]);lp=n.new('ShaderNodeLightPath');mx=n.new('ShaderNodeMix');mx.data_type='RGBA';l.new(lp.outputs[0],mx.inputs[0]);l.new(s.outputs[0],mx.inputs[7]);mx.inputs[6].default_value=(.0015,.002,.004,1)
+    if hdr:
+        i=n.new('ShaderNodeTexEnvironment');i.image=bpy.data.images.load(PH+'/'+hdr+'.hdr');m=n.new('ShaderNodeMapping');m.inputs['Rotation'].default_value[2]=math.radians(gh);l.new(tc.outputs[0],m.inputs[0]);l.new(m.outputs[0],i.inputs[0]);v=n.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs['Scale'].default_value=fh;l.new(i.outputs[0],v.inputs[0]);l.new(v.outputs[0],mx.inputs[6])
+    l.new(mx.outputs[2],n['Background'].inputs[0]);n['Background'].inputs[1].default_value=1
+def luna(p,r=.2,giro=0):
+    x,n,l,b=mt('luna',r=1);b.inputs['Specular IOR Level'].default_value=0;i=n.new('ShaderNodeTexImage');i.image=bpy.data.images.load(S+'/real/nasa/luna_4k.jpg');l.new(i.outputs[0],b.inputs['Base Color']);bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.5;bp.inputs['Distance'].default_value=.01*r;l.new(i.outputs[0],bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal'])
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=r,location=p);o=bpy.context.object;bpy.ops.object.shade_smooth();o.data.materials.append(x);o.rotation_euler=(0,0,math.radians(giro));return o
+def globo(sol=(-.75,-.55,.35),e_sol=4.2,centro=(-.6,1,.1),giro=35,**k):
+    sc=ini(W,SPP);galaxia(sc,centro,giro,**k)
     v=Vector(sol).normalized();s=bpy.data.lights.new('s','SUN');o=bpy.data.objects.new('s',s);sc.collection.objects.link(o);s.energy=e_sol;s.angle=.009;o.rotation_euler=v.to_track_quat('Z','Y').to_euler()
     x,n,l,b=mt('tierra')
     def im(p,cs='sRGB'):t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(p,check_existing=True);t.image.colorspace_settings.name=cs;t.interpolation='Cubic';return t.outputs[0]
-    h=n.new('ShaderNodeHueSaturation');h.inputs[1].default_value=1.12;h.inputs[2].default_value=1.55;l.new(im(BM+'/earth-blue-marble.jpg'),h.inputs[4]);l.new(h.outputs[0],b.inputs['Base Color']);ag=im(BM+'/earth-water.png','Non-Color');l.new(mate(n,l,'SUBTRACT',.95,mate(n,l,'MULTIPLY',ag,.5)),b.inputs['Roughness']);l.new(mate(n,l,'ADD',.08,mate(n,l,'MULTIPLY',ag,.27)),b.inputs['Specular IOR Level'])
+    h=n.new('ShaderNodeHueSaturation');h.inputs[1].default_value=1.12;h.inputs[2].default_value=1.55;l.new(im(S+'/real/nasa/dia_10k.jpg'),h.inputs[4]);l.new(h.outputs[0],b.inputs['Base Color']);ag=im(BM+'/earth-water.png','Non-Color');l.new(mate(n,l,'SUBTRACT',.95,mate(n,l,'MULTIPLY',ag,.5)),b.inputs['Roughness']);l.new(mate(n,l,'ADD',.08,mate(n,l,'MULTIPLY',ag,.27)),b.inputs['Specular IOR Level'])
     bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.6;bp.inputs['Distance'].default_value=.01;l.new(im(BM+'/earth-topology.png','Non-Color'),bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal'])
     # luces de ciudad solo en la noche
-    g=n.new('ShaderNodeNewGeometry');d=n.new('ShaderNodeVectorMath');d.operation='DOT_PRODUCT';d.inputs[1].default_value=v;l.new(g.outputs['Normal'],d.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.02;k.inputs[2].default_value=-.18;l.new(d.outputs['Value'],k.inputs[0]);l.new(im(TJ+'/earth_lights_2048.png'),b.inputs['Emission Color']);l.new(mate(n,l,'MULTIPLY',k.outputs[0],1.6),b.inputs['Emission Strength'])
+    g=n.new('ShaderNodeNewGeometry');d=n.new('ShaderNodeVectorMath');d.operation='DOT_PRODUCT';d.inputs[1].default_value=v;l.new(g.outputs['Normal'],d.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.02;k.inputs[2].default_value=-.18;l.new(d.outputs['Value'],k.inputs[0]);l.new(im(S+'/real/nasa/noche_8k.jpg'),b.inputs['Emission Color']);l.new(mate(n,l,'MULTIPLY',k.outputs[0],1.6),b.inputs['Emission Strength'])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=256,ring_count=128,radius=1);T=bpy.context.object;bpy.ops.object.shade_smooth();T.data.materials.append(x);T.rotation_mode='XYZ'
-    c,n,l,b=mt('nubes',(1,1,1),1);q=n.new('ShaderNodeSeparateColor');t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(TJ+'/earth_bump_roughness_clouds_4096.jpg');t.image.colorspace_settings.name='Non-Color';t.interpolation='Cubic';l.new(t.outputs[0],q.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.12;k.inputs[2].default_value=.85;l.new(q.outputs[2],k.inputs[0]);l.new(mate(n,l,'MULTIPLY',k.outputs[0],.92),b.inputs['Alpha']);b.inputs['Specular IOR Level'].default_value=0
+    c,n,l,b=mt('nubes',(1,1,1),1);q=n.new('ShaderNodeSeparateColor');t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(TJ+'/earth_bump_roughness_clouds_4096.jpg');t.image.colorspace_settings.name='Non-Color';t.interpolation='Cubic';l.new(t.outputs[0],q.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.12;k.inputs[2].default_value=.85;l.new(q.outputs[2],k.inputs[0]);l.new(mate(n,l,'MULTIPLY',mate(n,l,'POWER',k.outputs[0],.85),.95),b.inputs['Alpha']);bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.7;bp.inputs['Distance'].default_value=.012;l.new(q.outputs[2],bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal']);b.inputs['Specular IOR Level'].default_value=0
     bpy.ops.mesh.primitive_uv_sphere_add(segments=192,ring_count=96,radius=1.0045);NU=bpy.context.object;bpy.ops.object.shade_smooth();NU.data.materials.append(c)
     # atmósfera: brillo azul fino en el limbo iluminado
     a,n,l,b=mt('atm');n.remove(b);g=n.new('ShaderNodeNewGeometry');d=n.new('ShaderNodeVectorMath');d.operation='DOT_PRODUCT';l.new(g.outputs['Incoming'],d.inputs[0]);l.new(g.outputs['Normal'],d.inputs[1]);f=mate(n,l,'ABSOLUTE',d.outputs['Value']);so=n.new('ShaderNodeVectorMath');so.operation='DOT_PRODUCT';so.inputs[1].default_value=v;l.new(g.outputs['Normal'],so.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=-.2;k.inputs[2].default_value=.45;l.new(so.outputs['Value'],k.inputs[0])
     cr=n.new('ShaderNodeValToRGB');E=cr.color_ramp.elements;E[0].position=0;E[0].color=(0,0,0,1);E[1].position=1;E[1].color=(.02,.02,.02,1);E.new(.16).color=(.75,.75,.75,1);E.new(.32).color=(.28,.28,.28,1);E.new(.6).color=(.07,.07,.07,1);l.new(f,cr.inputs[0])
-    em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(.17,.42,1,1);em.inputs[1].default_value=1.25;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(mate(n,l,'MULTIPLY',mate(n,l,'MULTIPLY',cr.outputs[0],k.outputs[0]),mate(n,l,'SUBTRACT',1,g.outputs['Backfacing'])),mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(em.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
+    ca=n.new('ShaderNodeValToRGB');Q=ca.color_ramp.elements;Q[0].position=.12;Q[0].color=(.35,.07,.015,1);Q[1].position=.5;Q[1].color=(.15,.40,1,1);Q.new(.27).color=(.55,.33,.38,1);l.new(k.outputs[0],ca.inputs[0]);em=n.new('ShaderNodeEmission');l.new(ca.outputs[0],em.inputs[0]);em.inputs[1].default_value=1.25;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(mate(n,l,'MULTIPLY',mate(n,l,'MULTIPLY',cr.outputs[0],k.outputs[0]),mate(n,l,'SUBTRACT',1,g.outputs['Backfacing'])),mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(em.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=192,ring_count=96,radius=1.022);A=bpy.context.object;bpy.ops.object.shade_smooth();A.data.materials.append(a);A.visible_shadow=A.visible_diffuse=A.visible_glossy=False
     NU.parent=T;return sc,T,NU
 def luz(nm,c,f):m,n,l,b=mt(nm);b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=f;return m
@@ -94,7 +109,7 @@ def anillo(lat,r,m,g=.0035):
 def punto(m,r=.014):bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=r);o=bpy.context.object;o.data.materials.append(m);o.visible_shadow=False;return o
 # en la esfera uv de Blender la longitud L cae en el ángulo L (u=0 en -180°)
 def velocidades():
-    sc,T,NU=globo((-.55,-.8,.35));ajusta(.25,.4);am=luz('am',(1,.55,.08),5);az=luz('az',(.12,.6,1),5);t2=L['lin'][1][0];anillo(0,1.035,am);b=anillo(40.4,1.035,az)
+    sc,T,NU=globo((-.55,-.8,.35),centro=(-.75,1,-.02),giro=28);ajusta(.25,.4);am=luz('am',(1,.55,.08),5);az=luz('az',(.12,.6,1),5);t2=L['lin'][1][0];anillo(0,1.035,am);b=anillo(40.4,1.035,az)
     giro=lambda t:math.radians(-120+t*5.2)
     anima(T,lambda t:((0,0,0),(0,0,giro(t))))
     for m,la,w0,t0 in((am,0,-150,0),(az,40.4,-120,t2-.3)):
@@ -106,7 +121,7 @@ def velocidades():
     camara(c)
 P['velocidades']=velocidades
 def trampa():
-    sc,T,NU=globo((-.5,-.86,-.06));ajusta(.25,.4);ro=luz('ro',(1,.05,.02),2.2);t1=L['lin'][1][0];g=T
+    sc,T,NU=globo((-.72,-.68,-.06),centro=(-.42,1,.05),giro=-40);luna((-4.4,7.5,.55),.42,100);ajusta(.25,.4);ro=luz('ro',(1,.05,.02),2.2);t1=L['lin'][1][0];g=T
     anima(T,lambda t:((0,0,0),(0,0,math.radians(-20+t*4))))
     for s in(1,-1):
         bpy.ops.mesh.primitive_cylinder_add(radius=.004,depth=.32,location=(0,0,s*1.16));o=bpy.context.object;o.data.materials.append(ro);o.visible_shadow=False
@@ -117,9 +132,9 @@ P['trampa']=trampa
 def cuentas():
     """maqueta del relieve real con agua, iluminada con sol rasante"""
     sc=ini(W,SPP);D=np.fromfile(os.path.join(os.path.dirname(os.path.abspath(__file__)),'datos/relieve.bin'),'<i2').reshape(720,1440).astype(np.float32);from_=D
-    w=bpy.data.worlds.new('w');sc.world=w;n,l=nodos(w);e=n.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(PH+'/qwantani_late_afternoon_puresky.hdr');mp=n.new('ShaderNodeMapping');tc=n.new('ShaderNodeTexCoord');l.new(tc.outputs[0],mp.inputs[0]);l.new(mp.outputs[0],e.inputs[0]);l.new(e.outputs[0],n['Background'].inputs[0]);mp.inputs['Rotation'].default_value[2]=math.radians(-36-35)
+    galaxia(sc,(.45,1,.12),62,1.1,1.2,'qwantani_late_afternoon_puresky',-36-150,.9)
     H,Wd=D.shape;X=(np.arange(Wd)+.5)/Wd*36-18;Y=9-(np.arange(H)+.5)/H*18;GX,GY=np.meshgrid(X,Y);Z=np.where(D>0,D*.00006+.012,D*.00006-.012);v=np.column_stack([GX.ravel(),GY.ravel(),Z.ravel()]);i=np.arange(H*Wd).reshape(H,Wd);f=np.stack([i[1:,:-1],i[1:,1:],i[:-1,1:],i[:-1,:-1]],-1).reshape(-1,4)
-    x,n,l,b=mt('rel',r=.85);t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(BM+'/earth-blue-marble.jpg');t.interpolation='Cubic';h=n.new('ShaderNodeHueSaturation');h.inputs[1].default_value=1.05;h.inputs[2].default_value=1.7;l.new(t.outputs[0],h.inputs[4]);l.new(h.outputs[0],b.inputs['Base Color'])
+    x,n,l,b=mt('rel',r=.85);t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(S+'/real/nasa/dia_10k.jpg');t.interpolation='Cubic';h=n.new('ShaderNodeHueSaturation');h.inputs[1].default_value=1.05;h.inputs[2].default_value=1.7;l.new(t.outputs[0],h.inputs[4]);l.new(h.outputs[0],b.inputs['Base Color'])
     malla('relieve',v,f,x,np.column_stack([(GX.ravel()+18)/36,(GY.ravel()+9)/18]),True)
     a,n,l,b=mt('agua',(.02,.13,.20),.07);b.inputs['Alpha'].default_value=.72;b.inputs['IOR'].default_value=1.33;nz=n.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=26;nz.inputs['Detail'].default_value=4;bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.12;bp.inputs['Distance'].default_value=.02;g=n.new('ShaderNodeNewGeometry');l.new(g.outputs['Position'],nz.inputs['Vector']);l.new(nz.outputs[0],bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal'])
     malla('agua',[(-18,-9,0),(18,-9,0),(18,9,0),(-18,9,0)],[(0,1,2,3)],a);ma=mt('marco',(.10,.055,.03),.35)[0]
@@ -130,8 +145,8 @@ def cuentas():
     sc.view_settings.exposure=.25;camara(c);o=sc.camera.data;o.dof.use_dof=True;o.dof.aperture_fstop=.3;o.dof.focus_distance=6.5
 P['cuentas']=cuentas
 def titulo():
-    sc=ini(W,SPP);madrid(S+'/real/mad',(.46,.50,.56));w=bpy.data.worlds.new('w');sc.world=w;n,l=nodos(w);e=n.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(PH+'/qwantani_late_afternoon_puresky.hdr');mp=n.new('ShaderNodeMapping');tc=n.new('ShaderNodeTexCoord');l.new(tc.outputs[0],mp.inputs[0]);l.new(mp.outputs[0],e.inputs[0]);l.new(e.outputs[0],n['Background'].inputs[0]);mp.inputs['Rotation'].default_value[2]=math.radians(-36-128)
-    x,n,l,b=mt('lejos',(.35,.28,.2),1);niebla(x,n,l,(.46,.50,.56),1500,16000,.93);R_=2e5;malla('lejos',[(-R_,-R_,-160),(R_,-R_,-160),(R_,R_,-160),(-R_,R_,-160)],[(0,1,2,3)],x);ajusta(.55,.4,'AgX - High Contrast')
+    sc=ini(W,SPP);madrid(S+'/real/mad',(.46,.50,.56));w=bpy.data.worlds.new('w');sc.world=w;n,l=nodos(w);e=n.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(PH+'/'+os.environ.get('CIELO','kloofendal_48d_partly_cloudy_puresky')+'.hdr');mp=n.new('ShaderNodeMapping');tc=n.new('ShaderNodeTexCoord');l.new(tc.outputs[0],mp.inputs[0]);l.new(mp.outputs[0],e.inputs[0]);l.new(e.outputs[0],n['Background'].inputs[0]);mp.inputs['Rotation'].default_value[2]=math.radians(-34-float(os.environ.get('GIRO','130')))
+    x,n,l,b=mt('lejos',(.35,.28,.2),1);niebla(x,n,l,(.46,.50,.56),1500,16000,.93);R_=2e5;malla('lejos',[(-R_,-R_,-160),(R_,-R_,-160),(R_,R_,-160),(-R_,R_,-160)],[(0,1,2,3)],x);ajusta(.75,.4)
     def c(t):k=t/DUR;return ((mix(-900,-420,k),mix(-1350,-700,k),mix(330,250,k)),(mix(420,560,k),mix(900,1200,k),40),mix(30,28,k),mix(.03,-.03,k))
     camara(c)
 P['titulo']=titulo
