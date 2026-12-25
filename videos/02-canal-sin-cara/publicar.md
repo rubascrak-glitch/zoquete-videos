@@ -8,8 +8,8 @@
 El título no repite la cifra: ya la dice la miniatura.
 
 ## Miniatura
-- `miniatura.jpg` («704.000 VISITAS»). Es la principal.
-- `miniatura_B.jpg` («704.000 · 1.er VÍDEO»), para «Probar y comparar».
+- `miniatura.jpg`: el muñeco sin cara («?») junto al vídeo de las vacas y «704.000 VISITAS». Es la principal.
+- `miniatura_B.jpg`: las columnas que crecen, para «Probar y comparar».
 
 ## Descripción (copiar y pegar)
 Un canal de YouTube sin cara, abierto hace 20 días, y su primer vídeo ya lleva 704.000 visitas. Lo he destripado segundo a segundo: el título, la miniatura, los primeros segundos, la mitad, el final y lo que casi nadie hace. 6 pasos que puedes copiar en tu canal faceless.

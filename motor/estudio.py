@@ -423,6 +423,18 @@ def p_tres():
     for i,(h,c) in enumerate(((7.04,laca(AMA,.25)),(.67,laca((.04,.32,.85),.25)),(.078,laca((.70,.05,.03),.25)))):
         x=i*2.7;caja((x,0,h/2),(1.9,1.4,h),c,min(.06,h*.3));e=pantalla((x,0,h+.72),2.2,f'{S}/c{i+1}.jpg',f=1.35,g=.07)
     camara(lambda t:(lambda k,z:((mix(6.4,2.0,k),mix(-6.2,-15.5,k)+.12*z,mix(1.3,4.6,k)),(mix(4.4,2.3,k),0,mix(.95,4.5,k)),mix(34,32,k)))(ss(t,2.6,5.6),max(0,t-5.6)),4)
+def p_miniA():
+    """miniatura: el muñeco sin cara delante de la pantalla con su vídeo"""
+    sc=plato((.05,.03,.10),(.06,.05,.09),.24,1300,420,1200,halo=(.42,.05,.34));sc.view_settings.exposure=.05
+    pantalla((1.15,1.5,1.52),3.9,S+'/mini_cama.jpg',f=2.0,rz=0);ro=laca((.85,.02,.02),.2);bl=brilla((1,1,1),1.6);d=torno('boton',[(.001,.05),(.40,.05),(.44,.02),(.44,-.04),(.001,-.04)],ro,64);d.location=(1.15,1.28,1.30);d.rotation_euler=(math.pi/2,0,0);malla('tri',[(1.0,1.2,1.12),(1.0,1.2,1.48),(1.36,1.2,1.30)],[(0,2,1)],bl)
+    muneco((-1.62,-.7,0),AMA,1.95);texto('?',(-1.50,-1.22,1.36),.92,laca((.02,.02,.03),.3),rz=12,gr=.03);area((-4,-5,3),(-1.6,-.7,1.3),(1,.9,.75),320,2)
+    camara(lambda t:((-.15,-7.4,1.75),(-.05,.4,1.62),38),6)
+def p_miniB():
+    """miniatura: columnas que crecen con el muñeco sin cara arriba"""
+    sc=plato((.03,.05,.12),(.05,.06,.09),.24,1300,420,1200,halo=(.05,.20,.85));sc.view_settings.exposure=.05;g=laca((.55,.60,.70),.3);r=laca((.85,.03,.02),.22)
+    for i,h in enumerate((.12,.22,.42,.85,2.15)):caja((-2.5+i*1.12,0,h/2),(.92,.92,h),r if i==4 else g,.05)
+    muneco((1.98,0,2.15),AMA,1.35);texto('?',(1.88,-.40,3.05),.66,laca((.02,.02,.03),.3),rz=-14,gr=.03);muneco((-2.5,0,.12),(.42,.44,.50),.75);area((-3,-6,5),(1.9,0,2.6),(1,.9,.75),380,2)
+    camara(lambda t:((-.6,-9.2,1.7),(-.15,0,1.95),38),6)
 P.update({k[2:]:v for k,v in list(globals().items()) if k.startswith('p_')})
 if __name__=='__main__':
     import time;t=time.time();P[ID]();sc=bpy.context.scene;sc.cycles.diffuse_bounces=2;sc.render.threads_mode='FIXED';sc.render.threads=int(os.environ.get('HILOS',4));d=f'{OUT}/{ID}';os.makedirs(d,exist_ok=True);print('PREP',round(time.time()-t,1),flush=True);M=math.ceil(float(os.environ.get('DUR',5))*FPS)
