@@ -35,6 +35,14 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Las anécdotas se le piden a la persona. No inventar vivencias y presentarlas como reales.
 - Nada de guion de IA tal cual ni copia de un viral: YouTube puede no monetizarlo por contenido reutilizado.
 
+## Montaje con ritmo (así lo quiere el dueño del canal)
+- Subtítulos dentro del vídeo, siempre: frases de hasta 25 letras que entran con rebote, cifras en amarillo, peligro en rojo y claves en azul. `motor/captions.py` los saca de la voz.
+- Zoom seco al cambiar de frase, empujón en cada corte, temblor y destello en los impactos (`HIT` en `motor/monta.js`). Destellos suaves y separados, por la gente con fotosensibilidad.
+- Algo nuevo en pantalla cada 3-4 segundos de media y nunca más de 10 sin cambio (`LISTA=1` en `monta.js` saca los momentos).
+- Música y efectos en cada corte, zoom y cifra, sin tapar la voz.
+- Orden: `captions.py` -> `SUBS=subs.json LISTA=1 monta.js` -> `sonido.py ... eventos.json subs.json` -> `SUBS=subs.json monta.js`.
+- Revisar el vídeo entero en miniaturas y buscar manchas negras: la cámara puede meterse dentro de un objeto.
+
 ## Antes de publicar
 - Más de 8 minutos. Cada dato, con su fuente en la descripción.
 - Imagen realista en 3D, sin personaje. Créditos de los modelos que lo exijan.

@@ -39,7 +39,7 @@ CRÉDITOS
 ## Al subirlo
 - Público: **no** es contenido para niños.
 - En "Contenido alterado o sintético" marca **Sí**: hay escenas realistas de una ciudad que no han ocurrido y la voz es sintética.
-- Subtítulos: sube `subtitulos.srt` (español).
+- Subtítulos: ya van dentro del vídeo. Sube también `subtitulos.srt` (español): no se ve si nadie lo activa, y ayuda a YouTube a entender el vídeo.
 - Categoría: Ciencia y tecnología.
 - Pantalla final: cuando exista, enlaza el vídeo de la Luna en los últimos segundos.
 - Comentario fijado: "¿Dónde te pondrías tú si tuvieras un minuto de aviso? Yo, en la farola."

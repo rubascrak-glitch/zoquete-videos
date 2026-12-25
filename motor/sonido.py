@@ -115,6 +115,17 @@ if T>fin+5:
     q=I('madrid');subida(q,2.2,.36);pon(golpe(3.5),q,1.0);[pon(pua(m,2.6),q+.02*j,.11) for j,m in enumerate((60,64,67,72,76))]
     pon(agua(P['playa']['dur']+.6,1.2,.8,150,1100),I('playa'),.20);pon(golpe(1.2),L('camino',1,.2),.2)
     q=L('final',1,2.3);subida(q,1.6,.22);pon(golpe(3.5),q,.8);x=viento(2.2,500,7000,.05,2);pon(x,q,.10)
+    if len(sys.argv)>5:
+        # ritmo: soplido en los cortes, toque grave en los zooms y campanita en las cifras (eventos de monta.js + subtítulos)
+        ev=json.load(open(sys.argv[4]));sub=json.load(open(sys.argv[5]));H_=[h[0] for h in ev['hit']];lej=lambda q,d=.7:all(abs(q-h)>d for h in H_);u=np.arange(int(.42*sr))/sr
+        for j,q in enumerate(sorted({round(c,3) for c in ev['cortes']})[1:]):
+            if lej(q):x=f(R.normal(size=len(u)),500,5200)*np.sin(np.pi*np.clip(u/.42,0,1))**2*(.4+u/.42);pon(x/np.abs(x).max(),q-.26,.17,(-1)**j*.5)
+        for q,a,b in ev['pun']:
+            if a!=b:v_=np.arange(int(.16*sr))/sr;pon(np.sin(2*np.pi*(70*v_+55*(1-np.exp(-v_*40))/40))*np.exp(-v_*26),q,.34)
+        ult=-9
+        for a,b,s_ in sub:
+            if any(c.isdigit() for c in s_) and a-ult>1.2:pon(pua(88,.5,.2),a+.05,.075,.25);pon(pua(95,.5,.2),a+.12,.060,-.25);ult=a
+        pon(viento(.5,900,7000,.42,.05),P['titulo']['t0']+.6,.10)
 ir=R.normal(size=(int(1.8*sr),2))*np.exp(-np.arange(int(1.8*sr))/sr*3.4)[:,None];ir=np.column_stack([f(ir[:,0],5000),f(ir[:,1],5000)]);W=np.column_stack([fftconvolve(M[:,c],ir[:,c])[:n] for c in(0,1)]);M=M+W/np.abs(W).max()*np.abs(M).max()*.22
 du=1-.55*np.clip(sosfiltfilt(butter(1,3,'low',fs=sr,output='sos'),np.abs(v))*7,0,1);X=np.tanh(M*du[:,None]*1.05)*.8+v[:,None];X*=np.clip((T-t)/.35,0,1)[:,None];X=X/np.abs(X).max()*.89
 wavfile.write(out,sr,(X*32767).astype(np.int16));print('ok',T,'s voz rms',round(float(np.sqrt((v**2).mean())),3),'fondo rms',round(float(np.sqrt(((M*du[:,None])**2).mean())),3))
