@@ -232,7 +232,7 @@ def p_playa():
     for e_,a in((.012,1.6),(.05,.55),(.21,.16)):
         z=n.new('ShaderNodeTexNoise');z.noise_dimensions='4D';z.inputs['Scale'].default_value=e_;z.inputs['Detail'].default_value=4;l.new(ge.outputs['Position'],z.inputs['Vector']);CADA.append(lambda t,z=z,e_=e_:setattr(z.inputs['W'],'default_value',t*(.35+e_*3)));q=mate(n,l,'MULTIPLY',z.outputs[0],a);h=q if h is None else mate(n,l,'ADD',h,q)
     bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1;bp.inputs['Distance'].default_value=3;l.new(h,bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal']);niebla(x,n,l,(.50,.56,.62),3000,16000,.8);R_=6e4;malla('mar',[(-R_,-R_,-26),(R_,-R_,-26),(R_,R_,-26),(-R_,R_,-26)],[(0,1,2,3)],x)
-    camara(lambda t:(lambda k:((mix(-3300,-2350,k),mix(-1500,-900,k),mix(16,62,k)),(300,mix(100,300,k),40),24,.02))(ss(t,-1,DUR+1)))
+    camara(lambda t:(lambda k:((mix(-3300,-2350,k),mix(-1500,-900,k),mix(16,62,k)),(300,mix(100,300,k),40),24,.02))(mix(.30,1,ss(t,-1,DUR+1))))
 # ---------- avión ----------
 def cabina(sc,mov):
     A=vacio('avion');pl=mt('panel',(.62,.61,.58),.55)[0];pl.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=0;go=mt('goma',(.10,.10,.11),.6)[0];N_=72;a=np.arange(N_)/N_*2*np.pi;se=lambda rx,rz:np.stack([rx*np.sign(np.cos(a))*np.abs(np.cos(a))**.55,rz*np.sign(np.sin(a))*np.abs(np.sin(a))**.55],1)
