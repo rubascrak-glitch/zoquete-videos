@@ -8,7 +8,7 @@
 El título no dice «6 pasos» ni la cifra: eso ya lo dice la miniatura.
 
 ## Miniatura
-- `miniatura.jpg`: «6 PASOS» en 3D, «cópialo» y el portátil con 704.148 visitas. Es la principal.
+- `miniatura.jpg`: «6 PASOS» en grande, «cópialo» y el portátil sobre fondo azul, con 704.148 visitas. Es la principal.
 - `miniatura_B.jpg`: la escalera de seis escalones, para «Probar y comparar».
 
 ## Descripción (copiar y pegar)

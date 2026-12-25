@@ -493,6 +493,20 @@ def p_seis():
     area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
     camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
     print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
+def p_portatil():
+    """miniatura: solo el portátil sobre fondo azul; las letras y la pantalla se ponen después"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc=plato((.02,.04,.10),(.03,.05,.10),.20,900,380,1100,halo=(.03,.16,.75));sc.view_settings.exposure=.05;X=-2.2
+    for o in bpy.data.objects:
+        if o.type=='MESH':o.location.z-=1.5
+    gr=laca((.20,.20,.24),.3);gr.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.8;w,h=4.26,2.48;cx,cz=1.58,1.02
+    caja((cx,.42,cz),(w+.20,.09,h+.20),laca((.01,.01,.012),.2),.07,6);caja((cx,.37,cz),(w,.02,h),brilla((1,1,1),.9),0)
+    caja((cx,-.55,cz-h/2-.20),(w+.5,1.9,.13),gr,.05,5)
+    for f in range(4):
+        for k in range(14):caja((cx-1.86+k*.286,.10-f*.24,cz-h/2-.125),(.24,.19,.03),laca((.02,.02,.03),.4),.02,2)
+    area((-6,-1.5,3.5),(X,0,2),(.35,.6,1),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
+    camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
+    print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
 def p_escalera():
     """miniatura: seis escalones numerados que suben hasta una pantalla; las letras se ponen después"""
     from bpy_extras.object_utils import world_to_camera_view as wc
