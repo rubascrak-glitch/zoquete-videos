@@ -9,7 +9,12 @@ function txt(t,px,py,z,{a=1,col='#fff',f='B7',al='left',ls=0}={}){if(a<=0)return
 function dato(et,val,px,py,a,col=AM,z=150){if(a<=0)return;const d=(1-a)*-40;x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=14;x.fillStyle=col;x.fillRect(px-34+d,py-z*1.15,8,z*1.27);x.restore();txt(et,px+d,py-z*.78,z*.36,{a,col,f:'B6',ls:5});txt(val,px+d,py+z*.09,z,{a})}
 const nota=(t,a)=>txt(t,W-80,H-64,32,{a:a*.8,f:'B6',al:'right',ls:3});
 const MK={};function mk(cl,n,k){const p=`${S}/full/${cl}/marcas.json`;if(!(cl in MK))MK[cl]=fs.existsSync(p)?JSON.parse(fs.readFileSync(p)):{};const m=MK[cl][n];return m?m[Math.min(m.length-1,Math.max(0,Math.round(k)))]:[0,0,0]}
-function pin(cl,n,k,t1,t2,{col='#fff',dx=70,dy=-90,a=1}={}){const [u,v,q]=mk(cl,n,k);a*=q;if(a<=.01)return;const X=u*W,Y=v*H,x2=X+dx,y2=Y+dy,iz=dx<0;x.save();x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=8;x.beginPath();x.moveTo(X,Y);x.lineTo(x2,y2);x.lineTo(x2+(iz?-34:34),y2);x.stroke();x.beginPath();x.arc(X,Y,6,0,7);x.fillStyle=col;x.fill();x.restore();const o={a,al:iz?'right':'left'};txt(t1,x2+(iz?-46:46),y2+(t2?2:16),50,{...o,ls:2});if(t2)txt(t2,x2+(iz?-46:46),y2+46,38,{...o,f:'B6',col,ls:1})}
+function pin(cl,n,k,t1,t2,{col='#fff',dx=70,dy=-90,a=1,tope}={}){let [u,v,q]=mk(cl,n,k);if(tope)v=Math.min(v,tope);a*=q;if(a<=.01||u<-.02||u>1.02||v<-.02||v>1.02)return;const X=u*W,Y=v*H;
+ x.save();x.font='56px B7';x.letterSpacing='2px';let w=x.measureText(t1).width;x.font='44px B6';x.letterSpacing='1px';if(t2)w=Math.max(w,x.measureText(t2).width);x.restore();const pw=w+44,ph=t2?128:78;
+ if(Y+dy+ph/2>H-50)dy=-Math.abs(dy);if(Y+dy-ph/2<40)dy=Math.abs(dy);let iz=dx<0;if(iz&&X+dx-pw<30)iz=false;else if(!iz&&X+dx+pw>W-30)iz=true;dx=iz?-Math.abs(dx):Math.abs(dx);
+ const x2=X+dx,y2=Y+dy,L0=iz?x2-pw:x2,T0=y2-ph/2;x.save();x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=4;x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=8;x.beginPath();x.moveTo(X,Y);x.lineTo(x2,y2);x.stroke();x.beginPath();x.arc(X,Y,8,0,7);x.fillStyle=col;x.fill();
+ x.fillStyle='rgba(8,12,18,.72)';x.beginPath();x.roundRect(L0,T0,pw,ph,10);x.fill();x.shadowBlur=0;x.fillStyle=col;x.fillRect(iz?L0+pw-6:L0,T0+8,6,ph-16);x.restore();
+ txt(t1,L0+22,T0+(t2?58:59),56,{a,ls:2});if(t2)txt(t2,L0+22,T0+107,44,{a,f:'B6',col:col=='#ff5a4a'?'#ff9c8f':col,ls:1})}
 function barra(et,val,n,py,a,col,t0){if(a<=0)return;x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=12;x.fillStyle=col;x.fillRect(100,py,n,64);x.restore();txt(et,100,py-18,42,{a,col,f:'B6',ls:4});txt(val,124+n,py+52,64,{a})}
 // rótulos por plano: (t del plano, plano, clip actual, fotograma del clip)
 const R={
@@ -32,7 +37,7 @@ const R={
  pollo:t=>dato('EN EL POLO','1 vuelta al día',110,930,s(t,2.6,3.1),AM,120),
  bulto:(t,p,cl,k)=>{pin(cl,'ECUADOR',k,'MAR DEL ECUADOR','21 km más lejos del centro',{col:AZ,dx:-130,dy:170,a:1-s(t,10.2,10.6)});nota('FORMA EXAGERADA PARA QUE SE VEA',s(t,2.5,3));const u=p.lin[3][0];txt('EL GIRO',W/2-430,H-130,170,{a:s(t,u,u+.15),al:'center',col:RO})},
  migra:t=>nota('SIMULACIÓN CON RELIEVE REAL · ALTURA EXAGERADA',s(t,1,1.5)),
- esri:(t,p,cl,k)=>{pin(cl,'NORTE',k,'OCÉANO NORTE','',{col:AZ,dx:60,dy:-40});pin(cl,'SUR',k,'OCÉANO SUR','',{col:AZ,dx:60,dy:-40});pin(cl,'CENTRO',k,'UN SOLO CONTINENTE','',{col:AM,dx:70,dy:-80})},
+ esri:(t,p,cl,k)=>{pin(cl,'NORTE',k,'OCÉANO NORTE','',{col:AZ,dx:60,dy:-40});pin(cl,'SUR',k,'OCÉANO SUR','',{tope:.92,col:AZ,dx:60,dy:-40});pin(cl,'CENTRO',k,'UN SOLO CONTINENTE','',{col:AM,dx:70,dy:-80})},
  micuenta:(t,p)=>nota('CÁLCULO PROPIO CON EL MISMO MAPA',s(t,.6,1.1)),
  hundido:(t,p)=>{const u=p.lin[1][0];dato('SOBRE TU CAFÉ','+4 km de agua',110,960,ve(t,u+.4,p.lin[2][0]+.6),AZ,130)},
  alto:(t,p,cl,k)=>pin(cl,'BOGOTÁ',k,'BOGOTÁ','casi 7 km de altura',{col:RO,dx:90,dy:-60}),
