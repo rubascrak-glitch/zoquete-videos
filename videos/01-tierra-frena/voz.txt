@@ -19,8 +19,13 @@ Y a buscar el único rincón donde tendrías alguna posibilidad.
 # bus 0.5
 Para entender por qué sales volando, piensa en un autobús.
 Frena de golpe, y tú sigues hacia delante, hasta conocer muy de cerca al conductor.
+# bici 0.6
+A mí me pasó con la bici. Pillé un bache.
+La bici frenó en seco.
+¡Y yo no!
+Me dejé hecho un cristo. Y eso fue en bici. Ahora ponle mil doscientos setenta kilómetros por hora.
 # planetabus 0.4
-Pues ahora mismo vas montado en uno.
+Pues ahora mismo vas montado en un autobús enorme.
 Se llama Tierra, da una vuelta al día, y no lleva cinturones.
 # cafe 0.4
 No lo notas porque todo se mueve contigo.
@@ -84,8 +89,8 @@ El barreño se para. El agua se va de excursión por el pasillo.
 Con el océano pasa lo mismo, pero el pasillo es tu continente.
 El agua sigue hacia el este, y se sube a la tierra por las costas del oeste.
 No es una ola que rompe y se va. Es el mar cambiando de sitio.
-# chancla 0.5
-Yo una vez perdí una chancla en la playa, y me pareció una tragedia.
+# bache 0.5
+Y yo quejándome de un bache.
 # energia 0.5
 ¿Y adónde va toda la fuerza de ese giro? Porque desaparecer, no desaparece.
 Se convierte en golpes, en olas y en calor.
@@ -167,11 +172,12 @@ Y justo en medio, a cuarenta grados, ¿sabes qué hay?
 # madrid 1.0
 Madrid.
 La misma ciudad de la que salías volando al principio.
+Y la mía. Tanto dar la vuelta al planeta, y la respuesta estaba en mi casa.
 # playa 0.8
 Seca, con aire, y en mi mapa, con el mar mucho más cerca que ahora.
 Siglos pidiendo playa, y solo había que parar el planeta.
 # camino 0.6
-Eso sí, desde el Polo Norte son cinco mil quinientos kilómetros. Con un océano pisándote las chanclas.
+Eso sí, desde el Polo Norte son cinco mil quinientos kilómetros. Con un océano pisándote los talones.
 Yo lo he pensado bien, y prefiero la farola.
 # final 3.5
 Aunque hay algo que frena la Tierra cada día, y está ahí arriba, tan tranquila.
