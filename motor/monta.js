@@ -55,11 +55,11 @@ const R={
 const LUZ={bus:128};
 // lista de cortes
 const C=[];for(const p of J){const e=ED[p.id]||[[p.id,0,0]];let q=0;for(const [cl,d0,du,v=1,tono] of e){const d=du||p.dur-q;C.push({p,cl,d0,v,tono,a:p.t0+q,b:p.t0+q+d,q});q+=d}}
-const TOT=Math.round((J.at(-1).t0+J.at(-1).dur)*FPS),[tr,nt]=(TR||'0/1').split('/').map(Number),G0=Math.round(TOT*tr/nt),G1=Math.round(TOT*(tr+1)/nt);
+const TOT=Math.round((J.at(-1).t0+J.at(-1).dur)*FPS),[tr,nt]=(TR||'0/1').split('/').map(Number),[G0,G1]=/^[a-z]/.test(TR||'')?(([a,z])=>[Math.round(J.find(p=>p.id==a).t0*FPS),z?Math.round(J.find(p=>p.id==z).t0*FPS):TOT])(TR.split('/')):[Math.round(TOT*tr/nt),Math.round(TOT*(tr+1)/nt)]; // trozo: 0/3 o plano/planoSiguiente
 (async()=>{const DIR={};const lista=cl=>DIR[cl]??=(fs.existsSync(`${S}/full/${cl}`)?fs.readdirSync(`${S}/full/${cl}`).filter(f=>/^\d+\.jpg$/.test(f)).map(f=>+f.slice(0,5)).sort((a,b)=>a-b):[]);
  const falta={};for(const k of C){const l=lista(k.cl),f0=Math.round(k.d0*FPS),f1=Math.round((k.d0+(k.b-k.a)*k.v)*FPS)-1;if(!l.length)falta[k.cl]='sin imágenes';else if(l[0]>f0||l.at(-1)<f1-3)falta[k.cl]=`tiene ${l[0]}-${l.at(-1)}, hace falta ${f0}-${f1} (${k.p.id})`}
  if(Object.keys(falta).length)console.log('FALTA',JSON.stringify(falta));if(process.env.REVISA)return;
- const ff=SOLO?null:spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-bf','2','-g','48','-an',OUT],{stdio:['pipe','inherit','inherit']});
+ const ff=SOLO?null:spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','medium','-crf','20','-maxrate','16M','-bufsize','32M','-pix_fmt','yuv420p','-bf','2','-g','48','-an',OUT],{stdio:['pipe','inherit','inherit']});
  const G=SOLO?SOLO.split(',').map(z=>{const [i,t]=z.split(':');return Math.round((J.find(p=>p.id==i).t0+ +t)*FPS)}):Array.from({length:G1-G0},(_,i)=>G0+i);
  for(const g of G){const t=g/FPS,k=C.find(k=>t>=k.a-1e-4&&t<k.b-1e-4)||C.at(-1),l=lista(k.cl);if(!l.length){if(SOLO)console.log('sin',k.cl);x.fillStyle='#000';x.fillRect(0,0,W,H)}else{
    let fr=Math.max(l[0],Math.min(l.at(-1),Math.round((k.d0+(t-k.a)*k.v)*FPS)));x.imageSmoothingQuality='high';x.filter=LUZ[k.cl]?`brightness(${LUZ[k.cl]}%)`:'none';x.drawImage(await loadImage(`${S}/full/${k.cl}/${String(fr).padStart(5,'0')}.jpg`),0,0,W,H);x.filter='none';k.fr=fr}
