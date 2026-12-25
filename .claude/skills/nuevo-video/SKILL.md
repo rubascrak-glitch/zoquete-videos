@@ -17,6 +17,10 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Prueba de un segundo: reducir a 168x94, tapar el título. Si no se entiende de qué va, se descarta.
 - Buscar en Nexlev los vídeos con más visitas del tema y copiar la FORMA del título. Comprobar las visitas con `youtube_video_details`: el buscador las devuelve cortadas.
 
+- La miniatura enseña algo que pasa en el vídeo, nunca algo que el vídeo desmiente (la primera mostraba coches en el espacio y el guion dice que no llegas).
+- Formas que funcionan: antes/después con el mismo objeto en las dos mitades, o un solo objeto enorme con una cifra. `motor/mini_calle.py` (fondo) y `motor/mini_texto2.js` (letras).
+- Dejar dos versiones para usar «Probar y comparar» en YouTube Studio.
+
 ## 3. Primeros segundos
 - Escribir tres arranques. Marcar en rojo cada frase que no sea lo que promete la miniatura y quitarla.
 - Frase 1: lo que la persona vino a ver. Frase 2: abre una pregunta que se responde quedándose. Sin saludo ni presentación.
