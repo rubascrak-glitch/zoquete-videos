@@ -100,12 +100,25 @@ def bici_(sc,pos):
     B=vacio('bici');ne=mt('ne',(.02,.02,.022),.55)[0];cr=mt('cr',(.75,.76,.78),.18,1)[0];ro=mt('rojo',(.65,.03,.02),.25)[0]
     tubo([(-.10-.03*math.cos(a*3),y,1.02+.05*(1-abs(a))) for a,y in [(i/20,.31*i/20) for i in range(-20,21)]],cr,.0125).parent=B
     for s in(-1,1):cil((-.078,s*.262,1.028),.0175,.13,ne,B,(math.pi/2,0,0));tubo([(-.06,s*.20,1.0),(.0,s*.17,.985),(.02,s*.21,.96),(.01,s*.29,.95)],cr,.005).parent=B
-    cil((.03,0,.97),.018,.20,cr,B,(0,-.32,0));cil((.02,0,1.06),.022,.05,ne,B);tubo([(.02,0,.90),(-.12,0,.74),(-.62,0,.62)],ro,.019).parent=B
+    cil((.03,0,.97),.018,.20,cr,B,(0,-.32,0));cil((.02,0,1.06),.022,.05,ne,B);trasera(B,ro,cr,ne)
     for s in(-1,1):tubo([(.06,s*.04,.86),(.16,s*.055,.55),(.26,s*.055,.345)],ro,.013).parent=B
     q=toro((.26,0,.345),.325,.021,ne,B,(math.pi/2,0,0));toro((.26,0,.345),.303,.010,cr,B,(math.pi/2,0,0))
     W_=vacio('rueda');W_.location=(.26,0,.345);W_.parent=B
     for i in range(14):a=i/14*math.pi;cil((0,0,0),.0011,.60,cr,W_,(0,a,0),8)
     return B,W_
+def trasera(B,ro,cr,ne):
+    """cuadro completo, sillín, transmisión y rueda de atrás"""
+    cu=mt('cuero',(.05,.028,.018),.5)[0];go=mt('goma',(.018,.018,.02),.8)[0];BB=(-.33,0,.29);SI=(-.50,0,.80);DI=(.025,0,.87);EJ=(-.76,0,.345)
+    for q,r in(([DI,SI],.016),([(.035,0,.80),BB],.019),([BB,SI],.017)):tubo(q,ro,r).parent=B
+    tubo([SI,(-.525,0,.90)],cr,.0135).parent=B
+    for s in(-1,1):
+        tubo([(SI[0],s*.012,.77),(EJ[0],s*.06,EJ[2])],ro,.008).parent=B;tubo([(BB[0],s*.03,BB[2]),(EJ[0],s*.06,EJ[2])],ro,.009).parent=B
+        w=1.0 if s>0 else 1.0+math.pi;q=(BB[0]+.17*math.cos(w),s*.075,BB[2]+.17*math.sin(w));tubo([(BB[0],s*.06,BB[2]),q],cr,.010).parent=B;caja((q[0]-.045,min(q[1],q[1]+s*.10),q[2]-.012),(q[0]+.045,max(q[1],q[1]+s*.10),q[2]+.012),go,.006,B)
+    bola((-.545,0,.925),.075,cu,B,0,(1.75,.62,.42));bola((-.615,0,.930),.085,cu,B,0,(.85,1.0,.42))
+    toro(EJ,.325,.021,ne,B,(math.pi/2,0,0));toro(EJ,.303,.010,cr,B,(math.pi/2,0,0))
+    for i in range(14):a=i/14*math.pi;cil(EJ,.0011,.60,cr,B,(0,a,0),8)
+    toro((BB[0],-.045,BB[2]),.085,.006,cr,B,(math.pi/2,0,0));toro((EJ[0],-.045,EJ[2]),.035,.006,cr,B,(math.pi/2,0,0))
+    for z in(-1,1):tubo([(BB[0],-.045,BB[2]+z*.085),(EJ[0],-.045,EJ[2]+z*.035)],go,.005).parent=B
 def bache_(x,y,R=.42):
     rn=np.random.default_rng(4);a=np.linspace(0,2*np.pi,48,endpoint=False);r=R*(1+.16*np.sin(a*3+1)+.10*np.sin(a*7+2)+.05*rn.normal(size=48));m,n,l,b=mt('hoyo',(.016,.015,.014),.95);nz=n.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=22;nz.inputs['Detail'].default_value=8;bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1;bp.inputs['Distance'].default_value=.05;l.new(nz.outputs[0],bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal']);z=.012
     v=[(x,y,z)]+[(x+q*math.cos(w),y+q*.8*math.sin(w),z) for q,w in zip(r,a)];malla('hoyo',v,[(0,i+1,(i+1)%48+1) for i in range(48)],m)
