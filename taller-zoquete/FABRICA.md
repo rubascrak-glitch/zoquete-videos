@@ -33,6 +33,11 @@ Medido el 25 de diciembre: 5 de los 6 virales de referencia duran de 108 a 178 s
 9. **Comprobar:** `bash $T/ver_v6.sh NN` (1080x1920, -14 LUFS, pico por debajo de -1) y `python3 $T/oye_v6t.py NN` (0,9 o más).
 10. **Publicar:** copiar a la raíz de la rama `videos` como `NN-nombre.mp4` con el número siguiente, añadirlo al final de `calendario.json` y enviarlo al usuario como `NN.mp4`.
 
+### Plantilla que mejor funciona: «tapas un fallo y aparece otro peor»
+«Haces X y ya tienes Y. Pero… Así que pones… Eso se llama…». Cada eslabón: problema → arreglo → nombre real de la pieza → problema nuevo y gracioso. Mínimo 4 eslabones, un personaje que vuelve (la paloma), y un final que responde a la primera frase. Ejemplo hecho: `29-chimenea`.
+Canales que la usan (en inglés, unos dos meses de vida): You Made It, You Built It, Anectory, The Building Box, You Build and Fix, You Change History. Temas probados: piscina, sótano, carretera, tejado, presa, cueva, fosa séptica, puente.
+Voz: en guion.py `VOZ=.86;VELOZ=.94;AIRE=.95` da unas 3,75 palabras por segundo. `AVISO=-1` quita el aviso de suscribirse a mitad.
+
 ## Regla de ideas (manda sobre lo demás)
 El usuario solo quiere ideas que ya estén petando. Antes de escribir un guion:
 1. Ejecuta `python3 -I /home/user/taller-tmp/peta.py` (cópialo de `herramientas/`, junto a `comp.py`) y mira las visitas por hora de los Shorts recientes.

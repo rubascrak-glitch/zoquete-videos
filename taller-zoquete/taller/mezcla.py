@@ -5,7 +5,7 @@ from scipy.ndimage import uniform_filter1d as U
 DIR=sys.argv[1].rstrip('/');EP=os.path.basename(DIR);H=os.path.dirname(os.path.abspath(__file__));SR=48000;NE=int(EP[:2])
 sp=iu.spec_from_file_location('g',DIR+'/guion.py');G=iu.module_from_spec(sp);sp.loader.exec_module(G);L=G.L
 rng=np.random.default_rng(NE)
-VELOZ,AIRE=1.06,.5                                          # voz algo mas rapida y la mitad de silencio entre frases
+VELOZ,AIRE=getattr(G,'VELOZ',1.06),getattr(G,'AIRE',.5)                                          # voz algo mas rapida y la mitad de silencio entre frases
 def veloz(a):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={VELOZ}','-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
 def filt(x,f,ty):return sosfilt(butter(2,f,ty,fs=SR,output='sos'),x)
 def pausas(a,mx=.13):
@@ -82,8 +82,8 @@ if hasattr(G,'CTA'):                                          # cierre y aviso a
     k=len(tl)-1;tl[k]['cta']=1;pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,'suscr')+.05,.8);pon('notification-success-ding-ding',q(k,'suscr')+.12,.4)
     pon('impact-heavy-firm',.06,.6);pon('bass-sub-drop-short',.08,.5);[pon('boom-hit-soft',x['t0'],.4) for x in tl[2::3]]                        # golpe inicial
     c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2] or sorted([x for x in tl[2:-2] if x['who']=='N'],key=lambda x:x['t0']-x['t1'])[:3];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
-    if hasattr(G,'AVISO'):aviso=tl[G.AVISO]['t0']+.15
-    pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
+    if hasattr(G,'AVISO'):aviso=tl[G.AVISO]['t0']+.15 if G.AVISO>=0 else -1
+    if aviso>0:pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
 # --- musica
 m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),duration=D+1);m=np.pad(m,(0,max(0,N-len(m))))[:N]
 lv=np.sqrt(U(m**2,SR))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],'band') # hueco para la voz

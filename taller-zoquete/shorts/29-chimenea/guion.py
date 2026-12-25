@@ -1,0 +1,33 @@
+VOZ=.86;VELOZ=.94;AIRE=.95
+L=[('N','Haces un agujero en el techo, enciendes una hoguera en el salón, y ya tienes chimenea.',1,.12),
+('N','Pero el humo no encuentra el agujero, y en dos minutos no te ves ni las manos.',1,.12),
+('Z','¿Quién ha apagado la luz?',1,.2),
+('N','Así que cuelgas una campana encima del fuego, que recoge el humo y lo lleva hasta el agujero.',1,.12),
+('N','Ahora respiras, pero el suelo es de madera, y la casa empieza a oler a tostada quemada.',1,.12),
+('N','Cambias el suelo por piedra, que aguanta el calor sin arder. Esa piedra se llama hogar, y sí, de ahí viene la palabra.',1,.15),
+('N','Esa noche sopla el viento, se cuela por el agujero y te devuelve todo el humo a la cara.',1,.12),
+('N','Entonces construyes un tubo de ladrillo que sube muy por encima del tejado.',1,.08),
+('N','El aire caliente pesa menos y sube solo, y cuanto más alto es el tubo, con más fuerza tira.',1,.12),
+('N','Tira tan bien que, cuando el fuego se apaga, también se lleva el calor, y amaneces hecho un cubito.',1,.12),
+('Z','¡Se me ha helado hasta la hoja!',1,.2),
+('N','Así que le pones una compuerta, que abres con el fuego y cierras cuando ya no quema nada.',1,.1),
+('N','Pero nunca la cierres con brasas, porque sueltan un gas que no huele, no se ve, y puede matarte.',1,.15),
+('N','Por la mañana llueve, el agua te apaga el desayuno, y detrás del agua cae una paloma.',1,.15),
+('N','Le pones un sombrero con rejilla, y ya no entra la lluvia, ni la paloma, ni saltan chispas al tejado.',1,.15),
+('N','Por fin es perfecta. Hasta que una noche de invierno, la chimenea empieza a rugir como un tren.',1,.2),
+('N','Cada fuego ha dejado dentro una capa negra y pegajosa, y esa capa también arde.',1,.12),
+('N','Se llama creosota, y por eso existen los deshollinadores. Se limpia una vez al año, aunque parezca limpia.',1,.15),
+('N','Ahora sí, ya tienes la chimenea perfecta. Solo queda un pequeño problema.',1,.45),
+('N','Tú eres de madera.',1,.5)]
+CALLA=[((15,'rugir'),-.5,(15,'rugir'),0),((18,'fin'),-.1,(19,'fin'),.4)]
+SFX=[('impact-heavy-hard',0,'agujero',-.1,.8),('foley-wood-touch',0,'agujero',.1,.7),('transform-inflate',0,'hoguera',-.1,.6),('notification-success-pluck',0,'chimenea',0,.5),
+('transform-fill',1,'humo',0,.4),('move-zoom-in',1,'ves',-.1,.4),('boing',2,None,0,.4),('mechanical-slider-heavy',3,'campana',-.2,.4),('impact-medium-hard',3,'campana',.05,.7),('transform-grow',3,'recoge',0,.4),
+('notification-error-soft',4,'oler',0,.5),('impact-deep-hard',5,'piedra',-.02,.9),('shimmer-medium-bright',5,'hogar',0,.4),('notification-success-sparkle',5,'viene',-.3,.4),
+('wind',6,'sopla',-.2,.5),('wind',6,'devuelve',-.2,.6),('notification-failure-wobble',6,'cara',0,.5),('click-snap-firm',7,'tubo',0,.45,14,.13),('notification-success-pluck',7,'tejado',0,.4),
+('transform-grow',8,'sube',0,.4),('transform-stretch',8,'alto',-.1,.4),('whoosh-fast-hard',8,'fuerza',0,.5),('notification-failure-deflate',9,'apaga',0,.5),('freeze',9,'cubito',-.4,.8),('crack',10,None,.05,.6),
+('mechanical-latch-heavy',11,'abres',-.1,.7),('mechanical-lock-light',11,'cierras',.05,.8),('impact-medium-hard',11,'cierras',.05,.5),('notification-error-soft',12,'nunca',0,.6),('tone-ding-high',12,'gas',.15,.35,5,.32),
+('dong',12,'matarte',-.4,.5),('props-splash',13,'llueve',0,.6),('props-splash',13,'apaga',0,.6),('notification-failure-fall',13,'cae',-.2,.5),('impact-heavy-hard',13,'cae',.2,.7),
+('impact-medium-hard',14,'sombrero',0,.8),('bonk',14,'paloma',0,.6),('shimmer-short-bright',14,'chispas',0,.4),('notification-success-pluck',15,'perfecta',0,.5),('cinematic-slam-big',15,'rugir',0,.8),('wind',15,'rugir',0,.8),('wind',15,'tren',-.2,.7),
+('transform-fill',16,'negra',0,.4),('transform-inflate',16,'arde',-.3,.8),('impact-deep-hard',16,'arde',-.2,.7),('pop',17,'creosota',0,.5),('scratch',17,'deshollinadores',0,.4,3,.5),('notification-success-ding-ding',17,'limpia',-.1,.4),
+('pop',18,None,.35,.6,3,.3),('impact-deep-hard',19,'madera',0,.9),('notification-failure-wobble',19,'madera',.3,.5)]
+AVISO=-1;CTA=1;L.append(('Z','¡Yo la miro desde el jardín! ¡Dale a laik y suscríbete!',1.06,.4,'¡Yo la miro desde el jardín! ¡Dale a like y suscríbete!'))

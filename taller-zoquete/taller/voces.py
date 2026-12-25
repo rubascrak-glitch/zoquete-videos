@@ -15,7 +15,7 @@ def ini():
 def linea(z):
     i,(q,tx,*_)=z;B=None
     for k,v in enumerate(VEL[q]):
-        g=s.GenerationConfig();g.sid=SID[q];g.num_steps=14;g.speed=v;g.extra['lang']='es'
+        g=s.GenerationConfig();g.sid=SID[q];g.num_steps=14;g.speed=v*getattr(G,'VOZ',1);g.extra['lang']='es'
         a=T.generate(tx,g);r=a.sample_rate;a=np.array(a.samples,dtype=np.float32);y=librosa.resample(a,orig_sr=r,target_sr=16000)
         st=R.create_stream();st.set_option('max_tokens_per_second','14');st.accept_waveform(16000,np.pad(y,(3200,8000)));R.decode_stream(st);t=st.result.text
         ok=difflib.SequenceMatcher(None,norm(tx),norm(t),False).ratio();f,vv,_=librosa.pyin(y,fmin=65,fmax=420,sr=16000);f=f[vv]
