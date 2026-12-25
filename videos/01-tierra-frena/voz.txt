@@ -36,6 +36,11 @@ Edificios, por ejemplo.
 # salto 0.5
 Ya sé lo que estás pensando. ¿Y si salto justo antes de que frene?
 Da igual. En el aire también ibas a toda velocidad. Solo caes un poco más tarde, y un poco más lejos.
+# suave 0.5
+¿Y si frenara despacio, como un autobús con un conductor amable?
+He hecho la cuenta. Para parar el ecuador sin tirarte al suelo, harían falta unos ocho minutos.
+Más o menos, lo que dura este vídeo.
+Pero hoy no nos ha tocado el conductor amable.
 # bunker 0.6
 Vale. Pues me encierro en un búnker, atado a la pared y rodeado de colchones.
 Problema resuelto, ¿no?
@@ -81,6 +86,11 @@ El agua sigue hacia el este, y se sube a la tierra por las costas del oeste.
 No es una ola que rompe y se va. Es el mar cambiando de sitio.
 # chancla 0.5
 Yo una vez perdí una chancla en la playa, y me pareció una tragedia.
+# energia 0.5
+¿Y adónde va toda la fuerza de ese giro? Porque desaparecer, no desaparece.
+Se convierte en golpes, en olas y en calor.
+Me puse a calcular cuánta es. Sale lo mismo que toda la luz que el Sol manda a la Tierra en treinta y nueve mil años.
+Y aquí te llega en una sola tarde.
 # lista 0.5
 Así que la lista de sitios malos va creciendo.
 La costa, mal. La ciudad, mal. El ecuador, fatal.
@@ -121,6 +131,11 @@ El mejor sitio del primer minuto es el peor sitio de después. Esa era la trampa
 Entonces, ¿al ecuador? Tampoco.
 Al irse el mar, esas tierras se quedan altísimas. Bogotá acabaría a casi siete kilómetros sobre el nuevo nivel del mar.
 Y a esa altura, respirar es un deporte.
+# peso 0.5
+Y encima, pesarías más.
+El giro te aligera un poquito, y lo acabas de quitar.
+En el ecuador, alguien de setenta kilos marcaría unos doscientos cuarenta gramos más en la báscula.
+Sin playa, casi sin aire, y encima engordas.
 # sol 0.5
 Y aún falta mirar el reloj. Si la Tierra no gira, el Sol tarda un año entero en dar la vuelta al cielo.
 Unos seis meses de día, y unos seis meses de noche.
