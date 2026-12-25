@@ -133,7 +133,7 @@ def p_bici():
     anima(B,f);R=random.Random(5);lanza(t4+.1,15,-60,60,R);sueltos(18,-10,18,R,t4+.1,15)
     def c(t):
         u=max(0,t-t1);w=max(0,t-t2);z=max(0,t-t4);k=z*z/(z+.12) if z else 0;d=ss(w,0,.75)
-        x=X(t)-.74+.25*ss(u,0,.35)+4.6*d+ss(w,.75,1.6)*.5+17*k;y=yb+.55*d+.02*temblor(t,1);h=1.56+.02*temblor(t,2,1.8)*(t<t1)-.25*ss(u,0,.18)+.25*ss(u,.18,.5)+(1.1*math.sin(min(w/.75,1)*math.pi)*.75-1.22*d if w else 0)+1.6*ss(z,0,1.2)
+        x=X(t)-.74+.25*ss(u,0,.35)+4.6*d+ss(w,.75,1.6)*.5+17*k;y=yb+.55*d+.02*temblor(t,1);h=1.56+.02*temblor(t,2,1.8)*(t<t1)-.25*ss(u,0,.18)+.25*ss(u,.18,.5)+(1.1*math.sin(min(w/.75,1)*math.pi)*.75-1.22*d if w else 0)+1.6*ss(z,0,1.2)+2.2*ss(z,.5,1.9)
         j=.06*math.exp(-max(0,w-.72)*5)*math.sin(w*40)*(w>.72);pit=mix(-3.9,-7.5,ss(u,0,.4)*(1-ss(w,.1,.7)));pit=mix(pit,1.4,ss(w,.55,1.1));return ((x,y,h+j),(x+9,y+mix(0,-1.4,d)+1.4*ss(z,0,.6),h+pit),mix(20,18,d),1.32*ss(w,.25,.8)*(1-.85*ss(z,0,.7))+.05*math.sin(t*1.3)*d)
     camara(c)
 def p_cafe():

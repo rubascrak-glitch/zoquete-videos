@@ -3,7 +3,7 @@
 "suave":[["bus",0.2,3.1],["suave",3.2,7.5],["freno",1.6,0]],
 "escombros":[["escombros",0.1,6.75],["bunker2",0,0]],
 "avion":[["vuelo",0,0]],"zumo":[["vuelo",7.45,0]],
-"ola":[["ola1",0,3.5],["ola",1.25,0]],
+"ola":[["ola1",0,3.5],["ola",1.17,0,0.98]],
 "bache":[["bici",2.3,0,0.55]],
 "energia":[["escombros",2.2,2.0],["ola",6.4,2.05],["barras",2,2.4],["sol_grande",0,6.75],["freno",2.4,0]],
 "lista":[["trampa",0.2,2.7],["ola",7.3,1.1],["sonido",4.3,1.05],["velocidades",1,1.1],["trampa",4.6,0]],
