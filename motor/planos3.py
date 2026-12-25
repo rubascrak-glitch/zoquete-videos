@@ -284,22 +284,17 @@ def p_barreno():
     for s in(-1,1):tubo([(s*(.345+.055*math.sin(q*math.pi)),-.07+.14*q,.185) for q in [i/20 for i in range(21)]],me_,.007).parent=B
     tb=lin(1)+.10;X=lambda t:-1.75+(1.62*ss(t,1.3,tb+.55) if t<tb else 1.62*ss(tb,1.3,tb+.55));v0=(X(tb-.001)-X(tb-.05))/.049
     anima(B,lambda t:((X(t),0,0),(0,0,0)));nr,na=26,72;rr=np.linspace(0,1,nr);aa=np.arange(na)/na*2*np.pi;RR,AA=np.meshgrid(rr,aa,indexing='ij');i=np.arange(nr*na).reshape(nr,na);f_=np.stack([i[:-1],i[1:],np.roll(i[1:],-1,1),np.roll(i[:-1],-1,1)],-1).reshape(-1,4);a,n,l,b=mt('agua',(.55,.80,.85),.02);b.inputs['Transmission Weight'].default_value=.85;b.inputs['IOR'].default_value=1.33;b.inputs['Base Color'].default_value=(.45,.74,.82,1);wa=malla('agua',np.zeros((nr*na,3)),f_,a,None,True)
-    ch=[]
-    rn=np.random.default_rng(3)
-    for k in range(120):ch.append((rn.uniform(.0,.35),rn.uniform(-.9,.9),rn.uniform(.9,2.5),rn.uniform(.5,1.7),rn.uniform(.005,.017)))
-    go=[bola((0,0,-1),1,a,None,2) for _ in ch]
-    np_=60;ap=np.arange(np_)/np_*2*np.pi;ac,n,l,b=mt('charco',(.10,.13,.14),.03);b.inputs['Alpha'].default_value=.42;b.inputs['IOR'].default_value=1.33;b.inputs['Specular IOR Level'].default_value=.8;ch_=malla('charco',np.zeros((np_+1,3)),[(0,k+1,(k+1)%np_+1) for k in range(np_)],ac,None,True)
+    n,l=nodos(a);b=n['Principled BSDF'];b.inputs['Base Color'].default_value=(.965,.99,1,1);b.inputs['Transmission Weight'].default_value=1;b.inputs['Roughness'].default_value=.015
+    # la sombra del agua deja pasar la luz (si no, los charcos salen negros)
+    lp=n.new('ShaderNodeLightPath');tr=n.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.90,.93,.94,1);mx=n.new('ShaderNodeMixShader');l.new(mate(n,l,'MAXIMUM',lp.outputs['Is Shadow Ray'],lp.outputs['Is Diffuse Ray']),mx.inputs[0]);l.new(b.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
+    w2=malla('agua2',np.zeros((3,3)),[(0,1,2)],a,None,True);w2.location=(X(tb),0,0);NQ=len([q for q in os.listdir(S+'/agua') if q.endswith('.npz')])
     def e(t):
-        u=t-tb;A_=.05*math.sin(max(0,t-1.3)*7)*math.exp(-max(0,t-1.3)*1.1)*(t>1.3)*(u<0)-.035*ss(t,1.3,2.2)*(1-ss(t,2.4,3.4))*(u<0)+(.155*math.exp(-u*.95)*math.sin(u*8.2+.25) if u>0 else 0);nv=.175-.03*ss(u,0,1);rm=.258+(R0-.262)*(nv/.23)-.004;x=RR*np.cos(AA);y=RR*np.sin(AA);z=nv+A_*x*(1+.35*x*x)+.012*math.exp(-max(0,u)*.8)*(u>0)*np.sin(x*9-u*14)*np.cos(y*6)+.0025*np.sin(x*14+t*9)*np.cos(y*12-t*7);z=np.maximum(z,.03);v=np.column_stack([(x*rm).ravel()+X(t),(y*rm).ravel(),z.ravel()]).astype(np.float32);wa.data.vertices.foreach_set('co',v.ravel());wa.data.update()
-        for (d,yy,vx,vz,s),o in zip(ch,go):
-            w=u-.10-d
-            if w<0:o.location=(0,0,-1);continue
-            zz=.24+vz*w-4.9*w*w;xx=X(t)+.33*math.cos(yy)+vx*w;ya=.33*math.sin(yy)+yy*.5*w;st=zz<s*.3
-            if st:tw=(vz+math.sqrt(vz*vz+4*4.9*.24))/9.8;xx=X(t)+.33*math.cos(yy)+vx*tw;ya=.33*math.sin(yy)+yy*.5*tw;o.location=(xx,ya,.001);o.scale=(s*2.4,s*2.2,.003)
-            else:o.location=(xx,ya,zz);o.scale=(s*1.25,s,s)
-        q=ss(u,.35,3.2);r=(.02+.62*q)*(1+.18*np.sin(ap*3+1)+.10*np.sin(ap*7)+.06*np.sin(ap*13+2));v=np.zeros((np_+1,3),np.float32);v[1:,0]=r*np.cos(ap)*(1+.55*q);v[1:,1]=r*np.sin(ap)*.62;v[:,0]+=X(t)+.52+.60*q;v[:,2]=.0035 if u>.35 else -.5;v[0,2]+=.003 if u>.35 else 0;ch_.data.vertices.foreach_set('co',v.ravel());ch_.data.update()
+        u=t-tb;wa.hide_render=u>=0;w2.hide_render=u<0
+        if u<0:
+            A_=.05*math.sin(max(0,t-1.3)*7)*math.exp(-max(0,t-1.3)*1.1)*(t>1.3)-.035*ss(t,1.3,2.2)*(1-ss(t,2.4,3.4));nv=.163;rm=.258+(R0-.262)*(nv/.23)-.004;x=RR*np.cos(AA);y=RR*np.sin(AA);z=nv+A_*x*(1+.35*x*x)+.0025*np.sin(x*14+t*9)*np.cos(y*12-t*7);v=np.column_stack([(x*rm).ravel()+X(t),(y*rm).ravel(),z.ravel()]).astype(np.float32);wa.data.vertices.foreach_set('co',v.ravel());wa.data.update();return
+        q=np.load(f"{S}/agua/{min(NQ-1,int(round(u*24))):03d}.npz");o=malla('aq',q['v'],q['f'][:,::-1],a,None,True);v=w2.data;w2.data=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(v)
     CADA.append(e);e(0);ajusta(.35);L_=bpy.data.lights.new('v','AREA');L_.energy=60;L_.size=1.4;L_.color=(1,.95,.88);o=bpy.data.objects.new('v',L_);sc.collection.objects.link(o);o.location=(-1.5,-1.6,2.3);o.rotation_euler=(Vector((-1.5,-1.6,2.3))-Vector((.2,.2,0))).to_track_quat('Z','Y').to_euler()
-    camara(lambda t:((mix(-.75,.20,ss(t,1.3,tb+1)),-1.45,mix(.74,.66,t/DUR)),(mix(-1.2,.28,ss(t,1.1,tb+.8)),.1,.12),32,0))
+    camara(lambda t:(lambda k:((mix(-.75,.42,k),mix(-1.45,-1.80,k),mix(.74,.90,k)),(mix(-1.2,.40,k),.1,mix(.12,.10,k)),32,0))(ss(t,1.1,tb+.6)))
 def p_peso():
     sc=ini(W,SPP);piso(sc,e=.8,rot=200);vi=mt('vid',(.05,.06,.07),.06)[0];vi.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=1;cr=mt('crr',(.72,.73,.75),.2,1)[0];E=vacio();caja((-.17,-.17,.018),(.17,.17,.032),vi,.012,E,5)
     for x in(-.12,.12):
