@@ -44,7 +44,7 @@ const R={
  sol:(t,p)=>{const q=Math.min(1,t/p.lin[1][0]);dato('UN SOLO DÍA DURA','día '+(1+Math.round(181*q)),110,960,s(t,.6,1.1),AM,130)},
  meses:t=>{txt('MEDIO AÑO DE DÍA',110,960,110,{a:1-s(t,2.6,2.68)});txt('MEDIO AÑO DE NOCHE',110,960,110,{a:s(t,2.68,2.75),col:AZ})},
  siglo:(t,p)=>dato('CADA SIGLO, EL DÍA CRECE','≈ 2 milésimas de segundo',110,960,ve(t,.5,p.dur+1),AM,96),
- siglos:(t,p)=>{dato('HACE 620 MILLONES DE AÑOS','día de 22 horas',110,960,ve(t,.6,9.2),AM,120)},
+ siglos:(t,p)=>{dato('HACE 620 MILLONES DE AÑOS','día de 22 horas',110,960,ve(t,.6,9.2),AM,120);nota('CONTINENTES ACTUALES, PARA ORIENTARSE',ve(t,1.2,9.2))},
  repaso:t=>{[['EN EL ECUADOR: TE LANZA',1.9,3.7],['EN LA COSTA: TE BARRE',3.8,5.65],['EN EL POLO: TE AHOGAS',5.75,7.6],['EN LO MÁS ALTO: SIN AIRE',7.7,9.9]].forEach(([n,a,b])=>txt(n,110,960,96,{a:ve(t,a,b,.15)}));},
  pasos:(t,p,cl,k)=>{const a=p.lin[1][0],b=p.lin[2][0];const f=(n,v,q,r)=>dato(n,v,110,960,ve(t,q,r),AM,110);f('PASO 1','Empieza en un polo',.4,a-.1);f('PASO 2','Huye del mar',a,b-.1);f('PASO 3','Busca la franja de los 40°',b,p.dur+1)},
  franja:(t,p,cl,k)=>{pin(cl,'PARÍS',k,'PARÍS','bajo 2 km de agua',{col:AZ,dx:80,dy:-50,a:1-s(t,p.lin[2][0]-.6,p.lin[2][0])});pin(cl,'BOGOTÁ',k,'BOGOTÁ','casi sin aire',{col:RO,dx:80,dy:-50,a:1-s(t,p.lin[2][0]-.6,p.lin[2][0])});pin(cl,'MADRID',k,'¿?','',{col:VE,dx:70,dy:-50})},
