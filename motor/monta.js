@@ -1,18 +1,66 @@
-// node monta.js S carpetaFrames planos audio.wav salida.mp4  -> compone rótulos a 1080p y codifica
+// Montaje: node monta.js S montaje.json trozo/total salida.mp4 [solo plano:seg,...]   (sin audio; se une después)
 const {createCanvas,loadImage,GlobalFonts}=require(process.env.MODS+'/@napi-rs/canvas'),fs=require('fs'),{spawn}=require('child_process');
 const F=process.env.MODS+'/@fontsource/barlow-condensed/files/barlow-condensed-latin-';GlobalFonts.registerFromPath(F+'700-normal.woff2','B7');GlobalFonts.registerFromPath(F+'600-normal.woff2','B6');
-const [S,FR,PL,AU,OUT,SOLO]=process.argv.slice(2),J=JSON.parse(fs.readFileSync(S+'/out/linea.json')).planos,ids=PL.split(','),W=1920,H=1080;
-const s=(t,a,b)=>{let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
-const ESP=['velocidades','trampa'],b=createCanvas(480,270),c=createCanvas(W,H),x=c.getContext('2d');
-function txt(t,px,py,z,{a=1,col='#fff',f='B7',al='left',ls=0}={}){if(a<=0)return;x.save();x.globalAlpha=a;x.font=`${z}px ${f}`;x.textAlign=al;x.textBaseline='alphabetic';x.letterSpacing=ls+'px';x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=z*.22;x.shadowOffsetY=z*.03;x.fillStyle=col;x.fillText(t,px,py);x.restore()}
-function dato(et,val,px,py,a,col){if(a<=0)return;const d=(1-a)*-40;x.save();x.globalAlpha=a;x.fillStyle=col;x.fillRect(px-34+d,py-172,8,190);x.restore();txt(et,px+d,py-116,54,{a,col,f:'B6',ls:6});txt(val,px+d,py+14,150,{a})}
+const [S,MO,TR,OUT,SOLO]=process.argv.slice(2),J=JSON.parse(fs.readFileSync(S+'/out/linea.json')).planos,ED=JSON.parse(fs.readFileSync(MO)),W=1920,H=1080,FPS=24;
+const s=(t,a,b)=>{let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)},ve=(t,a,b,d=.4)=>s(t,a,a+d)*(1-s(t,b-d,b)),es=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'});
+const ESP=['velocidades','trampa','planetabus','suave','barras','escape','circulos','pollo','bulto','luna','siglos','final','estacion','sol_grande'],b=createCanvas(480,270),c=createCanvas(W,H),x=c.getContext('2d');
+const AM='#ffb02e',AZ='#6cc4ff',RO='#ff5a4a',VE='#7dffa0';
+function txt(t,px,py,z,{a=1,col='#fff',f='B7',al='left',ls=0}={}){if(a<=0)return;x.save();x.globalAlpha=a;x.font=`${z}px ${f}`;x.textAlign=al;x.textBaseline='alphabetic';x.letterSpacing=ls+'px';x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=z*.25;x.shadowOffsetY=z*.03;x.fillStyle=col;x.fillText(t,px,py);x.restore()}
+function dato(et,val,px,py,a,col=AM,z=150){if(a<=0)return;const d=(1-a)*-40;x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=14;x.fillStyle=col;x.fillRect(px-34+d,py-z*1.15,8,z*1.27);x.restore();txt(et,px+d,py-z*.78,z*.36,{a,col,f:'B6',ls:5});txt(val,px+d,py+z*.09,z,{a})}
+const nota=(t,a)=>txt(t,W-80,H-64,32,{a:a*.8,f:'B6',al:'right',ls:3});
+const MK={};function mk(cl,n,k){const p=`${S}/full/${cl}/marcas.json`;if(!(cl in MK))MK[cl]=fs.existsSync(p)?JSON.parse(fs.readFileSync(p)):{};const m=MK[cl][n];return m?m[Math.min(m.length-1,Math.max(0,Math.round(k)))]:[0,0,0]}
+function pin(cl,n,k,t1,t2,{col='#fff',dx=70,dy=-90,a=1}={}){const [u,v,q]=mk(cl,n,k);a*=q;if(a<=.01)return;const X=u*W,Y=v*H,x2=X+dx,y2=Y+dy,iz=dx<0;x.save();x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=8;x.beginPath();x.moveTo(X,Y);x.lineTo(x2,y2);x.lineTo(x2+(iz?-34:34),y2);x.stroke();x.beginPath();x.arc(X,Y,6,0,7);x.fillStyle=col;x.fill();x.restore();const o={a,al:iz?'right':'left'};txt(t1,x2+(iz?-46:46),y2+(t2?2:16),50,{...o,ls:2});if(t2)txt(t2,x2+(iz?-46:46),y2+46,38,{...o,f:'B6',col,ls:1})}
+function barra(et,val,n,py,a,col,t0){if(a<=0)return;x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=12;x.fillStyle=col;x.fillRect(100,py,n,64);x.restore();txt(et,100,py-18,42,{a,col,f:'B6',ls:4});txt(val,124+n,py+52,64,{a})}
+// rótulos por plano: (t del plano, plano, clip actual, fotograma del clip)
 const R={
- velocidades:(t,p)=>{const t2=p.lin[1][0],n=Math.round(1670*s(t,.5,1.8));dato('ECUADOR',n.toLocaleString('es-ES',{useGrouping:'always'})+' km/h',110,600,s(t,.3,.8)*(1-s(t,t2-.7,t2-.3)),'#ffb02e');dato('MADRID','1.270 km/h',110,960,s(t,t2+.3,t2+.8),'#6cc4ff')},
- trampa:(t,p)=>{const u=p.lin[1][0];dato('EN LOS POLOS','CASI 0 km/h',110,600,s(t,1.6,2.2)*(1-s(t,u+1.3,u+1.7)),'#ff5a4a')},
- cuentas:(t,p)=>{txt('RELIEVE REAL DE LA TIERRA',W-90,H-80,40,{a:s(t,2.4,3)*.9,f:'B6',al:'right',ls:4})},
- titulo:(t,p)=>{const a=s(t,.35,1.0),k=1+.03*t/p.dur;x.save();x.translate(W/2,H*.31);x.scale(k,k);txt('¿QUÉ PASARÍA SI LA TIERRA',0,-60,88,{a,f:'B6',al:'center',ls:8});txt('FRENARA DE GOLPE?',0,110,190,{a:s(t,.7,1.4),al:'center',ls:2});x.restore()}};
-(async()=>{let k0=0;const ff=SOLO?null:spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-i',AU,'-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',OUT],{stdio:['pipe','inherit','inherit']});
- const ini=J.find(p=>p.id==ids[0]).t0;let g=0;for(const id of ids){const p=J.find(q=>q.id==id),fin=Math.round((p.t0+p.dur-ini)*24);let k=0;for(;g<fin;g++,k++){if(SOLO&&!SOLO.split(',').includes(id+':'+k))continue;let q=k;while(q>0&&!fs.existsSync(`${FR}/${id}/${String(q).padStart(5,'0')}.jpg`))q--;
-   x.imageSmoothingQuality='high';x.drawImage(await loadImage(`${FR}/${id}/${String(q).padStart(5,'0')}.jpg`),0,0,W,H);{const g=b.getContext('2d');g.globalCompositeOperation='copy';g.filter='brightness(62%) contrast(330%) blur(5px)';g.drawImage(c,0,0,480,270);g.filter='none';x.save();x.globalCompositeOperation='screen';x.globalAlpha=ESP.includes(id)?.42:.12;x.drawImage(b,0,0,W,H);x.restore()}const v=x.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.12);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=v;x.fillRect(0,0,W,H);
-   if(R[id])R[id](k/24,p);const buf=c.toBuffer('image/jpeg',95);if(SOLO)fs.writeFileSync(`${OUT}_${id}_${k}.jpg`,buf);else if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}}
- if(ff){ff.stdin.end();ff.on('close',c=>console.log('mp4',c,g,'fotogramas'))}})();
+ velocidades:(t,p)=>{const u=p.lin[1][0];dato('ECUADOR',es(1670*s(t,.5,1.8))+' km/h',110,600,ve(t,.3,u-.3,.45));dato('MADRID','1.270 km/h',110,960,s(t,u+.3,u+.8),AZ)},
+ trampa:(t,p)=>{const u=p.lin[1][0];dato('EN LOS POLOS','CASI 0 km/h',110,600,ve(t,1.6,u+1.7,.5),RO)},
+ cuentas:t=>nota('RELIEVE REAL DE LA TIERRA · ALTURA EXAGERADA',s(t,2.4,3)),
+ titulo:(t,p)=>{const a=s(t,.35,1.0),k=1+.03*t/p.dur;x.save();x.translate(W/2,H*.31);x.scale(k,k);txt('¿QUÉ PASARÍA SI LA TIERRA',0,-60,88,{a,f:'B6',al:'center',ls:8});txt('FRENARA DE GOLPE?',0,110,190,{a:s(t,.7,1.4),al:'center',ls:2});x.restore()},
+ bici:(t,p)=>{const u=p.lin[3][0]+3.0;dato('AHORA PONLE',es(1270*s(t,u,u+1.1))+' km/h',110,930,s(t,u-.1,u+.3))},
+ planetabus:(t,p,cl,k)=>pin(cl,'MADRID',k,'TÚ, AQUÍ','sin cinturón',{col:AM,a:s(t,.5,1),dx:80,dy:-70}),
+ escape:(t,p,cl,k)=>{pin(cl,'TÚ',k,'TÚ','1.670 km/h',{col:RO,dx:-90,dy:120});pin(cl,'ESPACIO',k,'PARA ESCAPAR','40.000 km/h',{col:AZ,dx:-60,dy:-130})},
+ suave:(t,p,cl)=>{if(cl!='suave')return;const u=(t-3.2)/6.6,q=Math.max(0,Math.min(1,u)),g=Math.round(465*q);dato('VELOCIDAD DEL ECUADOR',es(1670*(1-q))+' km/h',110,560,s(t,3.3,3.8));dato('TIEMPO FRENANDO',Math.floor(g/60)+':'+String(g%60).padStart(2,'0')+' min',110,900,s(t,3.6,4.1),AZ)},
+ tornado:(t,p)=>{const u=p.lin[1][0];dato('EL TORNADO MÁS FUERTE MEDIDO','≈ 500 km/h',110,930,s(t,1.6,2.1));txt('OKLAHOMA, 1999',110,1010,44,{a:s(t,u+.2,u+.7),f:'B6',ls:4,col:'#ddd'})},
+ barras:t=>{barra('TORNADO','500 km/h',250*s(t,.1,.6),640,s(t,.05,.4),'#cfd6dc');barra('ESTE VIENTO','1.670 km/h',835*s(t,.7,1.9),850,s(t,.6,1),RO)},
+ sonido:(t,p)=>{dato('VELOCIDAD DEL SONIDO','1.235 km/h',110,930,ve(t,.4,p.lin[1][0]-.1),AZ)},
+ pista:t=>dato('SOBRE LA PISTA','+1.270 km/h',110,930,ve(t,1.6,6.5),RO),
+ estacion:t=>dato('ESTACIÓN ESPACIAL','400 km de altura',110,960,ve(t,1.0,6),AZ,110),
+ energia:(t,p,cl,k)=>{if(cl!='sol_grande')return;pin(cl,'TIERRA',k,'LA TIERRA','',{col:AZ,dx:60,dy:-90,a:1-s(t,10.2,10.6)});dato('ENERGÍA DEL GIRO','39.000 años de Sol',110,960,s(t,10.2,10.8),AM,130)},
+ lista:t=>{const L=[['LA COSTA',2.72],['LA CIUDAD',3.85],['EL ECUADOR',4.95]];const f=1-s(t,6.1,6.5);L.forEach(([n,q],i)=>{const a=s(t,q,q+.2)*f;txt(n,170,720+i*110,92,{a});if(a>0){x.save();x.globalAlpha=a;x.strokeStyle=RO;x.lineWidth=13;x.lineCap='round';const y=690+i*110;x.beginPath();x.moveTo(92,y-24);x.lineTo(140,y+24);x.moveTo(140,y-24);x.lineTo(92,y+24);x.stroke();x.restore()}})},
+ circulos:(t,p,cl,k)=>{const u=p.lin[1][0],v=p.lin[3][0];dato('ECUADOR','1.670 km/h',110,480,ve(t,u,v-.1),AM,120);dato('MADRID','1.270 km/h',110,720,ve(t,u+2.2,v-.1),AZ,120);pin(cl,'POLO',k,'POLO',t>v-.05?'0 km/h':'¿?',{col:VE,dx:90,dy:-60})},
+ pollo:t=>dato('EN EL POLO','1 vuelta al día',110,930,s(t,2.6,3.1),AM,120),
+ bulto:(t,p,cl,k)=>{pin(cl,'ECUADOR',k,'MAR DEL ECUADOR','21 km más lejos del centro',{col:AZ,dx:-130,dy:170,a:1-s(t,10.2,10.6)});nota('FORMA EXAGERADA PARA QUE SE VEA',s(t,2.5,3));const u=p.lin[3][0];txt('EL GIRO',W/2-430,H-130,170,{a:s(t,u,u+.15),al:'center',col:RO})},
+ migra:t=>nota('SIMULACIÓN CON RELIEVE REAL · ALTURA EXAGERADA',s(t,1,1.5)),
+ esri:(t,p,cl,k)=>{pin(cl,'NORTE',k,'OCÉANO NORTE','',{col:AZ,dx:60,dy:-40});pin(cl,'SUR',k,'OCÉANO SUR','',{col:AZ,dx:60,dy:-40});pin(cl,'CENTRO',k,'UN SOLO CONTINENTE','',{col:AM,dx:70,dy:-80})},
+ micuenta:(t,p)=>nota('CÁLCULO PROPIO CON EL MISMO MAPA',s(t,.6,1.1)),
+ hundido:(t,p)=>{const u=p.lin[1][0];dato('SOBRE TU CAFÉ','+4 km de agua',110,960,ve(t,u+.4,p.lin[2][0]+.6),AZ,130)},
+ alto:(t,p,cl,k)=>pin(cl,'BOGOTÁ',k,'BOGOTÁ','casi 7 km de altura',{col:RO,dx:90,dy:-60}),
+ sol:(t,p)=>{const q=Math.min(1,t/p.lin[1][0]);dato('UN SOLO DÍA DURA','día '+(1+Math.round(181*q)),110,960,s(t,.6,1.1),AM,130)},
+ meses:t=>{txt('MEDIO AÑO DE DÍA',110,960,110,{a:1-s(t,2.6,2.68)});txt('MEDIO AÑO DE NOCHE',110,960,110,{a:s(t,2.68,2.75),col:AZ})},
+ siglo:(t,p)=>dato('CADA SIGLO, EL DÍA CRECE','≈ 2 milésimas de segundo',110,960,ve(t,.5,p.dur+1),AM,96),
+ siglos:(t,p)=>{dato('HACE 620 MILLONES DE AÑOS','día de 22 horas',110,960,ve(t,.6,9.2),AM,120)},
+ repaso:t=>{[['EN EL ECUADOR: TE LANZA',1.9,3.7],['EN LA COSTA: TE BARRE',3.8,5.65],['EN EL POLO: TE AHOGAS',5.75,7.6],['EN LO MÁS ALTO: SIN AIRE',7.7,9.9]].forEach(([n,a,b])=>txt(n,110,960,96,{a:ve(t,a,b,.15)}));},
+ pasos:(t,p,cl,k)=>{const a=p.lin[1][0],b=p.lin[2][0];const f=(n,v,q,r)=>dato(n,v,110,960,ve(t,q,r),AM,110);f('PASO 1','Empieza en un polo',.4,a-.1);f('PASO 2','Huye del mar',a,b-.1);f('PASO 3','Busca la franja de los 40°',b,p.dur+1)},
+ franja:(t,p,cl,k)=>{pin(cl,'PARÍS',k,'PARÍS','bajo 2 km de agua',{col:AZ,dx:80,dy:-50,a:1-s(t,p.lin[2][0]-.6,p.lin[2][0])});pin(cl,'BOGOTÁ',k,'BOGOTÁ','casi sin aire',{col:RO,dx:80,dy:-50,a:1-s(t,p.lin[2][0]-.6,p.lin[2][0])});pin(cl,'MADRID',k,'¿?','',{col:VE,dx:70,dy:-50})},
+ madrid:(t,p)=>{const k=1+.05*t/p.dur;x.save();x.translate(W/2,H*.40);x.scale(k,k);txt('MADRID',0,60,300,{a:s(t,.05,.2)*(1-s(t,3.3,3.8)),al:'center',ls:14});x.restore()},
+ playa:t=>dato('MADRID','ahora con playa',110,960,s(t,3.6,4.1),AZ,130),
+ camino:(t,p,cl,k)=>{if(cl=='camino')pin(cl,'5.500 km',k,'5.500 km','con el mar detrás',{col:AM,dx:-80,dy:-60})},
+ final:(t,p)=>{const u=p.lin[1][0]+.1;txt('¿Y SI MAÑANA DESAPARECIERA',W/2+260,H*.80,64,{a:s(t,u,u+.5),f:'B6',al:'center',ls:5});txt('LA LUNA?',W/2+260,H*.80+130,140,{a:s(t,u+.8,u+1.3),al:'center',ls:4})}};
+// lista de cortes
+const C=[];for(const p of J){const e=ED[p.id]||[[p.id,0,0]];let q=0;for(const [cl,d0,du,v=1,tono] of e){const d=du||p.dur-q;C.push({p,cl,d0,v,tono,a:p.t0+q,b:p.t0+q+d,q});q+=d}}
+const TOT=Math.round((J.at(-1).t0+J.at(-1).dur)*FPS),[tr,nt]=(TR||'0/1').split('/').map(Number),G0=Math.round(TOT*tr/nt),G1=Math.round(TOT*(tr+1)/nt);
+(async()=>{const DIR={};const lista=cl=>DIR[cl]??=(fs.existsSync(`${S}/full/${cl}`)?fs.readdirSync(`${S}/full/${cl}`).filter(f=>/^\d+\.jpg$/.test(f)).map(f=>+f.slice(0,5)).sort((a,b)=>a-b):[]);
+ const falta={};for(const k of C){const l=lista(k.cl),f0=Math.round(k.d0*FPS),f1=Math.round((k.d0+(k.b-k.a)*k.v)*FPS)-1;if(!l.length)falta[k.cl]='sin imágenes';else if(l[0]>f0||l.at(-1)<f1-3)falta[k.cl]=`tiene ${l[0]}-${l.at(-1)}, hace falta ${f0}-${f1} (${k.p.id})`}
+ if(Object.keys(falta).length)console.log('FALTA',JSON.stringify(falta));if(process.env.REVISA)return;
+ const ff=SOLO?null:spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-bf','2','-g','48','-an',OUT],{stdio:['pipe','inherit','inherit']});
+ const G=SOLO?SOLO.split(',').map(z=>{const [i,t]=z.split(':');return Math.round((J.find(p=>p.id==i).t0+ +t)*FPS)}):Array.from({length:G1-G0},(_,i)=>G0+i);
+ for(const g of G){const t=g/FPS,k=C.find(k=>t>=k.a-1e-4&&t<k.b-1e-4)||C.at(-1),l=lista(k.cl);if(!l.length){if(SOLO)console.log('sin',k.cl);x.fillStyle='#000';x.fillRect(0,0,W,H)}else{
+   let fr=Math.max(l[0],Math.min(l.at(-1),Math.round((k.d0+(t-k.a)*k.v)*FPS)));x.imageSmoothingQuality='high';x.drawImage(await loadImage(`${S}/full/${k.cl}/${String(fr).padStart(5,'0')}.jpg`),0,0,W,H);k.fr=fr}
+   if(k.tono=='calor'){x.save();x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,120,20,.75)';x.fillRect(0,0,W,H);x.restore()}
+   {const g2=b.getContext('2d');g2.globalCompositeOperation='copy';g2.filter='brightness(62%) contrast(330%) blur(5px)';g2.drawImage(c,0,0,480,270);g2.filter='none';x.save();x.globalCompositeOperation='screen';x.globalAlpha=ESP.includes(k.cl)?.42:.10;x.drawImage(b,0,0,W,H);x.restore()}
+   const v=x.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.12);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=v;x.fillRect(0,0,W,H);
+   if(R[k.p.id])R[k.p.id](t-k.p.t0,k.p,k.cl,k.fr||0);
+   const dt=J.at(-1).t0+J.at(-1).dur-t;if(dt<.8){x.fillStyle=`rgba(0,0,0,${1-dt/.8})`;x.fillRect(0,0,W,H)}
+   const buf=c.toBuffer('image/jpeg',SOLO?88:95);if(SOLO)fs.writeFileSync(`${OUT}_${String(g).padStart(5,'0')}.jpg`,buf);else if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}
+ if(ff){ff.stdin.end();ff.on('close',z=>console.log('trozo',TR,z,G.length))}})();
