@@ -2,7 +2,7 @@
 import sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from real import *
 import random
 S,ID,OUT,W,SPP=sys.argv[1:6];W=int(W);SPP=int(SPP);FPS=24
-L=next(p for p in json.load(open(S+'/out/linea.json'))['planos'] if p['id']==ID);DUR=L['dur'];N=math.ceil(DUR*FPS)+1
+L=next((p for p in json.load(open(S+'/out/linea.json'))['planos'] if p['id']==ID),dict(dur=float(os.environ.get('DUR',4)),lin=[[0,1]]*4));DUR=L['dur'];N=math.ceil(DUR*FPS)+1
 PH=S+'/real/ph';TJ='/home/user/mrdoob/three.js/examples/textures/planets';BM=S+'/real/npm/node_modules/three-globe/example/img'
 cl=lambda x,a=0,b=1:max(a,min(b,x))
 def ss(t,a,b):x=cl((t-a)/(b-a));return x*x*(3-2*x)
@@ -26,11 +26,13 @@ def camara(f,**k):
     o=bpy.context.scene.camera;q0=None
     for i in range(-1,N+1):
         p,m,le,al=f(max(0,i/FPS));q=(Vector(m)-Vector(p)).to_track_quat('-Z','Y')@Matrix.Rotation(al,3,'Z').to_quaternion();e=q.to_euler('XYZ',q0) if q0 else q.to_euler();q0=e;o.location=p;o.rotation_euler=e;o.data.lens=le
+        if o.data.dof.use_dof:o.data.dof.focus_distance=(Vector(m)-Vector(p)).length;o.data.dof.keyframe_insert('focus_distance',frame=i)
         o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i);o.data.keyframe_insert('lens',frame=i)
     lineal(o);lineal(o.data)
 def ajusta(exp,obt=.5,look='AgX - Medium High Contrast'):
-    sc=bpy.context.scene;sc.cycles.samples=SPP;sc.render.resolution_x=W;sc.render.resolution_y=W*9//16;sc.render.fps=FPS;sc.view_settings.exposure=exp;sc.view_settings.look=look;sc.render.use_motion_blur=ID in('freno','farola');sc.render.motion_blur_shutter=obt;sc.cycles.use_animated_seed=True;return sc
-P={}
+    sc=bpy.context.scene;sc.cycles.samples=SPP;sc.render.resolution_x=W;sc.render.resolution_y=W*9//16;sc.render.fps=FPS;sc.view_settings.exposure=exp;sc.view_settings.look=look;sc.render.use_motion_blur=ID in RAPIDOS;sc.render.motion_blur_shutter=obt;sc.cycles.use_animated_seed=True;return sc
+RAPIDOS=['freno','farola','bus','bici','ras','ras2','salto','aire','sonido','escombros'];P={};CADA=[];MARCAS={}
+def marca(nm,f):MARCAS[nm]=f
 def abre_calle(g=160):
     bpy.ops.wm.open_mainfile(filepath=S+'/bl/c48.blend');sc=bpy.context.scene;sc.world.node_tree.nodes['giro'].inputs['Rotation'].default_value[2]=sc['sol_az']-math.radians(g);return sc
 def vuelo(o,t0,v,R,sube=1.2,giro=2.0,ret=0):
@@ -103,7 +105,7 @@ def globo(sol=(-.75,-.55,.35),e_sol=4.2,centro=(-.6,1,.1),giro=35,**k):
     ca=n.new('ShaderNodeValToRGB');Q=ca.color_ramp.elements;Q[0].position=.12;Q[0].color=(.35,.07,.015,1);Q[1].position=.5;Q[1].color=(.15,.40,1,1);Q.new(.27).color=(.55,.33,.38,1);l.new(k.outputs[0],ca.inputs[0]);em=n.new('ShaderNodeEmission');l.new(ca.outputs[0],em.inputs[0]);em.inputs[1].default_value=1.25;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(mate(n,l,'MULTIPLY',mate(n,l,'MULTIPLY',cr.outputs[0],k.outputs[0]),mate(n,l,'SUBTRACT',1,g.outputs['Backfacing'])),mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(em.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=192,ring_count=96,radius=1.022);A=bpy.context.object;bpy.ops.object.shade_smooth();A.data.materials.append(a);A.visible_shadow=A.visible_diffuse=A.visible_glossy=False
     NU.parent=T;return sc,T,NU
-def luz(nm,c,f):m,n,l,b=mt(nm);b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=f;return m
+def luz(nm,c,f):m,n,l,b=mt(nm);b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=f*.32;return m
 def anillo(lat,r,m,g=.0035):
     a=math.radians(lat);bpy.ops.mesh.primitive_torus_add(major_radius=r*math.cos(a),minor_radius=g,major_segments=256,minor_segments=8,location=(0,0,r*math.sin(a)));o=bpy.context.object;o.data.materials.append(m);o.visible_shadow=False;return o
 def punto(m,r=.014):bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=r);o=bpy.context.object;o.data.materials.append(m);o.visible_shadow=False;return o
@@ -150,11 +152,22 @@ def titulo():
     def c(t):k=t/DUR;return ((mix(-900,-420,k),mix(-1350,-700,k),mix(330,250,k)),(mix(420,560,k),mix(900,1200,k),40),mix(30,28,k),mix(.03,-.03,k))
     camara(c)
 P['titulo']=titulo
-if __name__=='__main__':
+def haz():
     t=time.time();P[ID]();sc=bpy.context.scene;d=f'{OUT}/{ID}';os.makedirs(d,exist_ok=True);print('PREP',round(time.time()-t,1),flush=True)
     sc.render.use_persistent_data=True;sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=95;a=sys.argv[6] if len(sys.argv)>6 else '';M=math.ceil(DUR*FPS)
-    ks=range(M) if not a else(range(int(a.split('/')[0]),M,int(a.split('/')[1])) if '/' in a else map(int,a.split(',')))
+    if MARCAS:
+        from bpy_extras.object_utils import world_to_camera_view as wc
+        o={m:[] for m in MARCAS}
+        for k in range(M):
+            sc.frame_set(k);dg=bpy.context.evaluated_depsgraph_get()
+            for m,f in MARCAS.items():
+                q=f(k/FPS);v=wc(sc,sc.camera.evaluated_get(dg),Vector(q[0]));o[m].append([round(v.x,4),round(1-v.y,4),round(float(q[1]) if v.z>0 else 0,3)])
+        json.dump(o,open(d+'/marcas.json','w'))
+    ks=range(M) if not a else(range(int(a.split('/')[2].split('-')[0]) if a.count('/')>1 else int(a.split('/')[0]),int(a.split('/')[2].split('-')[1]) if a.count('/')>1 else M,int(a.split('/')[1])) if '/' in a else map(int,a.split(',')))
     for k in ks:
         p=f'{d}/{k:05d}.jpg'
         if os.path.exists(p):continue
-        t=time.time();sc.frame_set(k);sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p);print('OK',ID,k,round(time.time()-t,1),flush=True)
+        t=time.time();sc.frame_set(k);[f(k/FPS) for f in CADA];sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p);print('OK',ID,k,round(time.time()-t,1),flush=True)
+if __name__=='__main__':
+    if ID not in P:import planos2;planos2.monta(globals())
+    haz()
