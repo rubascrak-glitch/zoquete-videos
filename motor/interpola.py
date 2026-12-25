@@ -2,7 +2,7 @@
 import sys,os,glob,subprocess,shutil
 S=sys.argv[1];R=S+'/intro';F=S+'/full'
 for c in sys.argv[2:] or sorted(os.listdir(R)):
-    ks=sorted(int(os.path.basename(p)[:5]) for p in glob.glob(f'{R}/{c}/[0-9]*.jpg') if 'tmp' not in p)
+    ks=sorted(int(os.path.basename(p)[:5]) for p in glob.glob(f'{R}/{c}/[0-9]*.jpg') if 'tmp' not in os.path.basename(p))
     if len(ks)<2:continue
     o=f'{F}/{c}';firma=f'{len(ks)}-{ks[0]}-{ks[-1]}'
     if os.path.exists(o+'/firma') and open(o+'/firma').read()==firma:continue
