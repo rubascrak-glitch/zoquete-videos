@@ -4,6 +4,8 @@ import sys,json,re,numpy as np
 from scipy.io import wavfile
 S,out=sys.argv[1:3];MAX=25
 NUM=[('mil seiscientos setenta','1.670'),('mil doscientos setenta','1.270'),('cinco mil quinientos','5.500'),('cuarenta mil','40.000'),('treinta y nueve mil','39.000'),('diez mil','10.000'),('mil novecientos noventa y nueve','1999'),('dos mil diez','2010'),('seiscientos veinte millones','620 millones'),('doscientos cuarenta','240'),('quinientos','500'),('veintiún','21'),('veintidós','22'),('setenta kilos','70 kilos'),('cuarenta grados','40 grados'),('kilómetros por hora','km/h')]
+import os
+if 'NUMS' in os.environ:NUM=[tuple(x) for x in json.load(open(os.environ['NUMS']))]  # cifras de cada vídeo
 sr,v=wavfile.read(S+'/out/voz.wav');v=v.astype('f4');v=v[:,0] if v.ndim>1 else v;h=int(sr*.01);n=len(v)//h;e=np.sqrt((v[:n*h].reshape(n,h)**2).mean(1));e/=np.percentile(e,95);calla=e<.06
 pausas=[];i=0
 while i<n:
@@ -16,7 +18,7 @@ while i<n:
 FLOJAS=set('el la los las un una unos unas de del al a en y o que con por para sin se te me mi tu su lo le más muy casi es no si donde como hasta solo cada nos mil esa ese esas esos esta este sus tus ha qué toda sobre han hay hacia alguien alrededor porque quien va van'.split())
 def fichas(f):
     # (texto en pantalla, peso hablado)
-    for a,b in NUM:f=re.sub(r'\b'+a+r'\b',lambda m:'\x01'+b.replace(' ','\x02')+'\x03'+str(len(a))+'\x04',f)
+    for a,b in sorted(NUM,key=lambda q:-len(q[0])):f=re.sub(r'(?i)\b'+a+r'\b',lambda m:'\x01'+b.replace(' ','\x02')+'\x03'+str(len(a))+'\x04',f)
     r=[]
     for w in f.split():
         m=re.search('\x01(.*)\x03(\\d+)\x04(.*)',w)
@@ -49,6 +51,14 @@ for k in range(len(C)-1):
     # se mantiene hasta la siguiente si el hueco es corto, para que no parpadee
     g=C[k+1][0]-C[k][1]
     C[k][1]=C[k+1][0] if g<.35 else C[k][1]+.25
+# un subtítulo demasiado breve no se lee: se le da tiempo quitándoselo a los vecinos
+for k in range(len(C)):
+    q=.42-(C[k][1]-C[k][0])
+    if q>0:
+        a=min(q,max(0,(C[k-1][1]-C[k-1][0]-.5) if k else 0));C[k][0]-=a
+        if k:C[k-1][1]=min(C[k-1][1],C[k][0])
+        if q-a>0 and k+1<len(C):C[k][1]+=q-a;C[k+1][0]=max(C[k+1][0],C[k][1])
+C=[[round(a,3),round(b,3),x] for a,b,x in C]
 json.dump(C,open(out,'w'),ensure_ascii=False,indent=0)
 if len(sys.argv)>3:
     ts=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t%3600//60,t%60,round(t%1*1000)%1000)
