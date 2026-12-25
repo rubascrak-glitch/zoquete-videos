@@ -49,6 +49,14 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Orden: `captions.py` -> `SUBS=subs.json LISTA=1 monta.js` -> `sonido.py ... eventos.json subs.json` -> `SUBS=subs.json monta.js`.
 - Revisar el vídeo entero en miniaturas y buscar manchas negras: la cámara puede meterse dentro de un objeto.
 
+- Zooms variados, nunca el mismo dos veces seguidas: golpe al centro, a un tercio, alejarse, rebote, giro suave, lento y triple; y cada corte entra de una forma (`ZO` y `EN` en `motor/explica.js`).
+
+## Vídeos de «cómo crecer» (así los quiere el dueño)
+- Tono de gurú con humor, pero sin inventar títulos, ingresos ni resultados propios.
+- Demostrar cada paso con un vídeo REAL de otro canal que haya funcionado, con visitas comprobadas y fecha. Nunca sacar los vídeos propios con pocas visitas.
+- No usar imágenes del otro canal: recrear la escena con muñecos, decir en pantalla que es una recreación y enlazar el original.
+- Comparar el vídeo bueno con los flojos del mismo canal: así se ve qué cambió.
+
 ## Antes de publicar
 - Más de 8 minutos. Cada dato, con su fuente en la descripción.
 - Imagen realista en 3D, sin personaje. Créditos de los modelos que lo exijan.

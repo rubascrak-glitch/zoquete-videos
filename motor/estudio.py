@@ -345,6 +345,7 @@ def p_cama(cerca=0,cam_=None):
     else:camara(lambda t:(lambda k,z:((mix(-1.0,.35,k)+.03*z,mix(-5.2,-8.9,k)+.10*z,mix(3.9,2.5,k)),(mix(-.5,0,k),.6,mix(3.05,2.0,k)),mix(36,39,k)))(ss(t,2.6,4.1),max(0,t-4)),4)
 P['camac']=lambda:p_cama(1)
 P['cuadra']=lambda:p_cama(cam_=lambda t:(lambda k:((mix(-.6,.2,k),mix(-5.4,-7.4,k),mix(1.1,2.3,k)),(mix(-1.3,-.4,k),.3,mix(1.0,2.35,k)),mix(34,38,k)))(ss(t,2.8,6.6)))
+P['mini1']=lambda:p_cama(cam_=lambda t:((-.35,-7.6,1.9),(-.35,.2,2.42),38))
 P['ventana']=lambda:p_cama(cam_=lambda t:(lambda k:((mix(3.5,1.2,k),mix(-.2,-4.2,k),mix(3.7,3.8,k)),(mix(3.95,.6,k),2.9*(1-k)+.6*k,mix(3.75,3.0,k)),mix(38,36,k)))(ss(t,1.8,6.0)))
 def p_barreno():
     """el niño en el barreño, de espaldas al fuego"""
