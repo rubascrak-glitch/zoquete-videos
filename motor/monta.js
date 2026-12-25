@@ -52,6 +52,7 @@ const R={
  playa:t=>dato('MADRID','ahora con playa',110,960,s(t,3.6,4.1),AZ,130),
  camino:(t,p,cl,k)=>{if(cl=='camino')pin(cl,'5.500 km',k,'5.500 km','con el mar detrás',{col:AM,dx:-80,dy:-60})},
  final:(t,p)=>{const u=p.lin[1][0]+.1;txt('¿Y SI MAÑANA DESAPARECIERA',W/2+260,H*.80,64,{a:s(t,u,u+.5),f:'B6',al:'center',ls:5});txt('LA LUNA?',W/2+260,H*.80+130,140,{a:s(t,u+.8,u+1.3),al:'center',ls:4})}};
+const LUZ={bus:128};
 // lista de cortes
 const C=[];for(const p of J){const e=ED[p.id]||[[p.id,0,0]];let q=0;for(const [cl,d0,du,v=1,tono] of e){const d=du||p.dur-q;C.push({p,cl,d0,v,tono,a:p.t0+q,b:p.t0+q+d,q});q+=d}}
 const TOT=Math.round((J.at(-1).t0+J.at(-1).dur)*FPS),[tr,nt]=(TR||'0/1').split('/').map(Number),G0=Math.round(TOT*tr/nt),G1=Math.round(TOT*(tr+1)/nt);
@@ -61,7 +62,7 @@ const TOT=Math.round((J.at(-1).t0+J.at(-1).dur)*FPS),[tr,nt]=(TR||'0/1').split('
  const ff=SOLO?null:spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-bf','2','-g','48','-an',OUT],{stdio:['pipe','inherit','inherit']});
  const G=SOLO?SOLO.split(',').map(z=>{const [i,t]=z.split(':');return Math.round((J.find(p=>p.id==i).t0+ +t)*FPS)}):Array.from({length:G1-G0},(_,i)=>G0+i);
  for(const g of G){const t=g/FPS,k=C.find(k=>t>=k.a-1e-4&&t<k.b-1e-4)||C.at(-1),l=lista(k.cl);if(!l.length){if(SOLO)console.log('sin',k.cl);x.fillStyle='#000';x.fillRect(0,0,W,H)}else{
-   let fr=Math.max(l[0],Math.min(l.at(-1),Math.round((k.d0+(t-k.a)*k.v)*FPS)));x.imageSmoothingQuality='high';x.drawImage(await loadImage(`${S}/full/${k.cl}/${String(fr).padStart(5,'0')}.jpg`),0,0,W,H);k.fr=fr}
+   let fr=Math.max(l[0],Math.min(l.at(-1),Math.round((k.d0+(t-k.a)*k.v)*FPS)));x.imageSmoothingQuality='high';x.filter=LUZ[k.cl]?`brightness(${LUZ[k.cl]}%)`:'none';x.drawImage(await loadImage(`${S}/full/${k.cl}/${String(fr).padStart(5,'0')}.jpg`),0,0,W,H);x.filter='none';k.fr=fr}
    if(k.tono=='calor'){x.save();x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,120,20,.75)';x.fillRect(0,0,W,H);x.restore()}
    {const g2=b.getContext('2d');g2.globalCompositeOperation='copy';g2.filter='brightness(62%) contrast(330%) blur(5px)';g2.drawImage(c,0,0,480,270);g2.filter='none';x.save();x.globalCompositeOperation='screen';x.globalAlpha=ESP.includes(k.cl)?.42:.10;x.drawImage(b,0,0,W,H);x.restore()}
    const v=x.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.12);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=v;x.fillRect(0,0,W,H);
