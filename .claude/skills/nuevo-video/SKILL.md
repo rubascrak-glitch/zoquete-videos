@@ -63,6 +63,7 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Dura unos 3 minutos y nunca más de 2:59, para que valga también en Shorts. Es 2D: el gurú con cabeza de tele y las escenas dentro de su pantalla.
 - Guion aparte, no un recorte del largo: el gancho en la primera frase, algo nuevo cada segundo o dos y el cierre manda al vídeo entero.
 - Ejemplo completo en `videos/03-tiktok-6-pasos/`. Orden: `voz.py` -> `captions.py` -> `vertical.js ... lista ev.json` -> `sonido.py` -> `vertical.js ... i/8` por trozos. Con `hoja` se ven imágenes sueltas y con `portada` se saca la portada.
+- La portada dice lo mismo que el título (tema, «sin cara» y la cifra), con todo dentro de los 1080x1440 centrales, que es lo que enseña la cuadrícula del perfil.
 - Nada importante en los bordes: arriba 130 px, abajo 400 px y a la derecha 140 px los tapa la aplicación.
 
 ## Antes de publicar
