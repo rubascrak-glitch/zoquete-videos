@@ -435,6 +435,40 @@ def p_miniB():
     for i,h in enumerate((.12,.22,.42,.85,2.15)):caja((-2.5+i*1.12,0,h/2),(.92,.92,h),r if i==4 else g,.05)
     muneco((1.98,0,2.15),AMA,1.35);texto('?',(1.88,-.40,3.05),.66,laca((.02,.02,.03),.3),rz=-14,gr=.03);muneco((-2.5,0,.12),(.42,.44,.50),.75);area((-3,-6,5),(1.9,0,2.6),(1,.9,.75),380,2)
     camara(lambda t:((-.6,-9.2,1.7),(-.15,0,1.95),38),6)
+def p_guru():
+    """miniatura: el muñeco sin cara de gurú (gafas de sol y cadena de oro) junto a un portátil; la pantalla se rellena después"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc=plato((.03,.02,.05),(.05,.04,.07),.24,700,300,900,halo=(.16,.05,.02));sc.view_settings.exposure=.05;q=random.Random(7)
+    for o in bpy.data.objects:
+        if o.type=='MESH':o.location.z-=1.5
+    ma=rugoso('estante',(.05,.025,.015),(.12,.06,.03),2,.6,.3)
+    for z in(.4,1.9,3.4):caja((0,6,z),(16,.7,.14),ma,.02)
+    for i in range(60):
+        z=(.47,1.97)[i%2];h=q.uniform(.6,1.15);caja((-7.6+i*.26,5.9,z+h/2),(.2,.5,h),laca(q.choice(((.35,.10,.04),(.10,.05,.20),(.30,.18,.05),(.05,.08,.16),(.20,.04,.06))),.5),.02)
+    punto((-4.5,4.6,3.0),(1,.42,.12),420,.3);punto((4.6,4.4,2.6),(1,.40,.12),420,.3);punto((.5,4.6,.9),(.55,.2,1),300,.3)
+    e=3.45;X=-2.28;Z=-.42;Y=-.5;AV=(1.0,.50,.012);m=muneco((X,Y,Z),AV,e);NE=laca((.004,.004,.006),.04);am=laca(AV,.28);oro=laca((1,.55,.09),.16);oro.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1
+    H=(X,Y,Z+.84*e);R=.235*e
+    for s in(-1,1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=64,ring_count=32,location=(H[0]+s*.355+.06,H[1]-R*.86,H[2]+.02));o=bpy.context.object;o.scale=(.325,.13,.235);o.rotation_euler=(0,s*.06,s*.36);o.data.materials.append(NE);bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(location=(H[0]+s*.355+.06,H[1]-R*.88,H[2]+.02),major_radius=1,minor_radius=.075,major_segments=64);o=bpy.context.object;o.scale=(.325,.235,.45);o.rotation_euler=(math.pi/2,s*.06,s*.36);o.data.materials.append(oro);bpy.ops.object.shade_smooth()
+        # brazos detrás de la cabeza
+        c=bpy.data.curves.new('br','CURVE');c.dimensions='3D';c.bevel_depth=.235;c.bevel_resolution=10;c.use_fill_caps=True;b=c.splines.new('BEZIER');b.bezier_points.add(2)
+        for k,(x_,y_,z_,f) in enumerate(((s*.40,.10,1.62,.9),(s*1.46,-.02,2.18,1.05),(s*.52,.62,2.86,.8))):
+            w=b.bezier_points[k];w.co=(X+x_,Y+y_,Z+z_);w.handle_left_type=w.handle_right_type='AUTO';w.radius=f
+        o=bpy.data.objects.new('br',c);bpy.context.scene.collection.objects.link(o);c.materials.append(am)
+    caja((H[0]+.06,H[1]-R*1.03,H[2]+.07),(.16,.06,.06),oro,.02)
+    n_=30
+    for i in range(n_):
+        an=2*math.pi*i/n_;fr=(1-math.sin(an))/2;r=mix(.165,.238,fr)*e;P_=Vector((X+r*math.cos(an)*1.02,Y+r*math.sin(an)*1.04,Z+mix(.635,.475,fr**1.3)*e));an2=an+.02;fr2=(1-math.sin(an2))/2;r2=mix(.165,.238,fr2)*e;Q=Vector((X+r2*math.cos(an2)*1.02,Y+r2*math.sin(an2)*1.04,Z+mix(.635,.475,fr2**1.3)*e))
+        bpy.ops.mesh.primitive_torus_add(location=P_,major_radius=.108,minor_radius=.042,major_segments=32,minor_segments=14);o=bpy.context.object;o.data.materials.append(oro);bpy.ops.object.shade_smooth();o.rotation_mode='QUATERNION';o.rotation_quaternion=(Q-P_).to_track_quat('X','Z')@Matrix.Rotation(math.pi/2*(i%2)+.5,3,'X').to_quaternion();o.scale=(1.35,1,1)
+    gr=laca((.20,.20,.24),.3);gr.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.8;w,h=4.26,2.48;cx,cz=1.58,1.02
+    caja((cx,.42,cz),(w+.20,.09,h+.20),laca((.01,.01,.012),.2),.07,6);caja((cx,.37,cz),(w,.02,h),brilla((1,1,1),.9),0)
+    caja((cx,-.55,cz-h/2-.20),(w+.5,1.9,.13),gr,.05,5)
+    for f in range(4):
+        for k in range(14):caja((cx-1.86+k*.286,.10-f*.24,cz-h/2-.125),(.24,.19,.03),laca((.02,.02,.03),.4),.02,2)
+    area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
+    camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
+    print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
 P.update({k[2:]:v for k,v in list(globals().items()) if k.startswith('p_')})
 if __name__=='__main__':
     import time;t=time.time();P[ID]();sc=bpy.context.scene;sc.cycles.diffuse_bounces=2;sc.render.threads_mode='FIXED';sc.render.threads=int(os.environ.get('HILOS',4));d=f'{OUT}/{ID}';os.makedirs(d,exist_ok=True);print('PREP',round(time.time()-t,1),flush=True);M=math.ceil(float(os.environ.get('DUR',5))*FPS)
