@@ -469,6 +469,17 @@ def p_guru():
     area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
     camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
     print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
+def p_escalera():
+    """miniatura: seis escalones numerados que suben hasta una pantalla; las letras se ponen después"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc=plato((.02,.04,.10),(.03,.05,.10),.20,900,380,1100,halo=(.03,.16,.75));sc.view_settings.exposure=.05;bl=laca((.95,.95,.95),.3);bl.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1);bl.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.5
+    CO=[(1,.50,.012),(.02,.62,.16),(.85,.03,.02),(.02,.30,.95),(.42,.08,.90),(1,.22,.01)];an=1.36
+    for i,c in enumerate(CO):
+        h=.86+i*.30;x=(i-2.5)*an;caja((x,.5,h/2-.6),(an-.05,2.2,h+1.2),laca(c,.22),.07,6);texto(str(i+1),(x,-.63,h-.72),.92,bl,gr=.03)
+    x=2.5*an-.66;z0=.86+5*.30;w,h=3.02,1.72;cz=z0+.16+h/2;caja((x,.5,cz),(w+.16,.10,h+.16),laca((.01,.01,.012),.2),.06,6);caja((x,.44,cz),(w,.02,h),brilla((1,1,1),.9),0);caja((x+.3,.5,z0+.05),(.5,.3,.12),laca(NEG),.03)
+    area((-5,-6,5),(1,0,1.5),(1,.95,.9),520,3);area((5,2.5,5),(1.5,.5,2),(.45,.6,1),700,2)
+    camara(lambda t:((0,-9.4,2.02),(0,.0,2.02),38,0,(0,-.5,2.0)),7);[f(0) for f in CADA];bpy.context.view_layer.update()
+    print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((x+a*w/2,.43,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
 P.update({k[2:]:v for k,v in list(globals().items()) if k.startswith('p_')})
 if __name__=='__main__':
     import time;t=time.time();P[ID]();sc=bpy.context.scene;sc.cycles.diffuse_bounces=2;sc.render.threads_mode='FIXED';sc.render.threads=int(os.environ.get('HILOS',4));d=f'{OUT}/{ID}';os.makedirs(d,exist_ok=True);print('PREP',round(time.time()-t,1),flush=True);M=math.ceil(float(os.environ.get('DUR',5))*FPS)
