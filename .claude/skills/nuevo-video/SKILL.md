@@ -21,6 +21,7 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Formas que funcionan: antes/después con el mismo objeto en las dos mitades, o un solo objeto enorme con una cifra. `motor/mini_calle.py` (fondo) y `motor/mini_texto2.js` (letras).
 - Verla también CON el título debajo, a tamaño de móvil: la imagen contesta a la pregunta del título y se ve de quién habla (si el título dice «la Tierra», la Tierra sale). Causa a un lado y efecto al otro funciona bien (`motor/mini_tierra.py` + `motor/mini_texto3.js`).
 - Para los vídeos de «cómo crecer», el dueño quiere: fondo azul, el número de pasos enorme en letra plana con borde negro a la izquierda (sin personaje ni letras 3D), UNA palabra enorme arriba («cópialo») y un portátil con la cifra real y una subida (`portatil` en `motor/estudio.py` + `motor/mini_guru.js` con NUM y PASOS). El título no repite el número de pasos, y la descripción avisa de que la curva es un dibujo.
+- Los vídeos de «cómo crecer» van en el canal «Crece Sin Cara» (`canal/crece-sin-cara/`), con su personaje 2D: el gurú con cabeza de tele. Nada de peones ni personaje en 3D.
 - Dejar dos versiones para usar «Probar y comparar» en YouTube Studio.
 
 ## 3. Primeros segundos

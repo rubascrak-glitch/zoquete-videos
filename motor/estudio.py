@@ -493,6 +493,100 @@ def p_seis():
     area((-6,-1.5,3.5),(X,0,2),(1,.40,.12),420,2);area((.6,1.8,4.2),(X,0,2),(.75,.35,1),900,2);area((-3,-7,4.5),(X,0,2),(1,.97,.95),300,3)
     camara(lambda t:((0,-8,1.5),(0,.0,1.5),38,0,(0,-1.1,1.5)),2.2);[f(0) for f in CADA];bpy.context.view_layer.update()
     print('PANT',[(round(v.x*1280,1),round((1-v.y)*720,1)) for v in (wc(sc,sc.camera,Vector((cx+a*w/2,.36,cz+b*h/2))) for a,b in((-1,1),(1,-1)))],flush=True)
+def guru_en(T,esc):
+    """el gurú sin cara, colocado con los pies en T y a escala esc"""
+    antes=set(bpy.data.objects)
+    e=3.45;X=-2.28;Z=-.42;Y=-.5;AV=(1.0,.50,.012);m=muneco((X,Y,Z),AV,e);NE=laca((.004,.004,.006),.04);am=laca(AV,.28);oro=laca((1,.55,.09),.16);oro.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1
+    H=(X,Y,Z+.84*e);R=.235*e
+    for s in(-1,1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=64,ring_count=32,location=(H[0]+s*.355+.06,H[1]-R*.86,H[2]+.02));o=bpy.context.object;o.scale=(.325,.13,.235);o.rotation_euler=(0,s*.06,s*.36);o.data.materials.append(NE);bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(location=(H[0]+s*.355+.06,H[1]-R*.88,H[2]+.02),major_radius=1,minor_radius=.075,major_segments=64);o=bpy.context.object;o.scale=(.325,.235,.45);o.rotation_euler=(math.pi/2,s*.06,s*.36);o.data.materials.append(oro);bpy.ops.object.shade_smooth()
+        # brazos detrás de la cabeza
+        c=bpy.data.curves.new('br','CURVE');c.dimensions='3D';c.bevel_depth=.235;c.bevel_resolution=10;c.use_fill_caps=True;b=c.splines.new('BEZIER');b.bezier_points.add(2)
+        for k,(x_,y_,z_,f) in enumerate(((s*.40,.10,1.62,.9),(s*1.46,-.02,2.18,1.05),(s*.52,.62,2.86,.8))):
+            w=b.bezier_points[k];w.co=(X+x_,Y+y_,Z+z_);w.handle_left_type=w.handle_right_type='AUTO';w.radius=f
+        o=bpy.data.objects.new('br',c);bpy.context.scene.collection.objects.link(o);c.materials.append(am)
+    caja((H[0]+.06,H[1]-R*1.03,H[2]+.07),(.16,.06,.06),oro,.02)
+    n_=30
+    for i in range(n_):
+        an=2*math.pi*i/n_;fr=(1-math.sin(an))/2;r=mix(.165,.238,fr)*e;P_=Vector((X+r*math.cos(an)*1.02,Y+r*math.sin(an)*1.04,Z+mix(.635,.475,fr**1.3)*e));an2=an+.02;fr2=(1-math.sin(an2))/2;r2=mix(.165,.238,fr2)*e;Q=Vector((X+r2*math.cos(an2)*1.02,Y+r2*math.sin(an2)*1.04,Z+mix(.635,.475,fr2**1.3)*e))
+        bpy.ops.mesh.primitive_torus_add(location=P_,major_radius=.108,minor_radius=.042,major_segments=32,minor_segments=14);o=bpy.context.object;o.data.materials.append(oro);bpy.ops.object.shade_smooth();o.rotation_mode='QUATERNION';o.rotation_quaternion=(Q-P_).to_track_quat('X','Z')@Matrix.Rotation(math.pi/2*(i%2)+.5,3,'X').to_quaternion();o.scale=(1.35,1,1)
+    em=bpy.data.objects.new('guru',None);bpy.context.scene.collection.objects.link(em);em.scale=(esc,)*3;em.location=Vector(T)-Vector((X,Y,Z))*esc
+    for o in set(bpy.data.objects)-antes-{em}:o.parent=em
+def tubo(ps,mat,r):
+    """tubo suave por varios puntos (x,y,z,grosor)"""
+    c=bpy.data.curves.new('tb','CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=10;c.resolution_u=24;c.use_fill_caps=True;b=c.splines.new('BEZIER');b.bezier_points.add(len(ps)-1)
+    for w,(x,y,z,f) in zip(b.bezier_points,ps):w.co=(x,y,z);w.handle_left_type=w.handle_right_type='AUTO';w.radius=f
+    c.materials.append(mat);o=bpy.data.objects.new('tb',c);bpy.context.scene.collection.objects.link(o);return o
+def bola(p,e,mat):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=48,ring_count=24,location=p);o=bpy.context.object;o.scale=e if isinstance(e,tuple) else (e,)*3;o.data.materials.append(mat);bpy.ops.object.shade_smooth();return o
+def gurutele(T,esc=1,rz=0):
+    """personaje del canal: gurú que medita flotando, con una tele antigua por cabeza"""
+    antes=set(bpy.data.objects);am=laca((1,.48,.008),.24);tu=laca((.90,.045,.008),.42);piel=laca((1,.48,.008),.30);NE=laca((.004,.008,.022),.16);oro=laca((1,.55,.09),.18);oro.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1;luz=brilla((.03,.95,.10),1.15)
+    torno('torso',[(.001,.05),(.70,.06),(.86,.22),(.84,.50),(.70,1.0),(.58,1.45),(.44,1.74),(.25,1.88),(.001,1.9)],tu,64)
+    for s in(-1,1):
+        tubo([(s*.42,.05,.36,1.05),(s*1.42,-.42,.34,1.0),(s*.55,-1.02,.26,.82),(-s*.28,-.98,.30,.62)],tu,.35);bola((-s*.52,-1.0,.36),(.27,.20,.17),piel)
+        tubo([(s*.42,0,1.55,1.0),(s*1.08,-.06,1.12,.92),(s*1.30,-.66,.83,.85)],tu,.25);bola((s*.44,0,1.53),.262,tu);bola((s*1.33,-.83,.83),(.19,.20,.16),piel)
+        bpy.ops.mesh.primitive_torus_add(location=(s*1.36,-1.02,.98),rotation=(math.radians(70),0,s*.35),major_radius=.13,minor_radius=.055,major_segments=40,minor_segments=16);bpy.context.object.data.materials.append(piel);bpy.ops.object.shade_smooth()
+        for k in(0,1,2):tubo([(s*(1.42+k*.09),-.88,.90,1),(s*(1.47+k*.11),-1.02,1.06,.95),(s*(1.50+k*.13),-1.04,1.24-k*.04,.9)],piel,.062);bola((s*(1.50+k*.13),-1.04,1.24-k*.04),.056,piel)
+    # collar de cuentas
+    for k in range(30):
+        a=2*math.pi*k/30;f=(1-math.sin(a))/2;r=mix(.42,.74,f);bola((r*math.cos(a),r*math.sin(a)*1.02-.02,mix(1.80,1.16,f**1.35)),.092,oro)
+    bola((0,-.86,1.02),.15,oro)
+    # tele
+    z=2.80;caja((0,-.05,z),(2.55,1.35,1.86),am,.34,10);
+    # marco dorado y cristal abombado con esquinas redondas
+    def sq(a,w,h,e=.34):c_,s_=math.cos(a),math.sin(a);return w*math.copysign(abs(c_)**e,c_),h*math.copysign(abs(s_)**e,s_)
+    def lamina(w,h,y0,ab,mat,nr=14,na=96):
+        v=[(-.24,y0-ab,z)];f=[]
+        for i in range(1,nr+1):
+            for k in range(na):x_,z_=sq(2*math.pi*k/na,w*i/nr,h*i/nr);v.append((-.24+x_,y0-ab*(1-(i/nr)**2.4),z+z_))
+        for k in range(na):v.append((v[1+(nr-1)*na+k][0],y0+.12,v[1+(nr-1)*na+k][2]))
+        f=[(0,1+k,1+(k+1)%na) for k in range(na)];g=[(1+(i-1)*na+k,1+i*na+k,1+i*na+(k+1)%na,1+(i-1)*na+(k+1)%na) for i in range(1,nr+1) for k in range(na)]
+        malla('lam',v,[(a,b,c,c) for a,b,c in f][:0]+g,mat,suave=True);malla('lamc',v[:1+na],f,mat,suave=True)
+    lamina(.93,.76,-.735,.0,oro);lamina(.86,.69,-.765,.09,NE);bola((0,-.02,1.90),(.40,.36,.13),NE)
+    for dz in(.42,-.02):
+        bpy.ops.mesh.primitive_cylinder_add(radius=.135,depth=.16,vertices=48,location=(.93,-.76,z+dz),rotation=(math.pi/2,0,0));o=bpy.context.object;o.data.materials.append(oro);b=o.modifiers.new('b','BEVEL');b.width=.03;b.segments=4;bpy.ops.object.shade_smooth();caja((.93,-.85,z+dz+.05),(.03,.03,.13),NE,.01)
+    for k in range(4):caja((.93,-.735,z-.34-k*.085),(.24,.03,.032),NE,.012)
+    for s in(-1,1):tubo([(s*.10,.05,z+.88,1),(s*.36,.05,z+1.22,.9),(s*.62,.05,z+1.56,.8)],oro,.036);bola((s*.64,.05,z+1.59),.095,laca((.95,.10,.02),.25))
+    bola((0,.05,z+.90),(.30,.26,.13),NE)
+    # la flecha que sube en la pantalla
+    P=[(-.84,-.36),(-.50,-.02),(-.26,-.22),(.10,.24)];y=-.90;c=bpy.data.curves.new('fl','CURVE');c.dimensions='3D';c.bevel_depth=.066;c.bevel_resolution=8;c.use_fill_caps=True;b=c.splines.new('POLY');b.points.add(3)
+    for w,(x_,z_) in zip(b.points,P):w.co=(x_,y,z+z_,1)
+    c.materials.append(luz);o=bpy.data.objects.new('fl',c);bpy.context.scene.collection.objects.link(o)
+    for x_,z_ in P[:3]:bola((x_,y,z+z_),.066,luz)
+    d=Vector((.36,.46)).normalized();q=Vector((-d.y,d.x));c0=Vector(P[-1]);pts=[c0+d*.27,c0+q*.20-d*.03,c0-q*.20-d*.03];malla("punta",[(v.x,y-.05,z+v.y) for v in pts],[(0,1,2)],luz)
+    em=bpy.data.objects.new('gt',None);bpy.context.scene.collection.objects.link(em);em.scale=(esc,)*3;em.location=T;em.rotation_euler=(0,0,rz)
+    for o in set(bpy.data.objects)-antes-{em}:o.parent=em
+def p_perso():
+    """prueba del personaje entero"""
+    sc=plato((.02,.04,.10),(.03,.05,.10),.20,900,380,1100,halo=(.03,.20,.95));sc.view_settings.exposure=.05
+    gurutele((0,0,.75));area((-4,-1.0,4),(0,0,2.5),(.25,.5,1),420,2);area((3.2,2,5),(0,0,2.5),(.35,.6,1),800,2);area((-1.6,-7,5),(0,0,2.5),(1,.97,.95),300,3)
+    camara(lambda t:((0,-11,2.9),(0,0,2.75),66,0,(0,-.9,2.8)),16)
+def p_logo():
+    """foto de perfil cuadrada"""
+    sc=plato((.02,.04,.10),(.03,.05,.10),.20,900,380,1100,halo=(.03,.20,.95));sc.render.resolution_y=sc.render.resolution_x;sc.view_settings.exposure=.05
+    for o in bpy.data.objects:
+        if o.type=='MESH':o.location.z-=2
+    gurutele((0,0,0));area((-4,-1.0,3.6),(0,0,2.2),(.25,.5,1),420,2);area((3.2,2,4.6),(0,0,2.2),(.35,.6,1),900,2);area((-2.6,-7,6.5),(0,0,2.2),(1,.97,.95),330,2.4)
+    camara(lambda t:((0,-11,2.66),(0,0,2.66),97,0,(0,-.9,2.4)),16)
+def p_banner():
+    """cabecera 16:9; lo importante va en la franja central"""
+    sc=plato((.02,.04,.10),(.03,.05,.10),.20,900,380,1100,halo=(.03,.18,.85));sc.view_settings.exposure=.05
+    gurutele((-1.68,-.2,1.05),.42,.10);CO=[(1,.50,.012),(.02,.62,.16),(.85,.03,.02),(.02,.30,.95),(.42,.08,.90),(1,.22,.01)]
+    # aro de luz bajo el gurú: está flotando
+    for r_,f in((.78,1.6),(1.05,.5)):
+        bpy.ops.mesh.primitive_torus_add(location=(-1.68,-.2,.32),major_radius=r_,minor_radius=.016,major_segments=96);bpy.context.object.data.materials.append(brilla((.10,.55,1),f*2))
+    punto((-1.68,-.2,.55),(.15,.5,1),50,.3)
+    # la calle de teles: el público, sin cara también
+    q=random.Random(5);gr=laca((.05,.09,.20),.3)
+    for i in range(16):
+        x=-5.4+(i%6)*.72+(i//6)*.3;y=2.2+(i//6)*1.1;h=q.uniform(.42,.58);caja((x,y,.31+h/2),(.62,.5,h),gr,.09,5);caja((x-.05,y-.26,.33+h/2),(.42,.04,h*.62),brilla(q.choice([(.05,.35,1),(.10,.75,1),(.03,.18,.8)]),q.uniform(.5,1.1)),.03,3)
+    for i,c in enumerate(CO):h=.40+i*.36;caja((2.72+i*.32,.9,.3+h/2),(.29,.8,h),laca(c,.22),.03,5)
+    area((-5,-1.5,3.5),(-1.7,0,1.9),(.25,.5,1),300,2);area((-.2,1.8,4.0),(-1.7,0,1.9),(.35,.6,1),500,2);area((-3,-7,4.5),(0,0,2),(1,.97,.95),380,3)
+    for o in bpy.data.objects:
+        if o.type=='MESH' and o.name.startswith('suelo'):o.location.z+=.30
+    camara(lambda t:((0,-9.4,2.02),(0,.0,2.02),38,0,(0,-.4,2)),12)
 def p_portatil():
     """miniatura: solo el portátil sobre fondo azul; las letras y la pantalla se ponen después"""
     from bpy_extras.object_utils import world_to_camera_view as wc
