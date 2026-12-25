@@ -68,7 +68,7 @@ if T>fin+5:
     def frenada(d=.75):u=np.arange(int(d*sr))/sr;w=2*np.pi*np.cumsum(1500-420*u/d+30*np.sin(u*160))/sr;return (np.sin(w)+.5*np.sin(1.51*w)+.5*f(R.normal(size=len(u)),1200,3200))*env(d,.03,.25)
     Am=[(45,57,60,64),(41,53,57,60),(48,55,60,64),(43,55,59,62)];Dm=[(38,53,57,62),(46,53,58,62),(41,53,57,60),(45,52,57,61)];Te=[(33,45,52,57),(33,44,53,56),(29,41,53,56),(32,44,52,59)];Do=[(48,60,64,67),(43,59,62,67),(45,57,60,64),(41,57,60,65)]
     # A: curiosidad y humor
-    a_,b_=I('bus'),I('bunker');arpegio(a_+.3,b_,Am,.055);colch(a_,b_,Am,.040);pulso(I('planetabus'),I('ras'),33,.07,.6)
+    a_,b_=I('bus'),I('bunker');arpegio(a_+.3,b_,Am,.080);colch(a_,b_,Am,.060);pulso(I('planetabus'),I('ras'),33,.11,.6)
     # B: tensión y viento
     a_,b_=I('bunker'),I('idea');colch(a_,b_,Te,.085,6,600);pulso(I('aire'),b_-3.4,33,.17,.46,.8)
     # C: aire
@@ -76,11 +76,11 @@ if T>fin+5:
     # D: agua
     a_,b_=I('barreno'),I('circulos');arpegio(a_,I('ola'),Am,.05,.3,s=9);colch(I('ola'),b_,Te,.085,6,700);pulso(I('ola')+3.5,b_-1,33,.17,.44,.6)
     # E: polo, calma
-    a_,b_=I('circulos'),I('bulto');colch(a_,b_,Dm,.050,3,1400);arpegio(a_+1,b_-3,[tuple(m+12 for m in c) for c in Dm],.036,.45,s=11)
+    a_,b_=I('circulos'),I('bulto');colch(a_,b_,Dm,.068,3,1400);arpegio(a_+1,b_-3,[tuple(m+12 for m in c) for c in Dm],.052,.45,s=11)
     # F: la trampa
     a_,b_=I('bulto'),I('peso');colch(a_,b_,Te,.085,6,700);pulso(a_+4,I('hundido'),33,.15,.5,.7);pulso(I('alto'),b_,31,.10,.6)
     # G: rarezas
-    a_,b_=I('peso'),I('repaso');arpegio(a_,b_,Dm,.050,.32,s=13);colch(a_,b_,Dm,.040)
+    a_,b_=I('peso'),I('repaso');arpegio(a_,b_,Dm,.080,.32,s=13);colch(a_,b_,Dm,.062);pulso(I('siglo'),b_-.4,38,.10,.5,.4)
     # H: respuesta
     a_,b_=I('repaso'),I('madrid');colch(a_,b_,Am,.080,6,900,4);pulso(a_+1.8,b_-.6,33,.17,.42,.9);arpegio(I('pasos'),b_-.6,Am,.045,.21,4,s=15)
     a_,b_=I('madrid'),I('final');colch(a_,b_,Do,.085,7,1600,4.4);arpegio(a_+.6,b_,Do,.055,.275,4.4,s=17);pulso(a_+.7,I('camino'),36,.12,.55)
