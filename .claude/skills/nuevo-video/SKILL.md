@@ -60,6 +60,7 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 - Comparar el vídeo bueno con los flojos del mismo canal: así se ve qué cambió.
 
 ## Versión vertical (TikTok, Shorts, Reels)
+- ESTILO ACTUAL, pedido por el dueño: profesional, tipo After Effects, sin personaje ni dibujos. `motor/pro.js` + `videos/04-cortos/escenas_pro.js` + `sonido_pro.py`: fondo negro con textura, letra Inter que entra desenfocada, contadores que ruedan, paneles, gráficas y planos 3D del vídeo largo. Los datos inventados de los paneles llevan la etiqueta «Ejemplo». Lo del gurú de la tele que sigue abajo es el estilo anterior.
 - Dura unos 3 minutos y nunca más de 2:59, para que valga también en Shorts. Es 2D: el gurú con cabeza de tele y las escenas dentro de su pantalla.
 - Guion aparte, no un recorte del largo: el gancho en la primera frase, algo nuevo cada segundo o dos y el cierre manda al vídeo entero.
 - Ejemplo completo en `videos/03-tiktok-6-pasos/`. Orden: `voz.py` -> `captions.py` -> `vertical.js ... lista ev.json` -> `sonido.py` -> `vertical.js ... i/8` por trozos. Con `hoja` se ven imágenes sueltas y con `portada` se saca la portada.
