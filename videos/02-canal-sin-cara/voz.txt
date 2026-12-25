@@ -1,173 +1,168 @@
 # gancho 0.35
-He analizado quinientos canales de YouTube que no enseñan la cara.
-En un canal típico, un solo vídeo se lleva el treinta y nueve por ciento de todas las visitas.
-¡Uno!
-# promesa 0.4
-Y casi nunca es el primero.
-Al final te digo en cuántos canales el primer vídeo fue el mejor. Es un número ridículo.
-# cero 0.4
-Yo también empiezo de cero.
-Así que esto no va de cuánto gano. Va de lo que dicen los datos, y de lo que voy a hacer yo con ellos.
-# prisa 0.45
-Y tengo prisa.
-El uno de febrero de dos mil veintisiete, YouTube dobla lo que pide a los canales nuevos para cobrar por anuncios.
-De cuatro mil horas vistas en un año, a ocho mil. Además de los mil suscriptores.
-# cuentas 0.5
-Haz la cuenta. Si la gente ve cuatro minutos de media, ocho mil horas son ciento veinte mil visitas.
-Con vídeos de mil visitas, necesitas ciento veinte vídeos.
-Con uno muy bueno, puede que solo uno.
-# media 0.35
-Paso uno. No te fíes de la media.
-Un canal típico de mi lista tiene once mil seiscientas visitas por vídeo. Suena bien, ¿verdad?
-# fila 0.4
-Pues pon sus vídeos en fila, y mira el del medio.
-Mil novecientas.
-La media la infla un solo vídeo. Los demás están ahí, haciendo de público.
-# normal 0.4
-Y en uno de cada tres canales, el vídeo normal no llega ni a mil.
-Así que si el tuyo hace ochocientas visitas, no has fracasado. Estás en la fila, como todos.
-# ojo 0.45
-Y ojo con mi lista. Son canales que ya han llamado la atención de una herramienta de análisis.
-Los que no ve nadie, ni salen. O sea, que la realidad es peor. De nada.
-# explote 0.45
-Entonces la pregunta cambia. Ya no es cómo hago que funcionen todos.
-Es cómo hago que uno explote. Y eso empieza antes del vídeo.
-# tema 0.35
-Paso dos, el tema. La gran pregunta. ¿De qué hago el canal?
-Mis quinientos canales hablan de ciento dieciséis temas distintos. Desde crímenes hasta piedras.
-# historia 0.4
-El más repetido es la historia. Cuarenta y cinco canales contando batallas.
-Y claro, pensé, si lo hacen todos, será que funciona.
-# raros 0.45
-Pues mira. En los temas más llenos, un treinta y seis por ciento de los canales ha tenido un vídeo de cien mil visitas.
-En los temas raros, los que solo tocan uno, dos o tres canales, un cuarenta y ocho.
-No es una garantía. Pero ir donde no hay cola, ayuda.
-# relato 0.45
-Y hay algo que pesa más que el tema. Cómo lo cuentas.
-Los canales de documentales hacen mil quinientas visitas en su vídeo normal.
-Los que cuentan historias, con alguien a quien le pasa algo, cuatro mil ochocientas. El triple.
-# persona 0.45
-Así que ya no pienso, voy a explicar qué pasa si la Tierra frena.
-Pienso, tú estás en la calle, y la Tierra frena. ¿Notas la diferencia?
-# dinero 0.45
-Ah, y no todas las visitas pagan igual. Según las estimaciones, mil visitas de fútbol dan un dólar y pico.
-Mil de historia, unos siete. Las mismas visitas, y cinco veces más dinero.
-Pero vamos por orden. Primero, que alguien haga clic.
-# pata 0.35
-Paso tres, la miniatura. Y aquí metí la pata yo.
-Mi primer vídeo va de qué pasaría si la Tierra frenara de golpe.
-Y en la miniatura puse el planeta, una señal de stop, coches por el espacio, papeleras y un número enorme.
-Había de todo. Menos una idea.
-# desmiente 0.4
-Y lo peor. En el vídeo digo que no acabas en el espacio.
-Mi miniatura prometía justo lo que el vídeo desmiente.
-# nueva 0.4
-Así que la cambié. A un lado, la Tierra a cero. Al otro, un coche a mil seiscientos setenta.
-Causa y efecto. Nada más.
-# clics 0.4
-YouTube dice que la mitad de los canales consigue entre un dos y un diez por ciento de clics.
-O sea, que lo normal es que nueve de cada diez personas pasen de largo.
-# prueba 0.45
-Mi prueba es muy tonta. Se la enseñas un segundo a alguien, y le preguntas de qué va.
-Si la respuesta empieza por, a ver, vuelve a empezar.
-# frase 0.4
-Vale, han hecho clic. ¿Y ahora qué?
-Paso cuatro, la primera frase.
+Este canal de YouTube no enseña la cara. Lo abrieron hace veinte días.
+Y su primer vídeo ya lleva setecientas cuatro mil visitas.
+¡El primero!
+# promesa 0.45
+Lo he destripado segundo a segundo, y hace seis cosas que tú puedes copiar hoy mismo.
+Pero solo una lo explica casi todo. Y no es el tema, ni es el título.
+Está debajo de una cama.
+# quien 0.4
+Se llama Crónicas del Ayer Pasado. El vídeo cuenta cómo se aguantaba el invierno sin calefacción, en la España de mil novecientos veinticinco.
+No lo conozco, no es mío, y no me paga. Ojalá.
+# horas 0.45
+Para cobrar por anuncios, YouTube te pide mil suscriptores y cuatro mil horas vistas. Desde febrero, a los nuevos, ocho mil.
+Ellos ya tienen tres mil quinientos suscriptores.
+Y si cada visita durase solo cuatro minutos, serían casi cuarenta y siete mil horas. Con un vídeo.
+Así que coge papel, que empezamos.
+# falla 0.35
+Paso uno. Averigua dónde falla tu canal.
+Y no, no es la hora a la que subes. Ni las etiquetas. Te han tenido mirando el reloj para nada.
+# studio 0.4
+Solo hay dos preguntas. ¿Hacen clic? ¿Y se quedan?
+YouTube dice que la mitad de los canales consigue entre un dos y un diez por ciento de clics. Si no llegas al dos, tu problema es la miniatura.
+Y si a los treinta segundos ya se ha ido más de la mitad, tu problema es el guion. Es mi regla, y no falla mucho.
+# comparo 0.45
+Del canal de la cama no puedo ver esos números. Eso solo lo ve su dueño.
+Pero tiene tres vídeos largos. Y entre el que más y el que menos, hay noventa veces de diferencia.
+Mismo canal. Misma época. ¿Qué cambió?
+# titulo 0.4
+Primer sospechoso, el título.
+¿Cómo sobrevivía la gente al invierno sin calefacción? España, mil novecientos veinticinco.
+# partes 0.45
+Es buenísimo. Tiene una pregunta que no sabes contestar.
+Una palabra con peligro. Sobrevivía.
+Y un sitio y un año, para que suene a verdad.
+# navidad 0.45
+El segundo vídeo se titula, Así era la Navidad en la España de hace cien años.
+Sin pregunta. Sin peligro. Ya te lo está contando.
+Sesenta y siete mil visitas. Diez veces menos.
+# giro 0.4
+Caso cerrado, ¿no? Es el título.
+Pues no. Mira el tercero.
+# bano 0.5
+¿Cómo se lavaba la gente sin agua corriente ni cuarto de baño? España, mil novecientos veinticinco.
+La misma fórmula, calcada.
+Siete mil ochocientas visitas.
+# justo 0.45
+Vale, seamos justos. Este solo tiene una semana, y al primero lo empujó el frío de diciembre.
+Pero noventa veces es mucho empujar. Aquí hay algo más.
+# miniatura 0.35
+Paso dos. La miniatura.
+Seguro que te han dicho que tiene que llamar la atención. Una ambulancia también llama la atención, y no te subes.
+# barreno 0.45
+La del tercer vídeo es un niño bañándose en un barreño. Está muy bien hecha.
+Pero la miras, y ya la has entendido entera. No te falta nada.
+# vacas 0.5
+La del primero es una familia, durmiendo en una cama.
+Y debajo de la cama, hay vacas.
+# porque 0.45
+Vacas. ¿Por qué hay vacas debajo de la cama?
+¿Lo notas? Eso que acabas de sentir es un clic.
+# verdad 0.45
+Y no es una trampa. El vídeo lo explica. La cuadra estaba abajo, y el calor de los animales subía por el suelo.
+Calefacción central, y encima da leche. Yo firmo ahora mismo.
+# regla 0.4
+Así que apunta. Busca lo más raro de tu vídeo que sea verdad, y pon solo eso.
+Si la miras un segundo y no te nace una pregunta, vuelve a empezar.
+# letras 0.45
+Mira también las letras. El frío de mil novecientos veinticinco. Cuatro palabras.
+El título pregunta, y la imagen enseña media respuesta. Si los dos dicen lo mismo, te sobra uno.
+# sello 0.4
+Y mírala en el móvil, del tamaño de un sello. Si ahí no se ve la vaca, no hay vaca.
+# entrar 0.4
+Con eso entran. Pero entrar no es quedarse.
+# frase 0.35
+Paso tres. Los primeros segundos.
 Hay quien saluda, se presenta y pide un me gusta. En ese orden. A alguien que todavía no sabe si se queda.
-# mia 0.4
-El mío empieza así. La Tierra acaba de frenar en seco. Y tú no.
-Es la miniatura, dicha en voz alta. Quien ha hecho clic sabe que no se ha equivocado.
-# deber 0.45
-Y después, una pregunta que no contestas todavía.
-Yo te debo una desde el principio. ¿Te acuerdas? Lo del primer vídeo.
-Pues eso es retener a la gente. Deberle algo.
-# movil 0.4
-Y un error que casi se me cuela. La música de mi primer vídeo no se oía en el móvil.
-En el ordenador sonaba. En un teléfono, silencio. Eran todo notas graves, y un altavoz tan pequeño no puede con ellas.
-Desde entonces, nada sale sin pasar por el móvil. Que es donde lo vas a ver tú. Seguramente, ahora mismo.
-# cuanto 0.35
-Paso cinco, y aquí empiezan los líos. ¿Cada cuánto hay que subir?
-Todo el mundo te dice que a diario. Así que lo miré.
-# semana 0.4
-Los que suben cinco vídeos o más por semana hacen mil visitas en su vídeo normal.
-Los que suben menos de uno, ocho mil cien.
-Ocho veces más.
-# mes 0.4
-Pero no corras. Si sumas todo el mes, ganan los que suben mucho.
-Doscientas cuarenta y cuatro mil visitas, contra ciento once mil.
-# causa 0.45
-Y que vayan juntas no significa que una cosa cause la otra. A lo mejor un vídeo bueno, simplemente, tarda más.
-¿Yo qué haré? Uno por semana, que pueda defender con la cara bien alta.
-Bueno. Con la cara que no enseño.
-# noche 0.45
-Porque un vídeo lleva lo suyo. Con el primero, me fui a dormir y dejé al ordenador calculando imágenes toda la noche.
-Me desperté, y seguía. Yo descansé. Él, no. Me pareció un reparto justo.
-Y aun así, al verlo por la mañana, le faltaban los subtítulos, la música y media docena de cosas más.
-Eso, a diario, no lo aguanta nadie. Bueno, el ordenador igual sí.
-# mito 0.35
-Paso seis. El consejo que más se repite, y nunca mejor dicho.
-Si un título te funciona, úsalo otra vez. Qué pasaría si. Qué pasaría si. Qué pasaría si.
-Yo lo tenía apuntado como norma. Hasta que lo comprobé.
-# reparto 0.35
-Cogí los cinco mejores vídeos de cada canal.
-A un lado, los que repiten el mismo arranque. Al otro, los que no lo repiten nunca.
-# empate 0.55
-Los que repiten, mil quinientas visitas en su vídeo normal.
-Los que no repiten, mil quinientas.
-Empate.
-# tachada 0.4
-Repetir no te hunde, pero tampoco te salva. Norma tachada.
-# serie 0.4
-Lo que sí te puede hundir es fabricar vídeos en serie.
-YouTube lo llama contenido inauténtico. La misma plantilla, casi sin cambios, una y otra vez.
-# ia 0.45
-¿Y la inteligencia artificial? Está permitida. Esta voz, sin ir más lejos, es de una IA.
-Y en mi lista, los canales hechos con IA hacen mil seiscientas cincuenta visitas en su vídeo normal. El resto, dos mil quinientas.
-Menos, pero ni mucho menos cero.
-# pensar 0.45
-Lo que no vale es un vídeo que podría haber hecho cualquiera sin pensar.
-Y si te pasa, no pierdes un vídeo. Puedes dejar de cobrar en todo el canal.
-# susto 0.35
-Paso siete, el susto.
-Imagina que por fin te explota un vídeo. Cien mil visitas. ¿Cuánta gente se suscribe?
-# setenta 0.4
-En mi lista hay doscientos cinco canales con un vídeo así.
-Setenta no llegan ni a mil suscriptores. Uno de cada tres.
-# record 0.45
-Y el récord es de un canal con un vídeo de un millón cuatrocientas mil visitas.
-Suscriptores, seiscientos setenta y uno. Caben en un instituto.
-# pagar 0.45
-Y ni siquiera llegar a mil te asegura cobrar. De los canales que ya los tienen, solo tres de cada diez ganan dinero con anuncios.
-A los demás les pueden faltar horas, o el visto bueno de YouTube.
-# onda 0.45
-Eso sí, un vídeo que explota deja algo. El segundo mejor vídeo de esos canales se queda en un tercio del primero.
-Así que cuando te pase, ten el siguiente preparado. No lo celebres demasiado.
-# duracion 0.4
-¿Qué cambia? En parte, la duración.
-Los canales con vídeos de menos de ocho minutos ganan unos dos suscriptores por cada mil visitas.
-Los de más de una hora, cinco.
-# recuerda 0.45
-No alargues por alargar. Pero quien pasa media hora contigo se acuerda de ti.
-Quien pasa treinta segundos, no sabe ni que existes.
-# plan 0.4
-Así que este es mi plan. Un vídeo por semana. La miniatura, antes que el guion. Y siempre, una pregunta abierta.
-# numeros 0.4
-Y luego, dos números. Cuántos hacen clic, y cuánto se quedan.
-Si falla el primero, cambio la miniatura. Si falla el segundo, cambio el guion.
-# examen 0.45
-Lo que no voy a hacer es mirar mi primer vídeo como si fuera un examen.
-Porque todavía te debo un número.
+# frio 0.45
+Este empieza así. Enero de mil novecientos veinticinco. Son las tres de la madrugada. Cinco grados bajo cero.
+Ni hola. A los siete segundos, ya tienes frío.
+# voz 0.4
+Es la miniatura, contada en voz alta. Quien ha hecho clic sabe que no se ha equivocado.
+# casa 0.4
+Y fíjate en otra cosa. No empieza explicando la historia de España. Te mete en una casa, con siete personas durmiendo.
+# relato 0.45
+¿Eso importa? He analizado quinientos canales sin cara.
+Los de documentales hacen mil quinientas visitas en su vídeo normal.
+Los que cuentan historias, con alguien a quien le pasa algo, cuatro mil ochocientas. El triple.
+# medio 0.35
+Paso cuatro. La mitad del vídeo.
+Aquí es donde se muere un canal sin hacer ruido. El principio era bueno, y luego, una clase de instituto.
+# deuda 0.45
+Mira el truco de este. En el segundo cincuenta y uno, te hace una promesa.
+Te va a enseñar una calefacción escondida debajo del suelo. Con más de mil años, y algunas todavía funcionan.
+¿Y cuándo te la enseña?
+# cuando 0.45
+En el minuto dieciséis. De dieciocho.
+Un cuarto de hora debiéndote algo. A mí el banco no me deja ni un día.
+# luego 0.45
+¿Que qué calefacción era? Ahora no. Luego te lo digo.
+¿Ves? Funciona.
+# capitulos 0.4
+Y mientras esperas, no te suelta. La casa, el fuego, la cama, la ropa, la comida. Once capítulos, y en cada uno, un problema nuevo.
+Un ladrillo caliente entre las sábanas. Cuatro hermanos en la misma cama. Una lata con brasas, para ir a la escuela.
+# tijera 0.45
+Haz esto con tu guion. Córtalo en trozos de quince segundos.
+El trozo que no traiga nada nuevo, a la basura. Aunque te costara una tarde entera.
+# final5 0.35
+Paso cinco. El final.
+Bueno, pues eso es todo, gracias por ver el vídeo.
+¿Te ibas ya? Normal. Ahí nos vamos todos.
+# abuelos 0.45
+Este termina con una pregunta. En casa de tus abuelos, ¿había brasero, o chimenea?
+No te pregunta si te ha gustado. Te pregunta algo que solo sabes tú.
+# comentarios 0.45
+Trescientos cuarenta y tres comentarios.
+Gente contando lo del ladrillo caliente. Lo del brasero de la abuela. Lo de dormir unos con los pies para arriba, y otros para abajo.
+# suerte 0.4
+Ya, ya. Que fue suerte. Pues mira otro.
+Santiago Velasco. Primer vídeo, hace veintitrés días. Y repite la misma pregunta.
+¿Qué pasó con Almacenes Ley? Doscientas sesenta y cinco mil visitas. ¿Qué pasó con Pepe Sierra? Ciento veintitrés mil. ¿Qué pasó con Radio Sutatenza? Noventa y dos mil.
+Una vez es suerte. Tres, es un método.
+# nadie 0.35
+Paso seis. Lo que casi nadie hace.
+Y cuidado, porque es lo que te puede dejar sin cobrar.
+# clonar 0.4
+Sé lo que estás pensando. Vacas debajo de la cama. Mañana hago uno igual.
+Ni se te ocurra. Se copian los pasos. No se copia el vídeo.
+Además, el que llegó antes te va a ganar siempre. Y yo a ti te quiero ver ganando.
+# serie 0.45
+A fabricar el mismo vídeo una y otra vez, YouTube lo llama contenido inauténtico. Y te puede quitar los anuncios de todo el canal.
+# honesto 0.45
+¿Y qué hace este canal? Pone sus fuentes. Avisa de que las imágenes son de inteligencia artificial.
+Y cuando se equivocó en un dato, lo corrigió él mismo, en un comentario.
+Eso no te da visitas mañana. Te da gente que vuelve.
+# prueba 0.4
+Venga, vamos a probarlo. Los mismos pasos, con otro tema. Un canal de medicina.
+# muela 0.45
+Título. ¿Cómo te sacaban una muela antes de la anestesia? Londres, mil setecientos cuarenta.
+Miniatura. El que te la saca, es el barbero.
+Primera frase. Te sientan en la silla, y alguien te sujeta la cabeza.
+La deuda. Al final te cuento qué gas de feria lo cambió todo.
+Y la pregunta. ¿Cuál es tu peor historia en el dentista?
+# sudando 0.4
+Dime que no lo verías. Yo ya estoy sudando.
+# gurus 0.45
+Y ahora, lo que un gurú no te cuenta nunca. Con el primer vídeo, esto no pasa casi nunca.
 # pregunta 0.7
-Cuatrocientos cuarenta y cinco canales, con ocho vídeos o más.
+En mi lista hay cuatrocientos cuarenta y cinco canales con ocho vídeos o más.
 ¿En cuántos el mejor vídeo salió el primer día?
 # dos 0.6
 En dos.
 ¡Dos!
 # tarde 0.4
 En ocho de cada diez, el bueno tardó más de una semana. Y en casi uno de cada tres, más de un mes.
+# normal 0.45
+Y mientras llega, esto es lo normal. El vídeo del medio de un canal de mi lista tiene mil novecientas visitas.
+Y ojo, que son canales que ya han llamado la atención. Fuera de la lista, es peor. De nada.
+Así que si el tuyo hace ochocientas, no has fracasado. Estás en la fila, como todos.
 # rendirse 0.5
 Si todos lo hubieran dejado después del primero, cuatrocientos cuarenta y tres no habrían visto nunca su mejor vídeo.
 Cuando llegó el bueno, ellos seguían ahí.
+# gloria 0.45
+Ah, y te debo una calefacción.
+Se llamaba, la gloria. Quemaban paja, y el humo caliente pasaba por debajo del suelo, y templaba la habitación entera. La idea venía de los romanos.
+O sea, que en mil novecientos veinticinco, había gente que estaba en la gloria. Literalmente.
 # final 0.9
-El mío ya está hecho. Freno la Tierra de golpe, y busco un sitio donde sobrevivir.
-¿Tú crees que lo hay?
+Te has quedado hasta aquí por un suelo. ¿Ves como funciona?
+Pues te dejo otra deuda. Setecientas cuatro mil visitas. ¿Cuánto dinero crees que son?
