@@ -19,6 +19,7 @@ Pedir a la persona dos números de YouTube Studio y arreglar primero lo que fall
 
 - La miniatura enseña algo que pasa en el vídeo, nunca algo que el vídeo desmiente (la primera mostraba coches en el espacio y el guion dice que no llegas).
 - Formas que funcionan: antes/después con el mismo objeto en las dos mitades, o un solo objeto enorme con una cifra. `motor/mini_calle.py` (fondo) y `motor/mini_texto2.js` (letras).
+- Verla también CON el título debajo, a tamaño de móvil: la imagen contesta a la pregunta del título y se ve de quién habla (si el título dice «la Tierra», la Tierra sale). Causa a un lado y efecto al otro funciona bien (`motor/mini_tierra.py` + `motor/mini_texto3.js`).
 - Dejar dos versiones para usar «Probar y comparar» en YouTube Studio.
 
 ## 3. Primeros segundos
