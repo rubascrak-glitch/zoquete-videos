@@ -10,7 +10,7 @@ L=[('N','Este pueblo es enorme, pero solo tiene veintitrés vecinos.',1,.1),
 ('N','Y al gigante hay que estrujarlo entre cuatrocientos. Somos cinco.',1,.08),
 ('H','hus hus hus hus hus hus',1,.15),
 ('N','Pero si me sigues, mañana hay un vecino más. Con su casa, y con tu nombre en la puerta.',1,.15),
-('N','Y cuando seamos mil, abriremos lo que hay debajo de la fuente.',1,.25),
+('N','Y cuando seamos cincuenta mil, abriremos lo que hay debajo de la fuente.',1,.25),
 ('N','Sígueme, y comenta cómo te hago: ¿con boina, con gafas, o con bigote?',1,.12),
 ('N','Y date prisa. Que se está abriendo solo.',1,.08),
 ('H','hus hus hus hus hus hus',1,.45)]

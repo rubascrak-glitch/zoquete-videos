@@ -8,7 +8,7 @@ DÍA 1: este pueblo es enorme y solo tiene 23 vecinos 😭🪵
 Cada seguidor es un vecino, con su casa y su nombre en la puerta 🏠
 👉 Sígueme y comenta cómo te hago: ¿boina, gafas o bigote?
 
-Cuando seamos 1.000 abrimos lo que hay debajo de la fuente 👀
+Cuando seamos 50.000 abrimos lo que hay debajo de la fuente 👀
 
 #zoquete #humor #animacion #pueblo #humorespañol
 
