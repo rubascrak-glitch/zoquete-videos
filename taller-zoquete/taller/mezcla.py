@@ -21,7 +21,7 @@ t=0;tl=[];V=[]
 for i,(who,tx,_,gap,*cap) in enumerate(L):
     if who=='H':                                                # «hus hus hus»
         sys.path.insert(0,H);import hus
-        w=tx.split();a,T0=hus.tira(len(w),3 if len(w)<7 else 5,i);d=len(a)/SR
+        w=tx.split();a,T0=hus.tira(len(w),seed=i,dur=getattr(G,'HUS',{}).get(i));d=getattr(G,'HUS',{}).get(i) or len(a)/SR
         tl.append(dict(who=who,text=tx,t0=round(t,3),t1=round(t+d,3),end=round(t+d+gap,3),words=[dict(w=x,t=round(t+T0[j],3)) for j,x in enumerate(w)]));V.append((t,a*1.15));t+=d+gap;continue
     a,r=sf.read(f'{DIR}/voz/{i:02d}.wav');a=librosa.resample(a,orig_sr=r,target_sr=SR)
     if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande

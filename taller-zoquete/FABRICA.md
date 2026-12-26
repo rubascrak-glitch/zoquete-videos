@@ -63,5 +63,10 @@ Lo pidió el dueño del canal: «a partir de ahora escenarios 3D y personajes 2D
 - Antes de la primera vez: `cd taller/tresd && npm i three`.
 - Encuadre: el ancho visible es unas 0,5 veces la distancia. Dos personajes juntos piden 8 m o más. Los subtítulos van en y=1470, por debajo de los pies.
 - El sonido «hus»: línea `('H','hus hus hus',1,.1)` en el guion; lo crea `taller/hus.py`.
+  Es un chillido corto de juguete de goma, siempre en grupos de tres, recreado midiendo el original (no usa audio ajeno). `HUS={linea:segundos}` en el guion fija su duración para que no se mueva el resto.
+- **Todos los objetos van en 3D** (`taller/tresd/objetos.js`: pan, hogaza, cesta, horno, tortilla, croquetas, copa, troncos, movil, reloj, `papel(svg)`). En la mano: `manoR:'@pan;rz=1.12;s=1.12;dz=.06'` (parámetros rx, ry, rz, s, dx, dy, dz, mz, mano=0). Sueltos: `cosa('horno')` y `cosas:{horno:{x,y,z,s}}`. Si falta uno, se añade a `OBJ`.
+- Casas con detalle cerca de cámara: `casa(O,x,z,giro,{lujo:1,vigas,balcon,buhar})`; las del fondo, sin `lujo`.
+- Si se cambia un modelo hay que borrar los fotogramas anteriores y dibujar de nuevo todo.
+- Portada desde una imagen: `node taller/portada.js salida.png imagen.jpg 0 1330 '#FFD21F' 'LINEA 1' 'LINEA 2' 1.06 540 920` (sin los tres últimos valores deja una franja abajo).
 - Formato que funciona: «En mi pueblo, si haces X, te pasa Y». Regla absurda, tres vecinos, cada vez más grande, y un final tierno que da la vuelta a la regla. Textos y chistes propios siempre.
 - Versiones: `herramientas/dos3d.sh` saca la de Instagram (SEGUIR) y la de YouTube (SUSCRÍBETE, fotogramas finales con `SUSCR=1`). `LIMPIO=1` quita los textos para hacer portadas. Control de voz: `herramientas/oye3d.py`.

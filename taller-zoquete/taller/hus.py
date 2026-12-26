@@ -1,36 +1,23 @@
-# Sonido «hus»: estrujon de barriga. Voces propias + soplido + goma + golpe, al ritmo ,25/,19 s.
-import numpy as np,soundfile as sf,librosa,sys,os
-from scipy.signal import butter,sosfilt
+# Sonido «hus»: silaba aguda de goma, siempre de tres en tres (A, B, C), como en el video de referencia.
+# Se genera desde cero (armonicos + soplido) con curvas medidas; no lleva ningun trozo de audio ajeno.
+import numpy as np,soundfile as sf,sys
 SR=48000
-def filt(x,f,ty):return sosfilt(butter(2,f,ty,fs=SR,output='sos'),x)
-def voces(V):   # «jus» con cinco voces; se guarda en sfx/hus/
-    import sherpa_onnx as s
-    M=V+'/st/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/';d=os.path.dirname(os.path.abspath(__file__))+'/hus';os.makedirs(d,exist_ok=True)
-    T=s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(supertonic=s.OfflineTtsSupertonicModelConfig(duration_predictor=M+'duration_predictor.int8.onnx',text_encoder=M+'text_encoder.int8.onnx',vector_estimator=M+'vector_estimator.int8.onnx',vocoder=M+'vocoder.int8.onnx',tts_json=M+'tts.json',unicode_indexer=M+'unicode_indexer.bin',voice_style=M+'voice.bin'),num_threads=3)))
-    for sid in (0,1,3,5,6,7,8,9):
-        g=s.GenerationConfig();g.sid=sid;g.num_steps=14;g.speed=1.15;g.extra['lang']='es'
-        a=T.generate('¡Jus! ¡Jus! ¡Jus!',g);y=librosa.resample(np.array(a.samples,dtype=np.float32),orig_sr=a.sample_rate,target_sr=SR);sf.write(f'{d}/{sid}.wav',y,SR,subtype='FLOAT')
-        iv=librosa.effects.split(y,top_db=28,frame_length=1024,hop_length=128);f,v,_=librosa.pyin(y,fmin=65,fmax=420,sr=SR);print(sid,[(round(p/SR,2),round((q-p)/SR,2)) for p,q in iv],'tono',round(float(np.nanmedian(f[v]))) if v.any() else None)
-def tiempos(n):   # 0, .25, .44, .69 ... y acelera un poco al final
-    t=[0]
-    for k in range(n-1):t.append(t[-1]+(.25 if k%2==0 else .19)*(1-.12*k/max(1,n-1)))
-    return t
-def tira(n,gente=5,seed=0):
-    d=os.path.dirname(os.path.abspath(__file__))+'/hus';r=np.random.default_rng(seed);T=tiempos(n);N=int((T[-1]+.34)*SR);o=np.zeros(N+SR)
-    S=[]
-    for k in [5,7,0,8,3,9][:gente]:
-        y,_=sf.read(f'{d}/{k}.wav');iv=librosa.effects.split(y,top_db=24,frame_length=1024,hop_length=128);iv=[(a,b) for a,b in iv if b-a>.12*SR];a,b=iv[-1];x=y[max(0,a-900):b]
-        x=librosa.effects.time_stretch(x.astype(np.float32),rate=max(1,len(x)/SR/.21));x=x[:int(.24*SR)];x=x-.72*filt(x,4300,'high');x=x*np.minimum(1,np.minimum(np.arange(len(x))/150,(len(x)-np.arange(len(x)))/1500));S.append(x/np.sqrt((x**2).mean()))
-    for i,t in enumerate(T):
-        a=1 if i%2==0 else .82;q=int(t*SR)
-        for x in S:
-            j=q+int(r.uniform(0,.014)*SR);o[j:j+len(x)]+=a*.05*x*r.uniform(.8,1.1)
-        z=np.arange(int(.2*SR))/SR;w=r.standard_normal(len(z))                       # soplido: h-u-s
-        h=filt(w,[450,2600],'band')*np.exp(-((z-.05)/.04)**2)*1.5+filt(w,[3000,6200],'band')*np.exp(-((z-.13)/.032)**2)*.35
-        f=(820 if i%2==0 else 700)*(1+.55*z/.2);g=np.sin(2*np.pi*np.cumsum(f)/SR+1.5*np.sin(2*np.pi*38*z))*np.exp(-((z-.07)/.045)**2)*.055   # goma
-        b=np.sin(2*np.pi*np.cumsum(120*np.exp(-z*14)+48)/SR)*np.exp(-z*22)*.34          # golpe de barriga
-        o[q:q+len(z)]+=a*(h*.42+g+b)
-    o=o[:N];o=o-.5*filt(o,4800,'high');o=np.tanh(o*1.5)/1.5;return o/np.sqrt((o[abs(o)>.02]**2).mean())*.15,T
-if __name__=='__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='prueba':x,T=tira(9);sf.write(sys.argv[2],x,SR);print(len(x)/SR,np.round(T,2))
-    else:voces(sys.argv[1])
+CURVAS={"A": {"f0": [[4, 293], [12, 320], [20, 362], [28, 404], [36, 438], [44, 457], [52, 458], [60, 441], [68, 408], [76, 364], [84, 316], [92, 271], [100, 241], [108, 237]], "arm": [[4, 5.4, 4.0, 3.7, 2.0, 5.0, 3.6, 1.5, 1.6], [12, 66.2, 5.5, 6.2, 4.0, 5.0, 3.5, 1.4, 1.1], [20, 66.3, 21.3, 9.8, 3.0, 8.6, 3.1, 1.0, 0.8], [28, 15.2, 35.9, 6.1, 13.8, 2.4, 1.0, 1.6, 2.5], [36, 9.7, 44.1, 7.8, 38.8, 2.4, 2.2, 1.3, 6.5], [44, 9.8, 37.7, 6.5, 46.9, 3.6, 4.4, 1.7, 5.5], [52, 11.2, 28.1, 3.7, 37.1, 8.5, 3.8, 3.1, 9.0], [60, 15.6, 22.3, 3.5, 12.2, 19.0, 3.1, 2.2, 11.3], [68, 15.7, 14.1, 2.4, 2.3, 22.4, 10.3, 1.6, 4.3], [76, 18.2, 3.8, 1.7, 2.0, 2.8, 9.8, 7.3, 1.3], [84, 14.9, 3.2, 1.9, 1.7, 1.4, 2.4, 1.6, 3.9], [92, 17.2, 4.4, 2.4, 1.6, 1.4, 1.5, 1.0, 1.5], [100, 7.8, 2.9, 1.2, 1.5, 1.4, 1.4, 1.7, 1.1], [108, 4.6, 2.2, 1.9, 1.8, 0.9, 1.3, 1.0, 0.9], [116, 0, 0, 0, 0, 0, 0, 0, 0]], "aire": [[0, 1.12, 0.74, 0.85, 0.24, 0.08], [8, 1.72, 1.17, 1.09, 0.4, 0.12], [16, 3.61, 1.1, 1.07, 0.47, 0.1], [24, 5.97, 2.68, 1.31, 0.6, 0.15], [32, 4.52, 2.27, 1.24, 0.66, 0.22], [40, 4.65, 2.25, 1.49, 0.74, 0.23], [48, 3.07, 2.47, 1.59, 0.82, 0.29], [56, 3.46, 2.58, 1.92, 0.9, 0.34], [64, 2.14, 2.45, 1.98, 0.82, 0.43], [72, 1.61, 3.35, 2.5, 0.8, 0.5], [80, 1.52, 2.41, 1.76, 1.15, 0.55], [88, 1.49, 1.65, 1.34, 0.93, 0.53], [96, 1.3, 1.24, 1.1, 0.75, 0.53], [104, 1.17, 1.19, 0.93, 0.68, 0.54], [112, 1.15, 1.0, 0.88, 0.63, 0.55], [120, 0.93, 0.92, 0.85, 0.72, 0.54], [128, 1.13, 0.87, 0.81, 0.69, 0.6], [136, 1.06, 0.86, 0.8, 0.84, 0.63], [144, 1.04, 0.81, 0.85, 0.91, 0.61], [152, 0.72, 0.77, 0.74, 1.01, 0.63], [160, 0.83, 0.81, 0.77, 1.1, 0.51], [168, 0.66, 0.86, 0.79, 0.96, 0.46]]},
+ "B": {"f0": [[4, 318], [12, 382], [20, 414], [28, 437], [36, 455], [44, 463], [52, 449], [60, 407], [68, 339], [76, 266], [84, 233]], "arm": [[4, 12.6, 5.5, 2.8, 1.8, 1.4, 1.9, 2.0, 1.8], [12, 44.1, 23.9, 5.7, 9.7, 23.0, 2.0, 3.1, 3.0], [20, 17.1, 54.0, 4.1, 13.6, 6.9, 3.4, 1.1, 1.4], [28, 10.7, 35.9, 9.5, 26.1, 2.1, 3.0, 3.2, 5.2], [36, 13.2, 14.1, 7.6, 49.5, 3.0, 2.7, 2.8, 9.5], [44, 18.2, 12.2, 7.4, 32.3, 8.4, 3.2, 2.2, 10.2], [52, 23.2, 7.4, 4.7, 12.2, 29.3, 7.1, 2.8, 4.5], [60, 20.1, 5.1, 3.8, 2.8, 8.8, 7.6, 1.5, 1.9], [68, 17.9, 3.0, 1.7, 2.5, 2.8, 2.2, 2.6, 2.2], [76, 11.6, 1.7, 2.6, 2.0, 1.9, 1.5, 2.6, 1.8], [84, 3.4, 0.0, 3.6, 1.3, 1.2, 1.2, 1.6, 1.6], [92, 0, 0, 0, 0, 0, 0, 0, 0]], "aire": [[0, 0.25, 0.0, 0.14, 0.01, 0.0], [8, 2.5, 1.44, 0.96, 0.45, 0.14], [16, 3.2, 2.39, 2.47, 0.67, 0.27], [24, 5.31, 1.91, 1.7, 0.87, 0.2], [32, 2.48, 1.58, 1.36, 0.73, 0.23], [40, 2.43, 2.46, 1.75, 0.96, 0.25], [48, 2.97, 3.31, 1.79, 1.12, 0.36], [56, 2.26, 4.22, 1.6, 1.0, 0.36], [64, 2.0, 2.95, 1.62, 1.23, 0.54], [72, 1.49, 1.96, 1.32, 1.12, 0.77], [80, 1.45, 1.42, 1.06, 0.84, 0.64], [88, 1.22, 1.2, 0.93, 0.7, 0.61], [96, 1.34, 1.07, 0.95, 0.7, 0.62], [104, 1.13, 1.01, 0.84, 0.63, 0.57], [112, 0.85, 0.93, 0.79, 0.63, 0.59], [120, 1.1, 0.97, 0.77, 0.73, 0.68], [128, 0.89, 0.8, 0.78, 0.76, 0.63], [136, 0.63, 0.86, 0.67, 0.69, 0.69], [144, 0.78, 0.83, 0.63, 0.49, 0.42], [152, 0.72, 0.62, 0.47, 0.37, 0.28], [160, 0.4, 0.51, 0.42, 0.26, 0.16], [168, 0.49, 0.39, 0.32, 0.18, 0.09]]},
+ "C": {"f0": [[4, 295], [12, 360], [20, 408], [28, 445], [36, 470], [44, 478], [52, 464], [60, 427], [68, 371], [76, 307], [84, 263], [92, 279]], "arm": [[4, 6.8, 3.5, 2.8, 0.3, 0.7, 0.9, 1.6, 0.8], [12, 61.1, 11.6, 5.4, 8.4, 9.0, 3.2, 1.2, 0.8], [20, 26.0, 40.3, 4.8, 28.2, 3.3, 1.2, 2.0, 2.1], [28, 14.0, 35.7, 9.2, 41.1, 5.8, 0.9, 0.8, 4.1], [36, 21.1, 22.2, 9.3, 49.7, 2.8, 3.0, 0.9, 9.4], [44, 18.8, 13.6, 9.9, 52.2, 5.7, 3.0, 1.6, 6.1], [52, 22.1, 10.4, 8.3, 22.9, 9.9, 5.4, 1.8, 7.9], [60, 19.7, 6.8, 3.5, 2.2, 11.7, 2.6, 1.5, 2.2], [68, 15.6, 4.0, 2.4, 1.7, 2.7, 4.4, 2.2, 2.2], [76, 15.9, 3.4, 2.2, 1.6, 1.5, 1.9, 1.8, 1.1], [84, 9.9, 2.9, 1.5, 1.3, 1.9, 1.5, 1.7, 0.5], [92, 2.1, 3.5, 1.6, 1.2, 0.8, 1.4, 1.2, 1.6], [100, 0, 0, 0, 0, 0, 0, 0, 0]], "aire": [[0, 0.19, 0.0, 0.0, 0.0, 0.0], [8, 2.0, 0.93, 0.76, 0.0, 0.0], [16, 4.86, 4.33, 1.25, 0.35, 0.0], [24, 4.84, 1.95, 1.73, 0.45, 0.11], [32, 3.77, 1.97, 1.55, 0.49, 0.22], [40, 2.7, 2.39, 1.51, 0.69, 0.3], [48, 3.22, 3.42, 1.82, 0.93, 0.36], [56, 3.62, 3.45, 1.87, 1.23, 0.52], [64, 2.01, 2.41, 1.54, 1.25, 0.55], [72, 1.64, 1.86, 1.27, 1.08, 0.71], [80, 1.39, 1.3, 1.09, 0.98, 0.77], [88, 1.17, 1.13, 0.94, 0.73, 0.72], [96, 0.96, 1.09, 0.85, 0.63, 0.65], [104, 0.91, 1.0, 0.82, 0.74, 0.64], [112, 1.42, 0.8, 0.77, 0.7, 0.56], [120, 0.67, 0.77, 0.63, 0.68, 0.51], [128, 0.81, 0.69, 0.62, 1.08, 0.53], [136, 0.6, 0.71, 0.68, 1.06, 0.46], [144, 0.79, 0.63, 0.63, 0.56, 0.34], [152, 0.0, 0.64, 0.43, 0.33, 0.16], [160, 0.0, 0.0, 0.39, 0.18, 0.0], [168, 0.0, 0.0, 0.0, 0.0, 0.0]]}}
+PASO=(0,.215,.398);CICLO=.664
+def golpe(n,seed=0,cal=None):
+    c=CURVAS[n];N=int(.21*SR);t=np.arange(N)/SR*1000;r=np.random.default_rng(seed);x=np.zeros(N);k=np.array(c['f0']);F=np.interp(t,k[:,0],k[:,1]);ph=2*np.pi*np.cumsum(F)/SR;A=np.array(c['arm'])
+    for h in range(8):
+        g=A[:,h+1]*(cal[h] if cal is not None else 1);x+=np.interp(t,A[:,0],g,left=0,right=0)*np.sin((h+1)*ph+h*.7)/150
+    W=np.array(c['aire']);M=1024;H=128;w=np.hanning(M);e=r.standard_normal(N+2*M);y=np.zeros(N+2*M);z=np.zeros(N+2*M);fr=np.fft.rfftfreq(M,1/SR);fc=[400,1000,2200,4000,6400,9800,12200]
+    for j in range(0,N+M,H):
+        ms=(j+M/2-M)/SR*1000;a=[np.interp(ms,W[:,0],W[:,i],left=0,right=0) for i in range(1,6)];G=np.interp(fr,fc,[a[0]*.8]+a+[0],left=0,right=0);y[j:j+M]+=np.fft.irfft(np.fft.rfft(e[j:j+M]*w)*G)*w;z[j:j+M]+=w*w
+    y=(y/np.maximum(z,.1))[M:M+N]/12.5
+    x=x+y;return x*np.minimum(1,(N-np.arange(N))/(.02*SR))
+def tiempos(n):return [CICLO*(k//3)+PASO[k%3] for k in range(n)]
+def tira(n,gente=5,seed=0,dur=None):
+    T=tiempos(n);N=int((dur or T[-1]+.21)*SR);o=np.zeros(N+SR)
+    for k,t in enumerate(T):g=golpe('ABC'[k%3],seed+k);i=int(t*SR);o[i:i+len(g)]+=g
+    o=o[:N];return o/np.sqrt((o[abs(o)>.02]**2).mean())*.15,T
+if __name__=='__main__':x,T=tira(int(sys.argv[2]) if len(sys.argv)>2 else 9);sf.write(sys.argv[1],x*2,SR);print(np.round(T,3))
