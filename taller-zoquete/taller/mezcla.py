@@ -19,14 +19,24 @@ def pausas(a,mx=.13):
     o.append(a[p:]);return np.concatenate(o),R
 t=0;tl=[];V=[]
 for i,(who,tx,_,gap,*cap) in enumerate(L):
+    if who=='H':                                                # «hus hus hus»
+        sys.path.insert(0,H);import hus
+        w=tx.split();a,T0=hus.tira(len(w),3 if len(w)<7 else 5,i);d=len(a)/SR
+        tl.append(dict(who=who,text=tx,t0=round(t,3),t1=round(t+d,3),end=round(t+d+gap,3),words=[dict(w=x,t=round(t+T0[j],3)) for j,x in enumerate(w)]));V.append((t,a*1.15));t+=d+gap;continue
     a,r=sf.read(f'{DIR}/voz/{i:02d}.wav');a=librosa.resample(a,orig_sr=r,target_sr=SR)
     if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
+    if who in getattr(G,'TONO',{}):a=librosa.effects.time_stretch(resample_poly(a,100,G.TONO[who]).astype(np.float32),rate=100/G.TONO[who]) if G.TONO[who]!=100 else a
     a=veloz(a);gap=gap*AIRE if i<len(L)-1 else .3
     a,ru=pausas(a,.08 if who=='N' else .1)
     a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
     if who=='Z':a=a+.25*filt(a,[110,260],'band')
     rm=np.sqrt(U(a**2,960))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
     a=a/np.sqrt((a[abs(a)>.02]**2).mean())*.15;a=np.tanh(a*1.4)/1.4
+    if who in getattr(G,'CORO',{}):                             # muchas gargantas
+        b=a.copy()
+        for k in range(G.CORO[who]):
+            z=librosa.effects.pitch_shift(a.astype(np.float32),sr=SR,n_steps=[-3,2.5,4.5,-5,1.2,6][k%6]);o0=int((.012+.016*k)*SR);b[o0:]+=.5*z[:len(b)-o0]
+        a=b/np.sqrt((b[abs(b)>.02]**2).mean())*.17;a=np.tanh(a*1.3)/1.3
     d=len(a)/SR;w=tx.split();c=np.array([len(re.sub(r'\W','',x))+1.6+(1.5 if re.search(r'[.,:!?]$',x) else 0) for x in w],float);e=np.concatenate([[0],np.cumsum(c)/c.sum()*d])
     pw=[j for j,x in enumerate(w[:-1]) if re.search(r'[.,:!?]$',x)]
     if pw and ru:                                              # casa cada signo con la pausa real mas cercana
@@ -52,7 +62,8 @@ tt=lambda d:np.arange(int(d*SR))/SR
 def viento():x=tt(1.4);return filt(rng.standard_normal(len(x)),[250,1100],'band')*np.sin(np.pi*x/1.4)*(1+.4*np.sin(9*x))
 def grillo():x=tt(.5);return np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*24*x)>.1)*np.sin(np.pi*x/.5)
 def campana():x=tt(1.8);return sum(g*np.sin(2*np.pi*620*k*x)*np.exp(-x*d) for k,g,d in[(.5,.5,2),(1,1,2.6),(1.19,.6,3.4),(1.5,.5,4),(2,.6,5),(2.74,.35,7),(3.76,.2,10)])/2.6*np.minimum(1,x/.002)
-SY=dict(wind=viento,crick=grillo,dong=campana)
+def beee():x=tt(.75);f=430*(1-.12*x/.75)*(1+.035*np.sin(2*np.pi*11*x));w=np.sin(np.cumsum(2*np.pi*f/SR));p=np.cumsum(f/SR)%1*2-1;return filt(p,[700,3400],'band')*(.62+.38*np.sin(2*np.pi*11*x))*np.minimum(1,x/.05)*np.minimum(1,(.75-x)/.15)*1.3
+SY=dict(beee=beee,wind=viento,crick=grillo,dong=campana)
 M=dict(pop='pop-small-in pop-medium-bubble pop-medium-in pop-small-bubble pop-large-in pop-large-bubble',whoosh='whoosh-fast-medium swish-hard zip-in-medium whoosh-fast-hard swipe-fast-firm swish-medium zip-in-hard',
  thud='impact-heavy-firm impact-deep-hard impact-heavy-hard boom-hit-medium impact-deep-firm',boing='move-spring move-bounce notification-failure-wobble transform-stretch',ding='tone-ding-high notification-success-pluck tone-ding-mid shimmer-short-bright notification-success-bubble',
  tromb='notification-failure-fall notification-failure-deflate',crack='impact-medium-hard click-snap-firm',scratch='mechanical-ratchet-heavy zip-out-hard',splash='props-splash',freeze='shimmer-medium-sparkle',hit='impact-medium-firm',

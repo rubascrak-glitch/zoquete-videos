@@ -5,6 +5,7 @@ V,DIR=sys.argv[1],sys.argv[2]
 sp=iu.spec_from_file_location('g',DIR+'/guion.py');G=iu.module_from_spec(sp);sp.loader.exec_module(G)
 M=V+'/st/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/';W=V+'/wh/sherpa-onnx-whisper-small/small-'
 SID={'N':5,'Z':7};VEL={'N':[1.26,1.3,1.34,1.22],'Z':[1.16,1.1,1.22,1.05]}
+SID.update(getattr(G,'SID',{}));VEL.update(getattr(G,'VEL',{}))
 NUM={'41':'cuarenta y uno','40':'cuarenta','600':'seiscientas','132':'ciento treinta y dos','2000':'dos mil','2.000':'dos mil','8':'ocho','1':'uno','1895':'mil ochocientos noventa y cinco','1979':'mil novecientos setenta y nueve','1420':'mil cuatrocientos veinte'}
 def norm(x):
     x=re.sub(r'\d[\d.]*',lambda m:NUM.get(m[0].strip('.'),m[0]),x);x=unicodedata.normalize('NFD',x.lower());return re.sub('[^a-z]','',x)
@@ -26,5 +27,5 @@ def linea(z):
 if __name__=='__main__':
     os.makedirs(DIR+'/voz',exist_ok=True)
     with P(4,initializer=ini) as e:
-        Q=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else range(len(G.L))
+        Q=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else [i for i,x in enumerate(G.L) if x[0]!='H']
         for x in e.map(linea,[(i,G.L[i]) for i in Q]):print(x,flush=True)

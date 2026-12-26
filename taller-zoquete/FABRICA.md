@@ -50,3 +50,18 @@ El usuario solo quiere ideas que ya estén petando. Antes de escribir un guion:
 Canales nuevos de los que sacar temas (todos animación, empezaron hace menos de 4 meses): The Why Side, TheRealWhy, Things Explained, Weird Scenarios, QuirkyShift, Curious Q, Peekr3D, Curiously Engineered.
 Estructura que se repite: gancho con peligro o contradicción en la primera frase, una explicación por imagen, "y hay algo peor" a la mitad y última frase corta con giro. Entre 38 y 70 segundos.
 Ejemplo de formato: `shorts/26-bolos` (objeto cotidiano con un secreto).
+
+## ESTILO ACTUAL (desde el 26 de diciembre): decorado 3D + personajes 2D
+
+Lo pidió el dueño del canal: «a partir de ahora escenarios 3D y personajes 2D como Zoquete y los stickmans». Todos los vídeos nuevos van así.
+
+- `taller/tresd/mundo.js`: pueblo 3D (calle mayor, plaza con fuente, iglesia, casa azul, pradera de fiestas, Pisa). Se construye con `Obra` (caja, casa, árbol, farola, banderas).
+- `taller/tresd/gente.js`: vecinos 2D. `zq({piel,coco,cara,ropa,mouth,inf,...})` es un zoquete; `palo({...})` es un muñeco de palo. `inf:1` lo hincha como un globo.
+- `taller/tresd/teatro.js`: luz de `dia` o `tarde`, sombras, humo, agua, confeti, cuerdas, gentío.
+- Episodio: `guion.py` (voces y efectos) + `escena3d.js` (planos: cámara, a dónde mira, actores). Ejemplo completo: `shorts/30-presumir`.
+- Hoja de prueba: `node taller/render3d.js <ep> hoja <carpeta> t1,t2,...`. Vídeo: `node taller/render3d.js <ep> <carpeta>` (reanuda si se corta) y luego ffmpeg como siempre.
+- Antes de la primera vez: `cd taller/tresd && npm i three`.
+- Encuadre: el ancho visible es unas 0,5 veces la distancia. Dos personajes juntos piden 8 m o más. Los subtítulos van en y=1470, por debajo de los pies.
+- El sonido «hus»: línea `('H','hus hus hus',1,.1)` en el guion; lo crea `taller/hus.py`.
+- Formato que funciona: «En mi pueblo, si haces X, te pasa Y». Regla absurda, tres vecinos, cada vez más grande, y un final tierno que da la vuelta a la regla. Textos y chistes propios siempre.
+- Versiones: `herramientas/dos3d.sh` saca la de Instagram (SEGUIR) y la de YouTube (SUSCRÍBETE, fotogramas finales con `SUSCR=1`). `LIMPIO=1` quita los textos para hacer portadas. Control de voz: `herramientas/oye3d.py`.
