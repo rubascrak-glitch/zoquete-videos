@@ -79,7 +79,7 @@ for c in G.SFX:
     n,i,w,off,g=c[:5]
     for r in range(c[5] if len(c)>5 else 1):pon(n,q(i,w)+off+r*(c[6] if len(c)>6 else 0),g)
 if hasattr(G,'CTA'):                                          # cierre y aviso a mitad de video
-    k=len(tl)-1;tl[k]['cta']=1;pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,'suscr')+.05,.8);pon('notification-success-ding-ding',q(k,'suscr')+.12,.4)
+    k=len(tl)-1;tl[k]['cta']=1;sus='sígueme' if any('sígueme' in x['w'].lower() for x in tl[k]['words']) else 'suscr';pon('click-snap-firm',q(k,'like'),.8);pon('pop-medium-bubble',q(k,'like')+.03,.6);pon('click-snap-firm',q(k,sus)+.05,.8);pon('notification-success-ding-ding',q(k,sus)+.12,.4)
     pon('impact-heavy-firm',.06,.6);pon('bass-sub-drop-short',.08,.5);[pon('boom-hit-soft',x['t0'],.4) for x in tl[2::3]]                        # golpe inicial
     c=[x for x in tl[2:-2] if x['who']=='N' and x['t1']-x['t0']>2] or sorted([x for x in tl[2:-2] if x['who']=='N'],key=lambda x:x['t0']-x['t1'])[:3];aviso=min(c,key=lambda x:abs(x['t0']-.42*D))['t0']+.15
     if hasattr(G,'AVISO'):aviso=tl[G.AVISO]['t0']+.15 if G.AVISO>=0 else -1

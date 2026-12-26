@@ -57,15 +57,17 @@ function caps(t){let i=L.length-1;while(i>0&&t<L[i].t0-.04)i--;const q=L[i],w=q.
 // Planos: corte de camara en cada pausa del narrador
 const PL=[];L.forEach((q,i)=>{let u=q.t0;PL.push({i,t:q.t0,k:0,z:1.04,x:0});if(q.who==='N')q.words.forEach((w,j)=>{const f=j&&/[.,:!?]$/.test(q.words[j-1].w);if((f&&w.t-u>.5||w.t-u>1.05)&&q.t1-w.t>.35){u=w.t;const k=PL[PL.length-1].k+1;PL.push({i,t:w.t,k,z:[1.04,1.19,1.08,1.24][k%4],x:[0,-30,32,0][k%4]})}})});
 const DEFS=[0,1,2,3].map(k=>`<filter id="boil${k}" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="1" seed="${k+3}"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')+`<filter id="desen" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>`;
+// version de Instagram: el cierre dice «sígueme»
+const IG=/sígueme/i.test(TL.lines[TL.lines.length-1].words.map(w=>w.w).join(' '));
 // Botones de like y suscripcion: a, b = instante en que se pulsan
 const PULG='M-58-8H-24V70H-58zM-12 62V-6L16-66Q42-66 34-34L28-12H58Q76-10 72 10L58 58Q54 70 40 70H4z';
 function botones(x,y,s,t,a,b,rot=0){const la=t>=a,sb=t>=b,ka=1-.2*Math.sin(P(t,a-.06,.2)*3.14)+.25*Math.sin(P(t,a+.14,.3)*3.14),kb=1-.14*Math.sin(P(t,b-.06,.2)*3.14)+.12*Math.sin(P(t,b+.14,.3)*3.14);
  const ray=(X,T,c,R)=>t>T&&t<T+.5?[...Array(10)].map((_,j)=>{const g=j*.628,p=eo(P(t,T,.5));return `<path d="M${X+Math.cos(g)*R*(.8+p*.6)} ${Math.sin(g)*R*.7*(.8+p*.6)}l${Math.cos(g)*34*(1-p)} ${Math.sin(g)*34*(1-p)}" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`}).join(''):'';
  return G(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,ray(-300,a+.05,'#3FE06B',130)+ray(110,b+.05,'#FFD21F',330)+G(`translate(-300 0) scale(${ka})`,`<circle r="92" fill="${la?'#3FE06B':'#fff'}" ${SK(15)}/><path d="${PULG}" transform="translate(-4 -2) scale(.82) rotate(${la?-10:0})" fill="${la?'#fff':'#C5D0E2'}" ${SK(12)}/>`)
- +G(`translate(110 0) scale(${kb})`,`<rect x="-290" y="-84" width="580" height="168" rx="84" fill="${sb?'#5B6B86':'#FF2A2A'}" ${SK(15)}/>`+txt(sb?'¡SUSCRITO!':'SUSCRÍBETE',0,25,70,'#fff')))}
+ +G(`translate(110 0) scale(${kb})`,`<rect x="-290" y="-84" width="580" height="168" rx="84" fill="${sb?'#5B6B86':'#FF2A2A'}" ${SK(15)}/>`+txt(IG?(sb?'¡SIGUIENDO!':'SEGUIR'):(sb?'¡SUSCRITO!':'SUSCRÍBETE'),0,25,70,'#fff')))}
 const mano=(x,y,s)=>G(`translate(${x} ${y}) rotate(-18) scale(${s})`,`<path d="M-14-80Q0-100 14-80V-10L50-2Q70 6 66 34L56 84H-22L-56 30Q-60 8-40 10L-14 30z" fill="#fff" ${SK(12)}/>`);
 // Cierre: Zoquete lo pide y se pulsan los botones
-function cierre(i,t){const o=typeof FIN==='undefined'?{}:FIN,A=Q(i,'like'),B=Q(i,'suscr')+.05,e=back(P(t,L[i].t0-.02,.3));
+function cierre(i,t){const o=typeof FIN==='undefined'?{}:FIN,A=Q(i,'like'),B=Q(i,IG?'sígueme':'suscr')+.05,e=back(P(t,L[i].t0-.02,.3));
  const m=t<A+.15?[mix(500,262,eo(P(t,A-.35,.33))),mix(1900,1560,eo(P(t,A-.35,.33)))]:[mix(262,690,io(P(t,A+.15,B-A-.18))),1570+60*eo(P(t,B+.35,.4))*3];
  return close(i,t,{c1:'#FF3B30',z:1.22,bob:8,rot:-2,...o,f:a=>({mouth:t>L[i].t1?'laugh':'talk',open:talk(i,t),lid:.25,browL:-8,browR:-8,py:t>L[i].t1?0:.5,arms:1,armL:[-105,95+22*Math.sin(t*12)],armR:[105,95-22*Math.sin(t*12)],...(o.pose?o.pose(t):{})}),over:(o.over?o.over(t):'')})+(FONDO?'':botones(540,1500,1.02*e,t,A,B,-2)+mano(m[0],m[1],1))}
 // Aviso corto a mitad de video, encima de los subtitulos
