@@ -5,6 +5,7 @@ V,DIR=sys.argv[1],sys.argv[2]
 sp=iu.spec_from_file_location('g',DIR+'/guion.py');G=iu.module_from_spec(sp);sp.loader.exec_module(G)
 M=V+'/st/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/';W=V+'/wh/sherpa-onnx-whisper-small/small-'
 SID={'N':5,'Z':7};VEL={'N':[1.26,1.3,1.34,1.22],'Z':[1.16,1.1,1.22,1.05]}
+AGU=getattr(G,'AGUDO',{})   # semitonos: voz mas aguda y joven sin perder calidad (se graba mas lento y se remuestrea)
 SID.update(getattr(G,'SID',{}));VEL.update(getattr(G,'VEL',{}))
 NUM={'41':'cuarenta y uno','40':'cuarenta','600':'seiscientas','132':'ciento treinta y dos','2000':'dos mil','2.000':'dos mil','8':'ocho','1':'uno','1895':'mil ochocientos noventa y cinco','1979':'mil novecientos setenta y nueve','1420':'mil cuatrocientos veinte'}
 def norm(x):
@@ -16,8 +17,8 @@ def ini():
 def linea(z):
     i,(q,tx,*_)=z;B=None
     for k,v in enumerate(VEL[q]):
-        g=s.GenerationConfig();g.sid=SID[q];g.num_steps=14;g.speed=v*getattr(G,'VOZ',1);g.extra['lang']='es'
-        a=T.generate(tx,g);r=a.sample_rate;a=np.array(a.samples,dtype=np.float32);y=librosa.resample(a,orig_sr=r,target_sr=16000)
+        g=s.GenerationConfig();g.sid=SID[q];g.num_steps=14;K=2**(AGU.get(q,0)/12);g.speed=v*getattr(G,'VOZ',1)/K;g.extra['lang']='es'
+        a=T.generate(tx,g);r=a.sample_rate;a=np.array(a.samples,dtype=np.float32);a=librosa.resample(a,orig_sr=int(r*K),target_sr=r) if K!=1 else a;y=librosa.resample(a,orig_sr=r,target_sr=16000)
         st=R.create_stream();st.set_option('max_tokens_per_second','14');st.accept_waveform(16000,np.pad(y,(3200,8000)));R.decode_stream(st);t=st.result.text
         ok=difflib.SequenceMatcher(None,norm(tx),norm(t),False).ratio();f,vv,_=librosa.pyin(y,fmin=65,fmax=420,sr=16000);f=f[vv]
         ex=12*np.log2(np.percentile(f,90)/np.percentile(f,10)) if len(f)>5 else 0;pt=min(ok,.97)*30+min(ex,14)*.35

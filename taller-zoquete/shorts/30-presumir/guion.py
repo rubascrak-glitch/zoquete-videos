@@ -3,6 +3,7 @@ VOZ=.9;VELOZ=1.0;AIRE=.9
 SID={'P':6,'A':1,'T':8,'G':9,'D':7}          # panadero, abuela, pueblo, gigante, padre
 VEL={k:[1.14,1.08,1.2,1.03] for k in SID}
 TONO={'P':104,'A':108,'T':100,'G':84,'D':95}   # <100 = mas grave
+AGUDO={'N':3.5}   # narrador con tono parecido al del Reel de referencia (voz sintetica propia, no clonada)
 h=lambda n:' '.join(['hus']*n)
 L=[('N','En mi pueblo, si presumes, te hinchas como un globo.',1,.1),
 ('N','Y para bajarte, te tienen que estrujar la barriga. Así.',1,.08),

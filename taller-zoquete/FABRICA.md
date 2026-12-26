@@ -64,6 +64,7 @@ Lo pidió el dueño del canal: «a partir de ahora escenarios 3D y personajes 2D
 - Encuadre: el ancho visible es unas 0,5 veces la distancia. Dos personajes juntos piden 8 m o más. Los subtítulos van en y=1470, por debajo de los pies.
 - El sonido «hus»: línea `('H','hus hus hus',1,.1)` en el guion; lo crea `taller/hus.py`.
   Es un chillido corto de juguete de goma, siempre en grupos de tres, recreado midiendo el original (no usa audio ajeno). `HUS={linea:segundos}` en el guion fija su duración para que no se mueva el resto.
+- **Voz del narrador** (la pidió parecida a la del Reel de referencia): `SID` 5 con `AGUDO={'N':3.5}` en el guion, `VOZ=.9`. Da unos 155 Hz, joven y cercana. Usarla en todos los vídeos nuevos. No clonar voces de otras personas.
 - **Todos los objetos van en 3D** (`taller/tresd/objetos.js`: pan, hogaza, cesta, horno, tortilla, croquetas, copa, troncos, movil, reloj, `papel(svg)`). En la mano: `manoR:'@pan;rz=1.12;s=1.12;dz=.06'` (parámetros rx, ry, rz, s, dx, dy, dz, mz, mano=0). Sueltos: `cosa('horno')` y `cosas:{horno:{x,y,z,s}}`. Si falta uno, se añade a `OBJ`.
 - Casas con detalle cerca de cámara: `casa(O,x,z,giro,{lujo:1,vigas,balcon,buhar})`; las del fondo, sin `lujo`.
 - Si se cambia un modelo hay que borrar los fotogramas anteriores y dibujar de nuevo todo.
