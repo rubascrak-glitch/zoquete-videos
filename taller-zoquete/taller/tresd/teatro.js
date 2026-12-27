@@ -1,12 +1,15 @@
 // Une el mundo 3D con los personajes 2D (laminas con SVG, con sombra y profundidad)
 import {T,pueblo,pisa,cielo} from './mundo.js';
 import {OBJ,pz,entorno,caja,torno,papel} from './objetos.js';export {OBJ,pz,caja,torno,papel};
-export {T};const W=1080,H=1920;export const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;document.getElementById('c').appendChild(R.domElement);
+export {T};const W=window.AN||1080,H=window.AL||1920;export const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;document.getElementById('c').appendChild(R.domElement);
 export const esc=new T.Scene(),cam=new T.PerspectiveCamera(50,W/H,.3,3000);esc.fog=new T.Fog('#CFE6FA',150,900);
 const sol=new T.DirectionalLight('#FFF1D6',3.4),hemi=new T.HemisphereLight('#CFE8FF','#9A8A5A',1.75);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0006;sol.shadow.normalBias=.06;esc.add(sol,sol.target,hemi);
 const cie=cielo(esc);pueblo().monta(esc);let conPisa=0;
 const HX={dia:{s:'#FFF1D6',si:3.4,h:'#CFE8FF',hs:'#9A8A5A',hi:1.75,a:'#2E86E8',b:'#C9EAFF',f:'#CFE6FA',nube:'#fff',tinte:'#fff',d:[46,50,24]},
  noche:{s:'#A9BEFF',si:1.5,h:'#7F93E0',hs:'#3A3560',hi:1.25,a:'#0B1238',b:'#3D4A9A',f:'#2E3878',nube:'#5C69B0',tinte:'#B9C2F2',d:[-30,52,30]},
+ cueva:{s:'#FFD29A',si:2.5,h:'#A8CDB8',hs:'#6A4E38',hi:1.5,a:'#0A0D0A',b:'#0A0D0A',f:'#0A0D0A',nube:'#0A0D0A',tinte:'#F3DDC2',d:[8,40,30]},
+ oscura:{s:'#7FA6D8',si:.9,h:'#5E7CB0',hs:'#1A2236',hi:.95,a:'#040605',b:'#040605',f:'#040605',nube:'#040605',tinte:'#8C9ABB',d:[8,40,30]},
+ sala:{s:'#FFE9C2',si:2.9,h:'#C4D4F0',hs:'#6A5A5A',hi:1.45,a:'#0E1220',b:'#0E1220',f:'#0E1220',nube:'#0E1220',tinte:'#FFF0D8',d:[6,46,26]},
  tarde:{s:'#FFB26B',si:3.6,h:'#D9B8E8',hs:'#A8705A',hi:1.5,a:'#7C6BC9',b:'#FFC58F',f:'#F6C6A6',nube:'#FFDCC2',tinte:'#FFE6CC',d:[-50,34,30]}};
 entorno(R);
 let hora='';export function luz(h){const q=HX[h];if(hora===h)return;hora=h;sol.color.set(q.s);sol.intensity=q.si;hemi.color.set(q.h);hemi.groundColor.set(q.hs);hemi.intensity=q.hi;cie.mat.uniforms.a.value.set(q.a);cie.mat.uniforms.b.value.set(q.b);esc.fog.color.set(q.f);cie.nubes.forEach(n=>n.material.color.set(q.nube))}
@@ -49,4 +52,4 @@ export async function pinta(q,svg){ // q: {hora,cam:[x,y,z],ve:[x,y,z],fov,sombr
  for(const n in q.cosas||{})if(!cosas[n]){cosas[n]=cosas[q.cosas[n].n].clone();esc.add(cosas[n])}
  for(const n in cosas){const p=(q.cosas||{})[n];cosas[n].visible=!!p;if(p){cosas[n].position.set(p.x,p.y||0,p.z);cosas[n].rotation.set(p.rx||0,p.ry||0,p.rz||0);cosas[n].scale.setScalar(p.s||1)}}
  R.render(esc,cam);document.getElementById('s').innerHTML=svg||''}
-export const aPantalla=(x,y,z)=>{v.set(x,y,z).project(cam);return [(v.x+1)*540,(1-v.y)*960]};
+export const aPantalla=(x,y,z)=>{v.set(x,y,z).project(cam);return [(v.x+1)*W/2,(1-v.y)*H/2]};

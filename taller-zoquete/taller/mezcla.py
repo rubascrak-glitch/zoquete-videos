@@ -30,7 +30,7 @@ for i,(who,tx,_,gap,*cap) in enumerate(L):
     a,ru=pausas(a,.08 if who=='N' else .1)
     a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
     if who=='Z':a=a+.25*filt(a,[110,260],'band')
-    rm=np.sqrt(U(a**2,960))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
+    rm=np.sqrt(np.maximum(0,U(a**2,960)))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
     a=a/np.sqrt((a[abs(a)>.02]**2).mean())*.15;a=np.tanh(a*1.4)/1.4
     if who in getattr(G,'CORO',{}):                             # muchas gargantas
         b=a.copy()
@@ -84,8 +84,8 @@ def q(i,w=None):
     if isinstance(w,int):return tl[i]['words'][w]['t']
     return next(x['t'] for x in tl[i]['words'] if w in x['w'].lower())
 for i,x in enumerate(tl):
-    if x['who']=='Z':pon('whoosh',x['t0'],.4);pon('foley-wood-touch',x['t0']+.05,.4)
-    elif i:pon('whoosh',x['t0'],.26)
+    if x['who']=='Z' and not hasattr(G,'SINWH'):pon('whoosh',x['t0'],.4);pon('foley-wood-touch',x['t0']+.05,.4)
+    elif i and not hasattr(G,'SINWH'):pon('whoosh',x['t0'],.26)
 for c in G.SFX:
     n,i,w,off,g=c[:5]
     for r in range(c[5] if len(c)>5 else 1):pon(n,q(i,w)+off+r*(c[6] if len(c)>6 else 0),g)
@@ -97,7 +97,7 @@ if hasattr(G,'CTA'):                                          # cierre y aviso a
     if aviso>0:pon('swish-soft',aviso,.35);pon('click-snap-firm',aviso+.75,.45);pon('click-snap-firm',aviso+1.3,.45);pon('tone-ding-high',aviso+1.35,.2)
 # --- musica
 m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),duration=D+1);m=np.pad(m,(0,max(0,N-len(m))))[:N]
-lv=np.sqrt(U(m**2,SR))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],'band') # hueco para la voz
+lv=np.sqrt(np.maximum(0,U(m**2,SR)))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],'band') # hueco para la voz
 g=np.ones(N)
 for x,dx,y,dy in G.CALLA:g[int((q(*x)+dx)*SR):int((q(*y)+dy)*SR)]=.12
 e=U(abs(v),7200);g*=1-.5*np.clip(e/.05,0,1);g=U(g,2400);m*=g
