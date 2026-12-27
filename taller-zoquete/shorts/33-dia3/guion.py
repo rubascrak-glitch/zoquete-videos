@@ -14,7 +14,7 @@ L=[('N','Ayer éramos cuatrocientos ochenta. Hoy somos más de mil.',1,.06),
 ('N','El rastro de migas llega a la tapa.',1,.12),
 ('N','Y la mano ha dejado una lista. Kétchup, patatas, y un vecino.',1,.4),
 ('N','Si quieres salir, suscríbete, y comenta cómo te hago. Mañana, el día cuatro.',1,.25),
-('N','¿Ya lo pediste? ¡Para el vídeo, y búscate!',1,1.7),
+('N','Hoy salen cien vecinos. ¡Para el vídeo, y búscate!',1,3.6),
 ('M','¡Quiero al del tambor!',1,.3),
 ]
 
@@ -32,5 +32,5 @@ SFX=[('whoosh-fast-hard',0,None,0,.6),('pop',0,'hoy',.2,.55,14,.06),('impact-dee
 ('foley-card-slide',9,None,.1,.7),('crick',9,'fin',-.2,.6),
 ('bass-sub-drop-short',10,None,.05,.6),('foley-paper-slide',10,'lista',0,1),('writing-marker-write',10,'kétchup',-.05,.35),('writing-marker-write',10,'patatas',-.05,.35),('cinematic-slam-big',10,'vecino',-.25,.9),
 ('click-snap-firm',11,None,1.07,.9),('pop',11,'comenta',-.05,.55,8,.17),('impact-heavy-firm',11,'mañana',-.05,.9),
-('notification-success-sparkle',12,None,0,.6),('whoosh-fast-medium',12,'fin',-.3,.5),('whoosh-fast-medium',12,'fin',.7,.5),
+('notification-success-sparkle',12,None,0,.6),('whoosh-fast-medium',12,None,1.0,.42,4,1.14),
 ('impact-medium-firm',13,None,-.1,.22,4,.17),('mechanical-latch-heavy',13,None,-.1,.7),('digital-power-down',13,'tambor',.1,.5),('boom-hit-medium',13,'fin',.1,1)]
