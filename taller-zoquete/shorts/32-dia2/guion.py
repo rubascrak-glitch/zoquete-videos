@@ -15,8 +15,8 @@ L=[('N','Ayer este pueblo tenía doscientos vecinos. Hoy somos casi quinientos.'
 ('H','hus hus hus hus hus hus',1,.15),
 ('N','Pero con tanto meneo, la tapa se ha abierto más.',1,.12),
 ('N','Y una mano le ha robado la hamburguesa al repartidor.',1,.35),
-('N','¿Estás aquí? ¡Para el vídeo, y búscate!',1,1.2),
-('N','Si no estás, suscríbete, y comenta cómo te hago. Mañana, el día tres.',1,.3),
+('N','Si quieres salir, suscríbete, y comenta cómo te hago. Mañana, el día tres.',1,.3),
+('N','¿Ya lo pediste? ¡Para el vídeo, y búscate!',1,1.2),
 ('M','¿Y el kétchup?',1,.6)]
 HUS={10:1.6}
 AVISO=-1
@@ -33,6 +33,6 @@ SFX=[('whoosh-fast-hard',0,None,0,.6),('pop',0,'hoy',.25,.55,9,.09),('impact-dee
 ('impact-heavy-hard',9,'estruj',-.05,.8),('transform-stretch',10,None,.1,.6),
 ('mechanical-latch-heavy',11,'abierto',-.1,1),('boom-hit-medium',11,'abierto',-.05,.9),
 ('bass-sub-drop-short',12,None,.1,.7),('zip-in-hard',12,'mano',-.1,.8),('move-spring',12,'mano',.1,.6),('swish-hard',12,'hamburguesa',0,.9),('zip-out-hard',12,'hamburguesa',.7,.9),('splash',12,'hamburguesa',1.0,.6),
-('notification-success-sparkle',13,None,0,.6),('whoosh-fast-medium',13,'fin',0,.6),
-('click-snap-firm',14,None,1.07,.9),('pop',14,'comenta',-.05,.55,6,.22),('impact-heavy-firm',14,'mañana',-.05,.9),
+('notification-success-sparkle',14,None,0,.6),('whoosh-fast-medium',14,'fin',0,.6),
+('click-snap-firm',13,None,1.07,.9),('pop',13,'comenta',-.05,.55,6,.22),('impact-heavy-firm',13,'mañana',-.05,.9),
 ('mechanical-latch-heavy',15,None,-.1,.8),('boom-hit-medium',15,'fin',.1,1),('impact-heavy-hard',15,'fin',.12,.8)]
