@@ -141,40 +141,98 @@ def lazo(e):
 def paja(e):
     p=mat('paja','#DDBE7E',.8,bump=.9,bs=55);o=esfera(1);pone(o,p,e,(0,0,1.1),(R(6),0,0),(1.45,1.2,.09));o=esfera(1);pone(o,p,e,(0,.02,1.2),(R(6),0,0),(.78,.68,.55));pone(cil(.8,.78,.16,.03),TELA('cinta','#A8453A'),e,(0,0,1.25),(R(6),0,0),(1,.88,1))
 # ---- escena
-Z=bloque((-2.15,-.7,-.84),20,1.24,'pino',(.8,.3),'grito',26,((.46,1.0),(.3,1.05)),ry=-5,ojoz=.36,pr=.27);hoja(Z);gota(Z,-.86,.62,1.2)
-# pozo, bicho y mano
-g=bpy.data.objects.new('mano',None);C.objects.link(g);PX,PY,SU=2.75,1.6,-2.6
-G=mat('piel','#43902A',.5,.25,bump=.5,bs=7,sss=.2);G2=mat('una','#EFE6B8',.3,.5);PI=mat('piedra','#A39A8E',.85,bump=.9,bs=6)
-for k in range(16):
-    a=k*2*pi/16;pone(caja(.66,.42,.42,.09),PI,g,(PX+1.75*cos(a),PY+1.75*sin(a),SU+.16),(0,0,a+pi/2),tr=.035)
-pone(cil(1.6,1.6,.02,.002),mat('hondo','#1F5C12',.6,emi=.5),g,(PX,PY,SU+.02),tr=0)
-t=cil(1.75,1.75,.2,.06);pone(t,mat('tapa','#4A4F58',.45,bump=.6,bs=9,metal=.6),g,(PX+.75,PY+2.3,SU+1.35),(R(-66),0,R(-12)),tr=.05)
-o=esfera(1);pone(o,mat('bicho','#0F2409',.6,sheen=.4),g,(PX-.35,PY-.1,SU+.35),esc=(1.02,.9,1.0),tr=.05)
-for k in(-1,1):
-    x=PX-.35+k*.37;pone(esfera(.3),mat('ojob','#F2DC3A',.25,.5,emi=.9),g,(x,PY-.86,SU+.72),esc=(1,.35,1.05),tr=.03);pone(esfera(.1),mat('pupilab','#0A0A06',.2,.6),g,(x-.09,PY-.98,SU+.74),esc=(.75,.3,1.9),tr=0)
-    pone(caja(.62,.12,.17,.05),mat('cejab','#0A1A06',.7),g,(x,PY-1.0,SU+1.06),(0,R(k*-22),0),tr=0)
-tubo([(PX+.75,PY,SU-.4),(PX+1.5,PY-.5,-1.0),(PX+1.25,PY-1.3,.45),(PX+.05,PY-1.7,.98),(PX-.5,PY-1.75,.88)],.4,G,g,.055,(1.15,1,.95,.95,1.0))
-H0=Vector((PX-.62,PY-1.78,.82));pone(esfera(.62),G,g,H0,(0,R(18),0),(1.05,.8,.86),tr=.055)
-for dx,dz,ex,ez,dy,rr in((-.30,.38,-1.62,.62,-.1,.2),(-.42,.1,-1.95,-.12,-.32,.215),(-.34,-.2,-1.62,-.95,-.3,.21),(.05,-.4,-.55,-1.28,-.35,.215)):
-    a=H0+Vector((dx,dy,dz));b=H0+Vector((ex,dy-.12,ez));m=(a+b)/2+Vector((-.12,-.28,.34 if ez>-1 else -.02))
-    c=b+Vector((-.12,.06,-.34));tubo([a,m,b,c],rr,G,g,.05,(1.1,1.12,1.0,.88));pone(esfera(rr*.9),G,g,c,tr=.05)
+ZX,ZZ,ZS=2.1,.42,1.5
+Z=bloque((ZX,0,ZZ),-6,ZS,'pino',(-.62,-.62),'grito',23,((.34,1.0),(.42,1.02)),ry=9,ojoz=.2,pr=.25);hoja(Z);gota(Z,.86,.66,1.3);gota(Z,-.9,.7,1.0)
+G=mat('piel','#3F9A22',.48,.3,bump=.5,bs=7,sss=.2);G2=mat('una','#F1E8BC',.3,.5);PI=mat('piedra','#A79C90',.85,bump=.9,bs=6)
+g=bpy.data.objects.new('mano',None);C.objects.link(g);g.location=(ZX-.1,0,ZZ-.12);g.scale=(1.22,)*3;g.rotation_euler=(0,R(7),0)
+pone(esfera(1),G,g,(0,.1,-2.6),esc=(1.7,1.2,1.15))
+for x,z,q,inc in((-1.42,-.5,.3,.3),(-.52,-1.12,.32,.1),(.44,-1.14,.32,-.08),(1.4,-.45,.3,-.3)):
+    K=(z-2.6)/2
+    tubo([(x*.8,-.6,-3.1),(x*1.0,-1.45,K-.42),(x*1.04,-1.74,K+.12),(x+inc*.35,-1.58,z-.42),(x+inc,-1.2,z)],q,G,g,.055,(1.2,1.02,1.16,1.0,.88))
+    pone(esfera(q*.89),G,g,(x+inc,-1.2,z),tr=.055);pone(esfera(q*1.14),G,g,(x*1.04,-1.72,K+.12),tr=0)
     u=esfera(1)
     for v in u.data.vertices:
-        k=(v.co.z+1)/2;v.co.x*=(1-k)**.55*1.25;v.co.y*=(1-k)**.55*1.25
-    pone(u,G2,g,c+Vector((-.03,-.05,-.22)),(R(180),R(-10),0),(.14,.12,.24),tr=.035)
+        k=(v.co.z+1)/2;v.co.x*=(1-k)**.55*1.25;v.co.y*=(1-k)**.55*1.25;v.co.y+=.5*k*k
+    pone(u,G2,g,(x+inc*1.02,-1.38,z+.18),(R(-8),R(inc*46),0),(.18,.12,.3),tr=.04)
+# pozo con el bicho dentro
+b=bpy.data.objects.new('bicho',None);C.objects.link(b);WX,WY,WR,WQ=.25,1.0,4.05,2.55
+for fila,(zz,hh) in enumerate(((-2.6,.5),(-2.07,.5))):
+    for k in range(24):
+        a=(k+fila*.5)*2*pi/24;pone(caja(.94,.5,hh,.09),PI,b,(WX+WR*cos(a),WY+WQ*sin(a),zz),(R(random.uniform(-4,4)),0,math.atan2(WQ*cos(a),-WR*sin(a))),tr=.045)
+pone(cil(1,1,.02,.002),mat('hondo','#1F6A10',.6,emi=.9),b,(WX,WY,-2.45),(0,0,0),(3.8,2.3,1),tr=0)
+BI=mat('bichop','#235C17',.55,.2,bump=.5,bs=6,sss=.15);BX,BY,BZ=-1.72,.15,-1.12
+pone(esfera(1),BI,b,(BX,BY,BZ),esc=(1.55,1.2,1.42),tr=.06)
+for k,h in((-.95,.95),(-.35,1.3),(.3,1.32),(.9,1.0)):
+    u=cil(.17,.01,.5,.005);pone(u,G2 if 0 else mat('puas','#6FBF2E',.5),b,(BX+k*1.05,BY-.1,BZ+h+.18),(0,R(k*32),0),tr=.045)
+BY0=BY-1.18
+for k in(-1,1):
+    x=BX+k*.52;pone(losa(el(0,0,.47,.47),.03,.01),NEG,b,(x,BY0+.12,BZ+.45),FR,tr=0);pone(esfera(.42),mat('ojob','#FFE23A',.25,.5,emi=.55),b,(x,BY0+.1,BZ+.45),esc=(1,.4,1),tr=0)
+    pone(esfera(.13),mat('pupilab','#0A0A06',.2,.6),b,(x+.17,BY0-.05,BZ+.6),esc=(.8,.35,1.7),tr=0);pone(caja(1.0,.2,.24,.08),mat('cejab','#123508',.7),b,(x,BY0-.08,BZ+.86),(0,R(k*-24),0),tr=.04)
+bo=[(-.98,.1),(-.6,-.02),(0,-.07),(.6,-.02),(.98,.1),(.86,-.38),(.5,-.72),(0,-.84),(-.5,-.72),(-.86,-.38)]
+bo=list(Polygon(bo).buffer(.05).simplify(.01).exterior.coords)[:-1];MB=lambda q:[(x+BX,z+BZ-.12) for x,z in q];pieza(MB(bo),mat('fauce','#4A0A14',.6,emi=.05),b,BY0+.02,.02,.01,.06)
+PB=Polygon(bo).buffer(-.01)
+for arr in(1,0):
+    for k in range(6 if arr else 5):
+        x=(-.85+k*.34) if arr else(-.66+k*.33);t=[(x-.17,.3),(x+.17,.3),(x+.17,-.02-.05*(1-abs(x))),(x,-.36),(x-.17,-.02-.05*(1-abs(x)))] if arr else[(x-.17,-1.2),(x+.17,-1.2),(x+.17,-.68+.25*x*x),(x,-.42+.2*x*x),(x-.17,-.68+.25*x*x)]
+        q=PB.intersection(Polygon(t))
+        if q.area>.01 and q.geom_type=='Polygon':pieza(MB(list(q.exterior.coords)[:-1]),mat('colmillo','#FBF4DA',.3,.4),b,BY0-.03,.03,.015,.018)
+t=cil(2.5,2.5,.26,.07);pone(t,mat('tapa','#59606C',.45,bump=.6,bs=9,metal=.5),b,(WX-3.6,WY+3.1,-1.2),(R(-64),0,R(24)),tr=.055)
+for k in range(15):  # piedras que saltan
+    a=random.uniform(0,2*pi);d=random.uniform(2.3,3.6);q=random.uniform(.08,.22);z=random.uniform(-1.7,.6);x=WX+d*cos(a)*1.1
+    if -3.6<x<0 and z>-1.2 or abs(x-ZX)<1.9 and z>-1.6:continue
+    pone(caja(q*1.3,q,q*1.1,q*.25),PI,b,(x,-.6+random.uniform(-.8,1.4),z),[random.uniform(0,3) for _ in'xyz'],tr=.035)
 # pueblo
-MU_=mat('muro','#EDE3D0',.9,bump=.4,bs=12);TE=mat('teja','#B4573C',.8,bump=.8,bs=16);VE=mat('ventana','#3B4A5E',.2);PU=mat('puerta','#6B4630',.7);AR=mat('arbol','#5B8A3C',.8,bump=1,bs=4);ST=mat('suelo','#B9A78E',.9,bump=.8,bs=5)
+MU_=mat('muro','#F1E4CC',.9,bump=.35,bs=10);am=mat('muro2','#F0C476',.9,bump=.35,bs=10);ro=mat('muro3','#EBA58A',.9,bump=.35,bs=10);az=mat('muro4','#A9CFE0',.9,bump=.35,bs=10)
+TE=mat('teja','#C2512F',.7);TE2=mat('teja2','#A63F24',.7);VE=mat('ventana','#2F4A66',.12,.6);PU=mat('puerta','#7A4526',.6);MAR=mat('marco','#FBF4E6',.6);PIE=mat('zocalo','#B5A48E',.9,bump=.8,bs=7);TI=mat('maceta','#A6522F',.7)
+FL=[mat('flor'+c,c,.6) for c in('#E8437A','#F6C531','#E5432F','#F08CC0')];VEc=[mat('contra'+c,c,.6) for c in('#2F8F7A','#2E6FB0','#B8402E','#4E8F3A')]
 W=bpy.data.objects.new('pueblo',None);C.objects.link(W)
-o=malla(bpy.ops.mesh.primitive_plane_add,size=160);pone(o,ST,W,(0,40,-2.6),tr=0)
-def casa(x,y,a,h,p,m=MU_):
-    pone(caja(a,p,h,.06),m,W,(x,y,h/2-2.6),tr=0);b=bpy.data.meshes.new('t');q=a/2+.35;w=p/2+.35;b.from_pydata([(-q,-w,0),(q,-w,0),(q,w,0),(-q,w,0),(-q,0,1.7),(q,0,1.7)],[],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5),(0,3,2,1)]);t=bpy.data.objects.new('t',b);C.objects.link(t);pone(t,TE,W,(x,y,h-2.6),tr=0,liso=0)
-    for i in range(int(a//1.9)):
-        for j in range(int(h//2.3)):pone(caja(.75,.2,1.05,.03),VE if j or i%3 else PU,W,(x-a/2+1.2+i*1.9,y-p/2,-1.5+j*2.3),tr=0)
-am=mat('muro2','#E3C9A0',.9,bump=.4,bs=12);ro=mat('muro3','#D9B7A2',.9,bump=.4,bs=12)
-casa(-11.5,13,7,6.2,6,am);casa(11.5,13,7,5.8,6);casa(-5.6,21,5.2,4.6,5);casa(6.6,21,5.4,5,5,ro);casa(-1.0,30,4.6,4.4,4,am);casa(-14,26,8,7,6,ro);casa(14,26,8,7.4,6,am)
-pone(caja(2.6,2.6,7.4,.08),MU_,W,(2.4,25,1.1),tr=0);pone(cil(.62,.62,.12),mat('reloj','#F6F0E0',.4),W,(2.4,23.6,3.6),FR,tr=0);pone(caja(.09,.1,.5,.01),NEG,W,(2.4,23.5,3.8),tr=0);pone(caja(.36,.1,.09,.01),NEG,W,(2.55,23.5,3.6),tr=0);t=cil(2.1,.02,2.0,.01);pone(t,TE,W,(2.4,25,5.8),(0,0,R(45)),tr=0)
-for x,y,z,r in((-7.8,10,.2,1.7),(-9,10.6,-.6,1.4),(8,10,.1,1.7),(9.2,10.5,-.7,1.4),(-3.3,19,-.4,1.3),(4,19,-.5,1.2)):pone(esfera(r),AR,W,(x,y,z),tr=0)
-for x,y,r in((-30,75,16),(5,90,22),(38,78,17)):pone(esfera(r),mat('monte','#7D9A6A',.95),W,(x,y,-10),esc=(1.6,1,.9),tr=0)
+def empedrado():
+    m=bpy.data.materials.new('suelo');m.use_nodes=True;N=m.node_tree;L=N.links;p=N.nodes['Principled BSDF'];nn=lambda t:N.nodes.new('ShaderNode'+t);q=nn('TexCoord');v=nn('TexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=1.25;c=nn('TexVoronoi');c.inputs['Scale'].default_value=1.25;L.new(q.outputs['Object'],v.inputs['Vector']);L.new(q.outputs['Object'],c.inputs['Vector'])
+    e=nn('ValToRGB');e.color_ramp.elements[0].position=.02;e.color_ramp.elements[0].color=lin('#C4AE94');e.color_ramp.elements[1].position=.09;e.color_ramp.elements[1].color=(1,1,1,1);L.new(v.outputs['Distance'],e.inputs[0])
+    sp=nn('SeparateColor');L.new(c.outputs['Color'],sp.inputs[0]);t=nn('ValToRGB');t.color_ramp.elements[0].color=lin('#C9A57C');t.color_ramp.elements[1].color=lin('#EACB9E');L.new(sp.outputs[0],t.inputs[0])
+    x=nn('Mix');x.data_type='RGBA';x.blend_type='MULTIPLY';x.inputs[0].default_value=1;L.new(t.outputs[0],x.inputs[6]);L.new(e.outputs[0],x.inputs[7]);L.new(x.outputs[2],p.inputs['Base Color']);p.inputs['Roughness'].default_value=.8;b=nn('Bump');b.inputs['Strength'].default_value=.35;b.inputs['Distance'].default_value=.08;L.new(e.outputs[0],b.inputs['Height']);L.new(b.outputs[0],p.inputs['Normal']);return m
+o=malla(bpy.ops.mesh.primitive_plane_add,size=160);pone(o,empedrado(),W,(0,40,-2.6),tr=0)
+UE=None
+def teja_fila(x,y,z,largo,ang):
+    pone(malla(bpy.ops.mesh.primitive_cylinder_add,vertices=14,radius=.17,depth=largo),TE if int(x*7)%2 else TE2,W,(x,y,z),(ang,0,0),tr=0)
+def ventana(x,y,z,k,fl=1):
+    pone(caja(1.0,.16,1.3,.03),MAR,W,(x,y-.02,z),tr=0);pone(caja(.76,.1,1.06,.02),VE,W,(x,y-.1,z),tr=0);pone(caja(.07,.06,1.06,.01),MAR,W,(x,y-.17,z),tr=0);pone(caja(.76,.06,.07,.01),MAR,W,(x,y-.17,z+.1),tr=0)
+    for q in(-1,1):pone(caja(.42,.1,1.3,.03),VEc[k%4],W,(x+q*.76,y-.08,z),tr=0)
+    if fl:
+        pone(caja(1.1,.34,.26,.05),TI,W,(x,y-.28,z-.76),tr=0)
+        for q in range(5):pone(esfera(.17),FL[(q+k)%4] if q%2==0 else mat('verde','#4F9A33',.7),W,(x-.42+q*.21,y-.32,z-.54+.05*(q%2)),tr=0)
+def casa(x,y,a,h,p,m=MU_,k=0):
+    pone(caja(a,p,h,.06),m,W,(x,y,h/2-2.6),tr=0);pone(caja(a+.12,p+.12,.7,.05),PIE,W,(x,y,-2.25),tr=0);q=a/2+.4;w=p/2+.45;al=2.0;b=bpy.data.meshes.new('t');b.from_pydata([(-q+.1,-w,0),(q-.1,-w,0),(q-.1,w,0),(-q+.1,w,0),(-q+.1,0,al),(q-.1,0,al)],[],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5),(0,3,2,1)]);t=bpy.data.objects.new('t',b);C.objects.link(t);pone(t,TE2,W,(x,y,h-2.6),tr=0,liso=0)
+    lg=math.hypot(w,al);an=math.atan2(al,w);n=int(2*q/.36)
+    for i in range(n+1):teja_fila(x-q+i*2*q/n,y-w/2-.03,h-2.6+al/2+.05,lg+.15,-(pi/2-an))
+    pone(caja(.7,.7,1.6,.05),PIE,W,(x+a*.27,y+.3,h-2.6+al+.1),tr=0)
+    n=max(2,int(a//2.3))
+    for i in range(n):
+        xx=x-a/2+a*(i+.5)/n
+        for j in range(max(1,int(h//2.6))):
+            if j==0 and i==n//2:pone(caja(1.35,.16,2.25,.05),MAR,W,(xx,y-p/2-.02,-1.5),tr=0);pone(caja(1.08,.14,2.05,.05),PU,W,(xx,y-p/2-.1,-1.55),tr=0);pone(esfera(.07),mat('oro','#E8B73A',.28,.3,metal=.75),W,(xx+.36,y-p/2-.22,-1.5),tr=0)
+            else:ventana(xx,y-p/2,-1.05+j*2.55,k+i)
+casa(-11.8,13,7.6,6.0,6,am,1);casa(12.2,14,7.6,4.6,6,ro,2);casa(-5.4,20,5.2,4.6,5,MU_,3);casa(1.2,24,5.6,4.4,5,az,0);casa(7.4,22,5.2,4.8,5,am,1);casa(-13.5,27,8,8,6,ro,0)
+# torre del reloj
+tx,ty=16.6,27
+pone(caja(3.4,3.4,10.5,.08),MU_,W,(tx,ty,2.6),tr=0);pone(caja(3.8,3.8,.4,.08),PIE,W,(tx,ty,7.8),tr=0);b=bpy.data.meshes.new('p');b.from_pydata([(-2.1,-2.1,0),(2.1,-2.1,0),(2.1,2.1,0),(-2.1,2.1,0),(0,0,3.4)],[],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)]);t=bpy.data.objects.new('p',b);C.objects.link(t);pone(t,mat('verdet','#2F8F6A',.5),W,(tx,ty,8.0),tr=0,liso=0)
+pone(cil(1.15,1.15,.16),mat('oro','#E8B73A',.28,.3,metal=.75),W,(tx,ty-1.75,5.7),FR,tr=0);pone(cil(1.0,1.0,.2),MAR,W,(tx,ty-1.8,5.7),FR,tr=0);pone(caja(.13,.1,.8,.02),NEG,W,(tx,ty-1.95,6.0),tr=0);pone(caja(.6,.1,.13,.02),NEG,W,(tx+.25,ty-1.95,5.7),tr=0)
+# arboles, farolas, banderines y montes
+hv=[mat('copa'+c,c,.75,bump=1,bs=5) for c in('#4C8F3A','#5FA448','#3E7C34')]
+def arbol(x,y,q):
+    tubo([(x,y,-2.6),(x+.08,y,-1.4),(x,y,-.4)],.22*q,PU,W,tr=0)
+    for k in range(13):
+        a=k*2.4;d=.95*q*math.sqrt((k%7)/7);pone(esfera(random.uniform(.55,.85)*q),hv[k%3],W,(x+d*cos(a),y+d*sin(a)*.8,.35*q+random.uniform(-.55,.9)*q),tr=0)
+for a in((-8.3,9.6,1.35),(9.0,10.2,1.35),(-2.6,17.5,1.1),(4.4,19.5,1.1),(11.6,9.4,1.0)):arbol(*a)
+def farola(x,y):
+    h=mat('hierro','#2A2F38',.4,.3,metal=.5);tubo([(x,y,-2.6),(x,y,0),(x,y,1.5)],.09,h,W,tr=0);pone(cil(.26,.36,.62,.03),mat('luz','#FFE6A0',.4,emi=.9),W,(x,y,1.8),tr=0);pone(cil(.48,.05,.32,.02),h,W,(x,y,2.26),tr=0)
+farola(-5.0,9.0);farola(6.3,9.2)
+def cuerda(a,b,n,cae):
+    a,b=Vector(a),Vector(b);f=lambda t:a.lerp(b,t)+Vector((0,0,-cae*4*t*(1-t)));tubo([f(k/8) for k in range(9)],.03,mat('cuerda','#5A4634',.8),W,tr=0);cc=('#E5432F','#F6C531','#2E8BD8','#3FA64A','#F27AB0')
+    for k in range(n):
+        o=f((k+.5)/n);pone(losa([(-.3,0),(.3,0),(0,-.62)],.012,.004),mat('ban'+cc[k%5],cc[k%5],.7,sheen=.3),W,o,(pi/2,0,random.uniform(-.25,.25)),tr=0)
+cuerda((-9.5,9.9,4.3),(9.8,10.5,3.9),24,1.5);cuerda((4.0,13,4.6),(16,13,6.0),13,1.1)
+for x,y,q,c in((-32,80,17,'#6FA05A'),(8,95,24,'#8DB37A'),(40,82,19,'#7DAA66')):pone(esfera(q),mat('monte'+c,c,.95),W,(x,y,-9),esc=(1.6,1,.9),tr=0)
 # trazo negro exterior
 bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
 for o,t in TRAZO:
@@ -187,15 +245,15 @@ for o,t in TRAZO:
 # luz
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;N=w.node_tree;L=N.links;bg=N.nodes['Background'];tc=N.nodes.new('ShaderNodeTexCoord');sp=N.nodes.new('ShaderNodeSeparateXYZ');r=N.nodes.new('ShaderNodeValToRGB');L.new(tc.outputs['Generated'],sp.inputs[0]);L.new(sp.outputs['Z'],r.inputs[0])
 r.color_ramp.elements[0].position=0;r.color_ramp.elements[0].color=lin('#A9D0EA');r.color_ramp.elements[1].position=.42;r.color_ramp.elements[1].color=lin('#2C76C2')
-mp=N.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(2.6,2.6,7);nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=1.5;nz.inputs['Detail'].default_value=6;cr=N.nodes.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.52;cr.color_ramp.elements[1].position=.68;mx=N.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[7].default_value=(1,.98,.95,1)
+mp=N.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(2.2,2.2,5.2);nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=1.5;nz.inputs['Detail'].default_value=6;cr=N.nodes.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.5;cr.color_ramp.elements[1].position=.6;mx=N.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[7].default_value=(1,.98,.95,1)
 L.new(tc.outputs['Generated'],mp.inputs[0]);L.new(mp.outputs[0],nz.inputs[0]);L.new(nz.outputs[0],cr.inputs[0]);L.new(cr.outputs[0],mx.inputs[0]);L.new(r.outputs[0],mx.inputs[6]);L.new(mx.outputs[2],bg.inputs[0]);bg.inputs[1].default_value=.95
 def sol(e,rot,c,an):
     l=bpy.data.lights.new('s','SUN');l.energy=e;l.color=lin(c)[:3];l.angle=R(an);o=bpy.data.objects.new('s',l);C.objects.link(o);o.rotation_euler=[R(x) for x in rot];return o
 sol(3.9,(48,0,-34),'#FFE9C8',5)
 def area(loc,e,t,c,al=(0,0,0)):
     l=bpy.data.lights.new('a','AREA');l.energy=e;l.size=t;l.color=lin(c)[:3];o=bpy.data.objects.new('a',l);C.objects.link(o);o.location=loc;o.rotation_euler=(Vector(al)-Vector(loc)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
-area((5.5,5,5.5),650,2.5,'#FFD9A0');area((-5.5,5.5,5),420,2.5,'#FFE6C0');area((0,-9,1.5),130,5,'#FFFFFF');area((PX,PY-.2,SU+.3),170,1.6,'#8CFF4A',(PX,PY-.6,4))
-cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);C.objects.link(co);S.camera=co;co.location=(0,-10.2,.7);co.rotation_euler=(R(88),0,0);cd.lens=37.5;cd.dof.use_dof=True;cd.dof.focus_distance=9.0;cd.dof.aperture_fstop=2.0;cd.clip_end=400
+area((5.5,5,5.5),650,2.5,'#FFD9A0');area((-5.5,5.5,5),420,2.5,'#FFE6C0');area((0,-9,1.5),130,5,'#FFFFFF');area((WX,WY-.4,-2.3),420,2.2,'#7CFF3A',(WX,WY-1.2,4));area((ZX+3.2,3.4,3.6),520,1.6,'#FFC98A',(ZX,0,.5))
+cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);C.objects.link(co);S.camera=co;co.location=(0,-10.2,.55);co.rotation_euler=(R(88.6),0,0);cd.lens=33.5;cd.dof.use_dof=True;cd.dof.focus_distance=9.0;cd.dof.aperture_fstop=.75;cd.clip_end=400
 S.render.engine='CYCLES';cy=S.cycles;cy.samples=MU;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.max_bounces=6;cy.transparent_max_bounces=24;cy.caustics_reflective=cy.caustics_refractive=False
 try:cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE'
 except Exception as x:print('sin filtro',x)
