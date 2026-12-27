@@ -413,30 +413,36 @@ const {cosas:_c}=await import('/teatro.js');for(const n of['cueva','tunel','sala
 const CAMS=[];const lejos=(i,g)=>{if(!g.length)return g;const a=A[i][0]+.06,b=(A[i+1]?.[0]||TL.D)-.06;CAMS[i]??=[0,.25,.5,.75,1].map(k=>{const t=a+(b-a)*k;return A[i][1](t,t-A[i][0]).cam});return g.filter(p=>CAMS[i].every(c=>Math.hypot(p.x-c[0],p.z-c[2])>6.4||c[1]>5))};
 window.draw=async t=>{let i=A.length-1;while(i>0&&t<A[i][0])i--;const u=t-A[i][0],q=A[i][1](t,u);if(q.gente)q.gente=lejos(i,q.gente);if(q.hora==='oscura'&&q.cosas)delete q.cosas.notas;await pinta({t,sube:0,...q},vinh+(/limpio/.test(location.search)?'':(q.svg||'')+subh(t)))};window.listo=1;
 const {cosas}=await import('/teatro.js');window.prueba=()=>{const e={};for(let t=0;t<TL.D;t+=.1){let i=A.length-1;while(i>0&&t<A[i][0])i--;try{const q=A[i][1](t,t-A[i][0]);subh(t);const m=(k,v)=>{e[k]??=t.toFixed(1)+' '+String(v).slice(0,90)};for(const v of[...q.cam,...q.ve])if(!isFinite(v))m('camara',v);for(const c of q.actores||[]){if(/undefined|NaN/.test(c.svg))m('svg '+c.id+' '+c.svg.match(/.{30}(undefined|NaN)/)[0],'');for(const k of['x','y','z','s'])if(c[k]!==undefined&&!isFinite(c[k]))m(c.id+k,c[k])}if(/undefined|NaN/.test(q.svg||''))m('rotulo',q.svg.match(/.{0,40}(undefined|NaN).{20}/)[0]);for(const n in q.cosas||{})if(q.cosas[n]&&!cosas[n]&&!cosas[q.cosas[n].n])m('cosa '+n,'')}catch(x){e[x.message]??=t.toFixed(1)}}return e};
-const TXT=(s,x,y,z,c,r=-3,k='#0B0720')=>`<g transform="translate(${x} ${y}) rotate(${r})"><text text-anchor="middle" font-family="B" font-size="${z}" fill="${c}" stroke="${k}" stroke-width="${z*.2}" stroke-linejoin="round" paint-order="stroke">${s}</text></g>`;
-const tr=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const V1='#46C81E',V2='#A8FF4A',VO='#0C1A06';
-// miniatura: fondo 3D de noche, oscuro y desenfocado; delante, los personajes con luz propia
-const HX=1290,HY=985;
-const DEFS=`<defs><radialGradient id="vg" gradientUnits="userSpaceOnUse" cx="${HX}" cy="620" r="1250"><stop offset="0" stop-color="#0A0630" stop-opacity="0"/><stop offset=".45" stop-color="#0A0630" stop-opacity=".28"/><stop offset="1" stop-color="#05021C" stop-opacity=".93"/></radialGradient>
-<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="${HX}" cy="${HY-60}" r="820"><stop offset="0" stop-color="#B6FF3C" stop-opacity=".95"/><stop offset=".3" stop-color="#4FE01E" stop-opacity=".62"/><stop offset="1" stop-color="#1FA81E" stop-opacity="0"/></radialGradient>
-<linearGradient id="hz" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C8FF5A" stop-opacity=".75"/><stop offset="1" stop-color="#5DFF2A" stop-opacity="0"/></linearGradient>
-<radialGradient id="in" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#7DFF2A"/><stop offset="1" stop-color="#0E4A0A"/></radialGradient>
-<filter id="hv" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#D9FF7A" flood-opacity=".95"/></filter><filter id="ho" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="13" flood-color="#FFD98A" flood-opacity=".9"/></filter></defs>`;
-const AGUJ=`<ellipse cx="${HX}" cy="${HY}" rx="500" ry="112" fill="#0B0720"/><ellipse cx="${HX}" cy="${HY-6}" rx="482" ry="98" fill="#8C86B8"/><ellipse cx="${HX}" cy="${HY+4}" rx="415" ry="72" fill="url(#in)" stroke="#0B0720" stroke-width="14"/>`;
-const OJOS=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-190 90C-190 -120 190 -120 190 90Q0 150 -190 90Z" fill="#041003"/><circle cx="-72" cy="-8" r="54" fill="#FFF23C"/><circle cx="72" cy="-8" r="54" fill="#FFF23C"/><ellipse cx="-60" cy="-14" rx="17" ry="40" fill="#041003"/><ellipse cx="60" cy="-14" rx="17" ry="40" fill="#041003"/><path d="M-140 -76L-20 -34M140 -76L20 -34" stroke="#041003" stroke-width="30" stroke-linecap="round"/></g>`;
-const PX=1310,PY=556,PS=1.1,PR=8;
-const dedos=[[-250,150,-150,96,-88,104],[-262,196,-110,168,40,186],[-250,240,-90,246,62,232]];
-const BRAZO=(()=>{const d=`M${HX+20} ${HY+20}C${HX-120} ${HY-150} ${HX-520} ${HY-60} ${PX-335} ${PY+165}`;return tr(d,VO,176)+tr(d,V1,138)+tr(d,V2,26)})();
-const MANO=dedos.map(([a,b,c,e,f,g])=>{const d=`M${a} ${b}Q${c} ${e} ${f} ${g}`;return tr(d,VO,70)+tr(d,V1,48)+`<circle cx="${f}" cy="${g}" r="13" fill="#F3FF8A"/>`}).join('')+`<ellipse cx="-262" cy="196" rx="70" ry="86" fill="${V1}"/>`;
-const PALMA=`<ellipse cx="-262" cy="196" rx="86" ry="102" fill="${VO}"/>`;
-const rayo=[...Array(3)].map((_,i)=>'').join('');
-const CARTEL=`<g transform="translate(1705 322) rotate(5)"><path d="M-60 60L-150 175L20 70Z" fill="#fff" stroke="#0B0720" stroke-width="14" stroke-linejoin="round"/><rect x="-190" y="-68" width="380" height="136" rx="30" fill="#fff" stroke="#0B0720" stroke-width="14"/><text y="30" text-anchor="middle" font-family="B" font-size="86" fill="#E2142D">PERIKO</text></g>`;
-const EPI=`<g transform="translate(262 1000) rotate(-3)"><rect x="-215" y="-62" width="430" height="112" rx="28" fill="#E2142D" stroke="#fff" stroke-width="9"/><text y="20" text-anchor="middle" font-family="B" font-size="60" fill="#fff">EPISODIO 1</text></g>`;
-const MIN={1:{hora:'noche',cam:[0,2.6,-41.5],ve:[-.6,3.1,-58],fov:40,actores:[],cosas:{}}};
-const CAPA=DEFS+`<rect width="1920" height="1080" fill="url(#vg)"/><path d="M${HX-415} ${HY}L${HX-760} 0H${HX+760}L${HX+415} ${HY}Z" fill="url(#hz)" opacity=".55"/><rect width="1920" height="1080" fill="url(#gl)" opacity=".8"/>`+AGUJ+OJOS(HX+262,HY-58,.82)
-+`<g filter="url(#hv)">`+BRAZO+`<g transform="translate(${PX} ${PY}) rotate(${PR}) scale(${PS})">`+PALMA+zq({...PE,mouth:'o',lid:0,px:-.1,py:.75,browL:-24,browR:-22,armL:[-125,-150],armR:[125,-150],sweat:.35})+MANO+`</g></g>`
-+`<path d="M${HX-415} ${HY+4}A415 72 0 0 0 ${HX+415} ${HY+4}L${HX+482} ${HY}A482 98 0 0 1 ${HX-482} ${HY}Z" fill="#A9A3D6" stroke="#0B0720" stroke-width="12"/>`
-+`<g filter="url(#ho)" transform="translate(400 690) rotate(-5) scale(1.2)">`+zq({...ZO,mouth:'o',lid:0,px:1,py:-.1,browL:-22,browR:-16,armL:[-120,-130],armR:[75,-20]})+`</g>`
-+TXT('¡SE LO LLEVA!',830,212,212,'#FFE11F',-2.5)+CARTEL+EPI;
-window.draw=async t=>{await pinta({t,sube:0,...MIN[t]},CAPA);document.querySelector('#c').style.filter='blur(5px) brightness(.62) saturate(.85) contrast(1.1)'};
+// Estilo de miniatura: de dia, colores vivos, una cara enorme en el centro, vecinos a los lados y volumen de muñeco.
+// Se pega al final de una escena3d.js que ya tenga zq, CARA, pinta y act2.
+const FILTRO=`<filter id="vol" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 2.2 2.2 0 -.72" result="m0"/><feGaussianBlur in="m0" stdDeviation="17" result="m1"/><feGaussianBlur in="m0" stdDeviation="5" result="m2"/><feComposite in="m1" in2="m2" operator="arithmetic" k2=".72" k3=".28" result="alt"/>
+<feDiffuseLighting in="alt" surfaceScale="30" diffuseConstant="1.18" lighting-color="#FFF6E6" result="dif"><feDistantLight azimuth="236" elevation="56"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.12" k2=".04" result="col"/>
+<feSpecularLighting in="alt" surfaceScale="26" specularConstant=".62" specularExponent="22" lighting-color="#fff" result="sp0"><feDistantLight azimuth="232" elevation="50"/></feSpecularLighting><feComposite in="sp0" in2="SourceAlpha" operator="in" result="sp"/>
+<feComposite in="col" in2="sp" operator="arithmetic" k2="1" k3=".5" result="luz"/>
+<feMorphology in="SourceAlpha" operator="dilate" radius="6" result="g0"/><feFlood flood-color="#120603"/><feComposite in2="g0" operator="in" result="borde"/>
+<feGaussianBlur in="g0" stdDeviation="16" result="s0"/><feOffset in="s0" dx="10" dy="16" result="s1"/><feFlood flood-color="#1A0A20" flood-opacity=".55"/><feComposite in2="s1" operator="in" result="som"/>
+<feMerge><feMergeNode in="som"/><feMergeNode in="borde"/><feMergeNode in="luz"/></feMerge></filter>`;
+const TM=(s,x,y,z)=>`<g transform="translate(${x} ${y})" font-family="B" font-size="${z}" text-anchor="middle"><text y="${z*.07}" fill="#000" stroke="#000" stroke-width="${z*.27}" stroke-linejoin="round" opacity=".55">${s.replace(/fill="[^"]*"/g,'')}</text><text fill="#fff" stroke="#000" stroke-width="${z*.24}" stroke-linejoin="round" paint-order="stroke">${s}</text></g>`;
+// cara de susto: pupilas pequeñas, cejas de miedo y boca abierta con dientes y lengua
+CARA.grito=()=>`<clipPath id="gri"><path d="M6 64C96 64 112 214 6 216-100 214-84 64 6 64Z"/></clipPath><path d="M6 64C96 64 112 214 6 216-100 214-84 64 6 64Z" fill="#7A0F1E"/><g clip-path="url(#gri)"><rect x="-90" y="50" width="200" height="46" fill="#fff"/><ellipse cx="8" cy="216" rx="58" ry="40" fill="#FF5E6C"/></g><path d="M6 64C96 64 112 214 6 216-100 214-84 64 6 64Z" fill="none" ${st(15)}/>`;
+CARA.bigotin=()=>`<g transform="translate(0 -26) scale(1 .8)">${CARA.bigote()}</g>`;
+const susto=(q,r=21)=>zq(q).replace(/r="35" fill/g,`r="${r}" fill`).replace(/r="12" fill="#fff"/g,`r="${r*.34}" fill="#fff"`).replace(/<circle cx="[^"]*" cy="[^"]*" r="6" fill="#fff"\/>/g,'');
+const pon=(svg,x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g filter="url(#vol)">${svg}</g></g>`;
+
+const MIN={1:{hora:'dia',cam:[-2.4,1.7,-40.5],ve:[-.4,3.7,-58],fov:42,actores:[],cosas:{}}};
+const FO={mouth:'o',open:1,lid:0,browL:-24,browR:-22};
+const V1='#3FCB1C',PU=[[-205,150,100,-6],[-72,222,104,-2],[68,222,104,2],[203,150,100,6]];
+const PUNO=PU.map(([x,y,w,r])=>`<g transform="rotate(${r} ${x} 460)"><path d="M${x-w/2} 520V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V520Z" fill="${V1}" stroke="#0C2A06" stroke-width="16"/><path d="M${x-27} ${y+48}Q${x-24} ${y+6} ${x} ${y-26} ${x+24} ${y+6} ${x+27} ${y+48} ${x} ${y+66} ${x-27} ${y+48}Z" fill="#F4FFB0" stroke="#0C2A06" stroke-width="10" stroke-linejoin="round"/><path d="M${x-24} ${y+128}q24 14 48 0M${x-24} ${y+150}q24 14 48 0" fill="none" stroke="#1F7A0C" stroke-width="9" stroke-linecap="round"/></g>`).join('');
+const PALMA=`<path d="M-330 520Q-350 330-262 236 0 150 262 236 350 330 330 520Z" fill="#1F7A0C" stroke="#0C2A06" stroke-width="16"/>`;
+const pn=(svg,x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${svg}</g>`;
+// capas sueltas, de atras a delante; taller/mini_volumen.py les da luz y las junta
+const CAPAS=[
+pn(susto({...V[1],...FO,px:1}),540,455,.74,-4),pn(susto({...V[3],...FO,px:-1}),1400,470,.74,4),
+pn(susto({...ABU,...FO,px:1,py:.1}),170,480,.92,-5),pn(susto({...DA,...FO,px:-1,py:.1}),1770,490,.92,5),
+pn(susto({...ZO,...FO,px:1,armL:[-60,130],armR:[60,130]}),285,860,1.14,-4),pn(susto({...MA,...FO,px:-1,armL:[-60,130],armR:[60,130]}),1610,870,1.14,4),
+pn(PALMA+susto({...PE,ropa:'',mouth:'flat',lid:0,cara:'bigotin grito',browL:-30,browR:-30,px:0,py:-.1,armL:[-105,-190],armR:[105,-190],sweat:.4,piernas:0},23).replace(/<path d="M-80 118Q0 104 84 116"[^>]*>/,'')+PUNO,955,560,1.3,-3)];
+const TEXTO=TM('SE LLEVAN A <tspan fill="#FFEB12">PERIKO</tspan>',960,158,150);
+window.draw=async t=>{const c=document.querySelector('#c'),b=document.body;if(t===1){c.style.display='';await pinta({t:1,sube:0,...MIN[1]},'');return}
+ c.style.display='none';b.style.background=t%2?'#fff':'#000';const n=Math.floor(t/2)-1;await pinta({t:1,sube:0,...MIN[1]},CAPAS[n]||TEXTO)};
