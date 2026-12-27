@@ -27,7 +27,7 @@ for i,(who,tx,_,gap,*cap) in enumerate(L):
     if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
     if who in getattr(G,'TONO',{}):a=librosa.effects.time_stretch(resample_poly(a,100,G.TONO[who]).astype(np.float32),rate=100/G.TONO[who]) if G.TONO[who]!=100 else a
     a=veloz(a);gap=gap*AIRE if i<len(L)-1 else .3
-    a,ru=pausas(a,.08 if who=='N' else .1)
+    a,ru=pausas(a,getattr(G,'PAUSA',.08 if who=='N' else .1))
     a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
     if who=='Z':a=a+.25*filt(a,[110,260],'band')
     rm=np.sqrt(np.maximum(0,U(a**2,960)))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
@@ -100,7 +100,7 @@ m,_=librosa.load(f'{H}/musica/{EP}.mp3',sr=SR,offset=getattr(G,'DESDE',0),durati
 lv=np.sqrt(np.maximum(0,U(m**2,SR)))+1e-3;m=m/np.maximum(lv,.03)*.1;m=m-.45*filt(m,[900,3200],'band') # hueco para la voz
 g=np.ones(N)
 for x,dx,y,dy in G.CALLA:g[int((q(*x)+dx)*SR):int((q(*y)+dy)*SR)]=.12
-e=U(abs(v),7200);g*=1-.5*np.clip(e/.05,0,1);g=U(g,2400);m*=g
+CL=getattr(G,'CLARA',0);e=U(abs(v),7200);s*=1-.4*CL*U(np.clip(e/.05,0,1),2400);g*=1-(.72 if CL else .5)*np.clip(e/.05,0,1);g=U(g,2400);m*=g   # CLARA=1: la voz manda
 pan=np.roll(m,int(.012*SR));v*=1.5;s*=.8;m*=.8
 o=np.stack([v+m+s,v+.75*m+.25*pan+s],1)[:int(D*SR)];o=np.tanh(o*1.1);o/=abs(o).max()/.95;o[-960:]*=np.linspace(1,0,960)[:,None]
 sf.write(DIR+'/mezcla.wav',o,SR);bo=[float(np.sqrt((v[int(k*SR/30):int((k+1)*SR/30)+1]**2).mean())) for k in range(int(D*30)+2)];mb=np.percentile(bo,93);bo=[round(min(1,x/mb),2) for x in bo]
