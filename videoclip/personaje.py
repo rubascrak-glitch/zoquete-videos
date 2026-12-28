@@ -86,14 +86,15 @@ def character(hoodie=(.88,.50,.006)):
     # ojos: brillantes, casi negros con reflejos verde y amarillo
     em=mat('Ojo',rough=.05,coat=1); N,L,b=nodes(em); t=N.new('ShaderNodeTexCoord'); sx=N.new('ShaderNodeSeparateXYZ'); L.new(t.outputs['Object'],sx.inputs[0]); mira=N.new('ShaderNodeCombineXYZ'); mira.name='Mirada'
     def blob(cx,cz,rx,rz,soft):
-        c=N.new('ShaderNodeCombineXYZ'); L.new(sx.outputs[0],c.inputs[0]); L.new(sx.outputs[2],c.inputs[1]); s1=N.new('ShaderNodeVectorMath'); s1.operation='SUBTRACT'; L.new(c.outputs[0],s1.inputs[0]); L.new(mira.outputs[0],s1.inputs[1]); s2=N.new('ShaderNodeVectorMath'); s2.operation='SUBTRACT'; L.new(s1.outputs[0],s2.inputs[0]); s2.inputs[1].default_value=(cx,cz,0); d=N.new('ShaderNodeVectorMath'); d.operation='DIVIDE'; L.new(s2.outputs[0],d.inputs[0]); d.inputs[1].default_value=(rx,rz,1); l=N.new('ShaderNodeVectorMath'); l.operation='LENGTH'; L.new(d.outputs[0],l.inputs[0]); r=N.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs['From Min'].default_value=1+soft; r.inputs['From Max'].default_value=1-soft; L.new(l.outputs['Value'],r.inputs['Value']); return r.outputs[0]
+        c=N.new('ShaderNodeCombineXYZ'); L.new(sx.outputs[0],c.inputs[0]); L.new(sx.outputs[2],c.inputs[1]); s1=N.new('ShaderNodeVectorMath'); s1.operation='SUBTRACT'; L.new(c.outputs[0],s1.inputs[0]); L.new(mira.outputs[0],s1.inputs[1]); s2=N.new('ShaderNodeVectorMath'); s2.operation='SUBTRACT'; L.new(s1.outputs[0],s2.inputs[0]); s2.inputs[1].default_value=(cx,cz,0); d=N.new('ShaderNodeVectorMath'); d.operation='DIVIDE'; L.new(s2.outputs[0],d.inputs[0]); d.inputs[1].default_value=(rx,rz,1); d.name='Pupila' if soft==.07 else d.name; l=N.new('ShaderNodeVectorMath'); l.operation='LENGTH'; L.new(d.outputs[0],l.inputs[0]); r=N.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs['From Min'].default_value=1+soft; r.inputs['From Max'].default_value=1-soft; L.new(l.outputs['Value'],r.inputs['Value']); return r.outputs[0]
     prev=None
-    for col,bl in (((.055,.040,.012),blob(0,0,.0335,.0445,.05)),((.010,.009,.004),blob(0,0,.0300,.0408,.10)),((.002,.002,.002),blob(0,.002,.0245,.0345,.18)),((.24,.62,.010),blob(.0088,-.0255,.0125,.0098,.25)),((.80,.72,.010),blob(-.0125,-.0225,.0072,.0062,.25)),((1,1,1),blob(-.0080,.0215,.0115,.0125,.12))):
+    for col,bl in (((.012,.010,.004),blob(0,0,.0345,.0455,.05)),((.085,.068,.017),blob(0,0,.0312,.0418,.13)),((.030,.034,.010),blob(0,.004,.0262,.0350,.30)),((.0008,.0008,.0008),blob(0,.002,.0188,.0262,.07)),((.24,.62,.010),blob(.0088,-.0255,.0125,.0098,.25)),((.80,.72,.010),blob(-.0125,-.0225,.0072,.0062,.25)),((1,1,1),blob(-.0080,.0215,.0115,.0125,.12))):
         q=N.new('ShaderNodeMix'); q.data_type='RGBA'; L.new(bl,q.inputs[0]); q.inputs[7].default_value=(*col,1)
         if prev: L.new(prev.outputs[2],q.inputs[6])
         else: q.inputs[6].default_value=(.90,.89,.87,1)
         prev=q
     L.new(prev.outputs[2],b.inputs['Base Color']); L.new(prev.outputs[2],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=.10
+    vt=N.new('ShaderNodeTexNoise'); vt.inputs['Scale'].default_value=11; vt.inputs['Detail'].default_value=3; an=N.new('ShaderNodeMath'); an.operation='ARCTAN2'; L.new(sx.outputs[0],an.inputs[0]); L.new(sx.outputs[2],an.inputs[1]); vc=N.new('ShaderNodeCombineXYZ'); L.new(an.outputs[0],vc.inputs[0]); L.new(vc.outputs[0],vt.inputs['Vector']); iris=[n for n in N if n.type=='MIX' and abs(n.inputs[7].default_value[0]-.085)<1e-4][0]; vr=N.new('ShaderNodeMix'); vr.data_type='RGBA'; vr.inputs[6].default_value=(.040,.034,.010,1); vr.inputs[7].default_value=(.190,.150,.035,1); L.new(vt.outputs[0],vr.inputs[0]); L.new(vr.outputs[2],iris.inputs[7])
     esk=mat('Parpado',PIEL,.5,Subsurface_Weight=.3,Subsurface_Scale=.012); lash=mat('Pestana',(.006,.004,.003),.45)
     for s in(-1,1):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=48,radius=1); o=bpy.context.object; o.name='Ojo'; bpy.ops.object.shade_smooth(); o.data.transform(Matrix.Diagonal((ER_[0]*HK,ER_[1]*HK,ER_[2]*HK,1))); o.data.materials.append(em); o.location=hw((s*EY[0],EY[1],EY[2])); fix(o,arm,'cabeza')
@@ -263,6 +264,14 @@ def pose(arm,P_,fr=None):
         if n=='pos': b=arm.pose.bones['cadera']; b.location=b.bone.matrix_local.to_3x3().inverted()@Vector(a); b.keyframe_insert('location',frame=fr) if fr is not None else 0; continue
         b=arm.pose.bones[n]; r=b.bone.matrix_local.to_3x3(); b.rotation_mode='QUATERNION'; b.rotation_quaternion=(r.inverted()@Euler([math.radians(q) for q in a],'XYZ').to_matrix()@r).to_quaternion()
         if fr is not None: b.keyframe_insert('rotation_quaternion',frame=fr)
+def pose_m(arm,P_,fr=None):
+    """Como pose(), pero con matrices 3x3 en ejes del personaje (captura de movimiento)."""
+    for n,a in P_.items():
+        if n=='pos': pose(arm,{'pos':tuple(a)},fr); continue
+        b=arm.pose.bones[n]; r=b.bone.matrix_local.to_3x3(); b.rotation_mode='QUATERNION'; q=(r.inverted()@Matrix(np.asarray(a).tolist())@r).to_quaternion()
+        if fr: q.make_compatible(b.rotation_quaternion)
+        b.rotation_quaternion=q
+        if fr is not None: b.keyframe_insert('rotation_quaternion',frame=fr)
 def mano(n,g):
     s=1 if n=='L' else -1; t={'relax':(18,)*4,'punta':(4,82,86,88),'puno':(80,84,86,88),'abierta':(-4,-2,2,4),'cuernos':(4,85,85,4)}[g]; wr=np.array(BN['mano'+n][0]); u=np.array(BN['mano'+n][1])-wr; u/=np.linalg.norm(u); w=np.array((0,-1.,0)); w-=u*(w@u); w/=np.linalg.norm(w); out={}
     for i,a in enumerate(t):
@@ -275,6 +284,21 @@ def cara(**k):
             if o.type=='MESH' and o.data.shape_keys and a in o.data.shape_keys.key_blocks:
                 q=o.data.shape_keys.key_blocks[a]; q.value=b
                 if fr is not None: q.keyframe_insert('value',frame=fr)
+def mirar(x,z,dilat=1,fr=None):
+    """Rig de ojos: x,z en [-1,1] mueven iris y pupila; dilat abre o cierra la pupila."""
+    N=next(m for m in bpy.data.materials if m.name.startswith('Ojo') and m.node_tree.nodes.get('Mirada')).node_tree.nodes; m,p=N['Mirada'],N['Pupila']; vals=((m.inputs[0],np.clip(x,-1,1)*.0145),(m.inputs[1],np.clip(z,-1,1)*.0130))
+    for i,v in vals:
+        i.default_value=float(v)
+        if fr is not None: i.keyframe_insert('default_value',frame=fr)
+    p.inputs[1].default_value=(.0188*dilat,.0262*dilat,1)
+    if fr is not None: p.inputs[1].keyframe_insert('default_value',frame=fr)
+def dedos(n,ang,sep=0,pul=0):
+    """Rig de dedos: angulo por dedo (indice..menique) repartido en dos falanges, separacion y pulgar."""
+    s=1 if n=='L' else -1; wr=np.array(BN['mano'+n][0]); u=np.array(BN['mano'+n][1])-wr; u/=np.linalg.norm(u); w=np.array((0,-1.,0)); w-=u*(w@u); w/=np.linalg.norm(w); nn=np.cross(u,w); out={}; e=lambda M: tuple(math.degrees(q) for q in M.to_euler('XYZ'))
+    for i,a in enumerate(ang):
+        A1=Matrix.Rotation(math.radians(a*.9)*s,3,Vector(w)); A2=Matrix.Rotation(math.radians(a*1.05)*s,3,Vector(w)); out[f'dedo{i}a{n}']=e(Matrix.Rotation(math.radians(sep*(1.5-i))*s,3,Vector(nn))@A1); out[f'dedo{i}b{n}']=e(A2)
+    P1=Matrix.Rotation(math.radians(pul*.55)*s,3,Vector(w)); P2=Matrix.Rotation(math.radians(pul)*s,3,Vector(w)); out['pulgara'+n]=e(P1); out['pulgarb'+n]=e(P2); return out
+MANOS={'relax':((16,20,24,28),1,12),'punta':((4,82,86,88),0,40),'puno':((80,84,86,88),0,46),'abierta':((-4,-2,2,4),7,-8),'cuernos':((4,85,85,4),3,40)}
 RAP={'brazoR':(-38,-8,20),'antebrazoR':(-78,0,42),'manoR':(0,0,15),'brazoL':(-14,22,0),'antebrazoL':(-38,0,-24),'pecho':(2,0,7),'cabeza':(4,4,-9),'cuello':(2,0,-3),'cadera':(0,2,-4),'musloL':(-3,-3,0),'musloR':(2,4,0)}
 if __name__=='__main__':
     import sys
@@ -283,4 +307,5 @@ if __name__=='__main__':
     if q=='guardar': bpy.data.objects.remove(bpy.data.objects['Suelo']); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type=='LIGHT']; bpy.ops.wm.save_as_mainfile(filepath=S+'/mascota.blend'); np.savez(S+'/mascota.npz',**DATOS)
     if q=='cara': pose(c,rest); cara(abrir=.8); camera((.34,-1.75,1.66),(0,0,1.56),62); render(S+'/pj_cara.png',720,720,40,.1)
     if q=='cuerpo': pose(c,rest); camera((1.0,-4.2,1.25),(0,0,.92),58); render(S+'/pj_cuerpo.png',480,720,32,.1)
+    if q=='ojos': pose(c,rest); cara(abrir=.25); mirar(.8,.2,.8); camera((.10,-1.1,1.70),(0,0,1.665),70); render(S+'/pj_ojos.png',720,405,32,.1)
     if q=='rap': pose(c,{**RAP,**mano('L','relax'),**mano('R','abierta')}); cara(abrir=.85,o=.1); camera((-.6,-2.6,1.5),(0,0,1.36),50); render(S+'/pj_rap.png',720,720,32,.1)
