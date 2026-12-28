@@ -14,14 +14,14 @@ G_=[
 ('a1','Q','¡Zoquete! ¡Abre la tapa! ¡Soy Zoquete!',.25),
 ('a2','Z','¡Pero si Zoquete soy yo!',.2),
 ('a3','Q','¡Eso digo yo!',.45),
-('a4','N','Debajo del pueblo hay otro Zoquete. Con la misma cara, y con la misma voz.',.25),
-('a5','N','Y esta noche, uno de los dos se queda abajo para siempre.',.45),
-('a6','M','¡Zoquete! ¡Que no puedo yo solo!',.25),
+('a4','N','En este pueblo, todos tienen un doble. Vive justo debajo, y es igual que tú.',.25),
+('a5','N','Y esta noche, el doble de Zoquete quiere subir. Pero solo cabe uno. El otro, se queda abajo para siempre.',.45),
+('a6','N','Y la tapa ya no aguanta más.',.35),
 ('a7','N','Solo hay una diferencia entre ellos. ¿Cuál es el de verdad?',.7),
-('t1','N','Episodio dos. El pueblo de abajo.',.6),
+('t1','N','Esto es Zoquetelandia. El pueblo donde cada vecino es una persona que se ha suscrito.',.5),
 # --- el voluntario
-('v1','N','Alguien tiene que bajar. Y nadie quiere.',.3),
-('v2','N','Así que el primero en dar un paso atrás, es el alcalde.',.4),
+('v1','N','Alguien tiene que bajar a hablar con el doble. Y nadie quiere.',.3),
+('v2','N','Así que el primero en dar un paso atrás, es Zoquete. El alcalde.',.4),
 ('v3','Z','Un alcalde tiene que dar ejemplo.',.4),
 ('v4','N','Todos dan un paso atrás. Todos, menos Leyla.',.4),
 ('v5','N','Leyla salió de los comentarios. Pidió unas gafas, pero sin gafas.',.4),
@@ -206,7 +206,7 @@ G_=[
 ('o4','N','El pueblo entero se da la vuelta. Y ahí está él.',.5),
 ('o5','Q','Adiós, vecinos.',1.0),
 # --- final
-('n1','N','Y en ese momento, debajo de la segunda tapa, alguien llama a la puerta.',1.4),
+('n1','N','Y en ese momento, debajo de la tapa, alguien llama a la puerta.',1.4),
 ('n2','Z','¡Monstruo! ¡Abre la puerta! ¡Soy yo!',.5),
 ('n3','M','Ya. Esa me la sé.',.7),
 ('n4','N','Zoquete está solo, en el pueblo de abajo. Bueno. Solo, no.',.4),
@@ -219,7 +219,7 @@ G_=[
 ('r4','N','Es el primer ruido en cien años.',.7),
 ('r5','B','Otra vez.',1.6),
 ('r6','N','Y arriba, en la fuente, hay alguien que también lo ha oído.',.8),
-('n7','N','En el episodio tres, hay que bajar a buscarlo. Y nos hace falta otro vecino de los comentarios.',.3),
+('n7','N','En el próximo vídeo, hay que bajar a buscarlo. Y nos hace falta otro vecino de los comentarios.',.3),
 ('n8','N','Suscríbete, y comenta cómo quieres ser. Y dime en qué minuto te diste cuenta de la hoja.',.35),
 ('n9','N','¡Y busca tu nombre, que ya vienen los vecinos!',11.6),
 ('n10','Q','Qué pueblo tan bonito.',1.6),
@@ -239,11 +239,11 @@ def TOC(k,w='fin',o=.2,g=1):
     for i in range(3):_('impact-deep-hard',k,w,o+.42*i,g);_('impact-heavy-hard',k,w,o+.42*i,.7*g)
 # gancho
 for q in(0,.22,.44):_('impact-deep-hard','a1',None,q,1);_('impact-heavy-hard','a1',None,q,.8)
-_('bass-rumble-medium','a1',None,0,.6);_('impact-deep-hard','a1','abre',-.03,.7);_('impact-deep-hard','a1','soy',-.03,.7);_('cinematic-slam-big','a2','soy',-.05,.55);_('bass-sub-drop-short','a3',None,-.05,.7);_('boom-hit-medium','a4',None,0,.7);_('impact-deep-hard','a4','otro',-.1,.9);_('impact-heavy-firm','a4','cara',-.1,.7);_('impact-heavy-firm','a4','voz',-.1,.7)
-_('time-clock-fast','a5',None,0,.6);_('cinematic-slam-big','a5','siempre',-.18,1);_('cinematic-metal-big','a6',None,0,1);_('mechanical-ratchet-heavy','a6',None,.1,.7)
+_('bass-rumble-medium','a1',None,0,.6);_('impact-deep-hard','a1','abre',-.03,.7);_('impact-deep-hard','a1','soy',-.03,.7);_('cinematic-slam-big','a2','soy',-.05,.55);_('bass-sub-drop-short','a3',None,-.05,.7);_('boom-hit-medium','a4',None,0,.7);_('impact-deep-hard','a4','doble',-.1,.9);_('impact-heavy-firm','a4','debajo',-.1,.7);_('impact-heavy-firm','a4','igual',-.1,.7)
+_('boom-hit-medium','a5','quiere',-.05,.6);_('time-clock-fast','a5','uno',-.1,.6);_('cinematic-slam-big','a5','siempre',-.18,1);_('cinematic-metal-big','a6',None,0,1);_('mechanical-ratchet-heavy','a6',None,.1,.7)
 for q in range(6):_('pop-medium-bubble','a7',None,.42*q,.35)
 _('boom-hit-medium','a7','cuál',-.1,.9);_('reverse-whoosh-short-soft','a7','fin',-.1,.6)
-_('impact-deep-hard','t1',None,0,1);_('cinematic-slam-big','t1','abajo',-.4,.8)
+_('impact-deep-hard','a6',None,.62,.8);_('impact-deep-hard','a6',None,1.0,.8);_('impact-deep-hard','t1',None,0,1);_('pop-large-in','t1','cada',-.05,.8)
 # voluntario
 _('crick','v1','fin',-.1,.5);_('whoosh-fast-medium','v2','paso',-.1,.7);_('boing','v2','fin',.02,.6);_('ding','v3','ejemplo',.2,.5);_('whoosh-fast-hard','v4','paso',-.1,.8);_('pop-large-in','v4','leyla',-.1,.7);_('impact-heavy-firm','v5',None,0,.6);_('pop-medium-bubble','v5','sin',-.05,.6);_('crick','v6','fin',.1,.4);_('notification-success-fanfare','v7',None,-.05,.45);_('impact-deep-firm','v9','votó',0,.5);_('tromb','v10','fin',.05,.7)
 # gatera
@@ -264,7 +264,7 @@ _('swish-hard','l9','agarra',0,.9);_('whoosh-fast-hard','l9','salta',0,1);_('mec
 # arriba
 _('celebration-popper','m1',None,0,.7);_('celebration-applause-big','m1','pueblo',0,.45);_('celebration-popper','m2',None,-.05,.6);_('sting-minimal-short','m3','casa',.1,.4);_('writing-eraser','m4','barre',0,.6);_('crick','m5',None,0,.35,3,.7);TAM('m5','saca',0,3,.4,.3);TAM('m6',None,.1,8,.6,.18);_('mechanical-latch-heavy','m7',None,-.25,.7);_('bass-sub-drop-short','m7','fin',.05,.7);_('crick','m7','fin',.4,.4);_('digital-corrupt','m9',None,0,.6);_('reverse-whoosh-long-strong','m9','rebobinar',-.2,.8);_('writing-marker-draw','m10','mira',0,.7);_('writing-marker-draw','m11','este',.1,.7);_('impact-deep-hard','m11','fin',.1,.7);_('cinematic-slam-massive','m12','otro',0,1);_('boom-hit-strong','m12','otro',.05,.8)
 # final
-TOC('n1');_('impact-heavy-firm','n2',None,-.05,.6,3,.18);_('tromb','n3','fin',.1,.7);_('wind','n4',None,0,.5);_('sting-warm-short','n5','votado',-.1,.6);_('pop','n5','votado',0,.4,10,.08);_('shimmer-medium-sparkle','n6',None,.6,.5);_('impact-deep-firm','n7','tres',0,.8);_('pop-large-in','n7','vecino',0,.6);_('click-snap-firm','n8','suscríbete',.85,.9);_('notification-success-ding-ding','n8','suscríbete',.95,.5);_('notification-success-sparkle','n9',None,0,.5);_('reverse-whoosh-long-soft','n9','fin',10.3,.6);_('crick','n10',None,-.3,.35,3,.8);_('bass-sub-drop-long','n10','fin',.2,.8)
+TOC('n1');_('impact-heavy-firm','n2',None,-.05,.6,3,.18);_('tromb','n3','fin',.1,.7);_('wind','n4',None,0,.5);_('sting-warm-short','n5','votado',-.1,.6);_('pop','n5','votado',0,.4,10,.08);_('shimmer-medium-sparkle','n6',None,.6,.5);_('impact-deep-firm','n7','vídeo',0,.8);_('pop-large-in','n7','vecino',0,.6);_('click-snap-firm','n8','suscríbete',.85,.9);_('notification-success-ding-ding','n8','suscríbete',.95,.5);_('notification-success-sparkle','n9',None,0,.5);_('reverse-whoosh-long-soft','n9','fin',10.3,.6);_('crick','n10',None,-.3,.35,3,.8);_('bass-sub-drop-long','n10','fin',.2,.8)
 TAM('n10','fin',.9,1,.7)
 
 # añadidas
