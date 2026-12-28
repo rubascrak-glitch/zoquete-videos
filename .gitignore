@@ -1,0 +1,6 @@
+__pycache__/
+*.blend
+*.npz
+*.usdz
+*.mp3
+*.mp4

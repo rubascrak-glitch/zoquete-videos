@@ -1,0 +1,4 @@
+import librosa,numpy as np,sys
+from scipy.ndimage import gaussian_filter1d as g
+y,sr=librosa.load('song.wav',sr=None); h,_=librosa.effects.hpss(y,margin=2.0); F=np.abs(librosa.stft(h,n_fft=1024,hop_length=256)); f=librosa.fft_frequencies(sr=sr,n_fft=1024); b=(f>350)&(f<3200); e=np.sqrt((F[b]**2).sum(0)); hi=F[(f>1500)&(f<3200)].sum(0)/(F[b].sum(0)+1e-6); t=librosa.frames_to_time(np.arange(len(e)),sr=sr,hop_length=256)
+T=np.arange(0,len(y)/sr,1/24); e=np.interp(T,t,g(e,2)); base=g(e,40); a=np.clip((e-.55*base)/(1.1*base+1e-4),0,1)*(base>.03*base.max()); o=np.interp(T,t,g(hi,4)); o=np.clip(1-(o-np.percentile(o,10))/(np.percentile(o,80)-np.percentile(o,10)),0,1); _,bt=librosa.beat.beat_track(y=y,sr=sr,units='time'); np.savez('voz.npz',abrir=a,o=o,beats=bt); print(a[350:380].round(2),bt[:3],60/np.median(np.diff(bt)))
