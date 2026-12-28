@@ -159,7 +159,7 @@ def noche():                            # haces volumetricos y linea de luz roja
         l=bpy.data.lights.new('Spot','SPOT'); l.energy=p; l.spot_size=ang; l.spot_blend=.5; l.shadow_soft_size=.12; l.color=col; o=bpy.data.objects.new('Spot',l); bpy.context.scene.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); o.parent=par
     for s in(-1,1): spot((s*.66,-2.30,.62),(s*.9,-30,-.1),5000,.62,(.86,.93,1),ch)
     for y in range(-240,30,60): spot((-12.6,y,12.8),(1,y-7,0),42000,.95,(1,.80,.55))
-    spot((-6,9,5.5),(.8,1.4,.6),9000,.8,(.35,.55,1)); spot((7,7,4),(.9,1.5,.7),3500,.6,(1,.55,.3)); fog((60,500,16),(0,-200,7.9),.013,color=(.9,.95,1),g=.45); ca=camera((2.4,6.4,1.0),(.5,-6,1.0),34); sigue(ca,tr,(2.4,6.0,1.0),(1.5,4.6,.85),N); rapido()
+    spot((-6.8,9,5.5),(0,1.4,.6),9000,.8,(.35,.55,1),c); spot((6.2,7,4),(.1,1.5,.7),3500,.6,(1,.55,.3),c); fog((60,500,16),(0,-200,7.9),.013,color=(.9,.95,1),g=.45); ca=camera((2.4,6.4,1.0),(.5,-6,1.0),34); sigue(ca,tr,(2.4,6.0,1.0),(1.5,4.6,.85),N); rapido()
 def cristal_claro():
     for m in bpy.data.materials:
         if m.name.startswith('Cristal'): next(n for n in m.node_tree.nodes if n.type=='FRESNEL').inputs[0].default_value=1.18
