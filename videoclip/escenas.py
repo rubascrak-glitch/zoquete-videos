@@ -9,7 +9,7 @@ def ruido(name,c1,c2,scale,rough=.9):   # material de ruido procedural
     x=N.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=(*c1,1); x.inputs[7].default_value=(*c2,1); r=N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value=.35; r.inputs['From Max'].default_value=.65
     L.new(t.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],r.inputs['Value']); L.new(r.outputs[0],x.inputs[0]); L.new(x.outputs[2],b.inputs['Base Color']); return m
 
-VIENTO=0
+VIENTO=0; MUDO=False; REF=None; VAR=0
 VOZ=np.load(S+'/voz.npz'); BPM=129.2; T0=.209
 def mascota():
     with bpy.data.libraries.load(S+'/mascota.blend') as (a,b): b.objects=a.objects
@@ -22,6 +22,7 @@ G=[dict(bR=(-38,-8,20),aR=(-78,0,42),bL=(-12,20,0),aL=(-42,0,-22),mR='abierta',m
    dict(bR=(-62,-20,10),aR=(-58,10,20),bL=(-26,14,-6),aL=(-84,0,-46),mR='punta',mL='puno'),dict(bR=(-34,-4,16),aR=(-96,0,50),bL=(-34,4,-16),aL=(-96,0,-50),mR='abierta',mL='abierta'),
    dict(bR=(-10,-22,0),aR=(-30,0,16),bL=(-66,14,-8),aL=(-52,-6,-18),mR='puno',mL='cuernos'),dict(bR=(-48,-34,0),aR=(-88,20,10),bL=(-48,34,0),aL=(-88,-20,-10),mR='abierta',mL='abierta')]
 def boca(t,fr):
+    if MUDO: cara(abrir=0,o=0,serio=.5,fr=fr); return
     i=np.clip(t*24,0,len(VOZ['abrir'])-1); a=float(np.interp(i,np.arange(len(VOZ['abrir'])),VOZ['abrir'])); o=float(np.interp(i,np.arange(len(VOZ['o'])),VOZ['o'])); cara(abrir=min(1,.06+.95*a),o=.75*o*a,serio=.45*(1-a),fr=fr); q=(t*.31)%1; cara(parpadeo=max(0,1-abs(q-.5)/.018) if abs(q-.5)<.018 else 0,fr=fr)
 def ojos(t,fr,semilla=0,centro=(0,0)):
     """Miradas con sacadas rapidas, micro-movimiento y pupila que late con el bombo."""
@@ -70,19 +71,23 @@ def camino(P,n,look,lens,f=None,foco=None,roll=0,mano_=.006,par=None):
         u=fr/max(n,1); u=u*u*(3-2*u)*.5+u*.5; q=np.array((math.sin(fr*.19)+.5*math.sin(fr*.53),math.sin(fr*.23+1),math.sin(fr*.31+2)+.4*math.sin(fr*.7)))*mano_; p=a+(b-a)*u+q; l=la+(lb-la)*u; c.location=p; c.rotation_euler=(Vector(l)-Vector(p)).to_track_quat('-Z','Y').to_euler(); c.rotation_euler.rotate_axis('Z',roll); c.keyframe_insert('location',frame=fr); c.keyframe_insert('rotation_euler',frame=fr)
         if f: c.data.dof.focus_distance=(Vector(foco)-Vector(p)).length; c.data.dof.keyframe_insert('focus_distance',frame=fr)
     lineal(c); c.parent=par; return c
-def patio(cerca=False,sem=0,ref=157.32):
+def patio(cerca=False,sem=0,ref=None):
+    ref=ref or REF or 157.32
     cielo(math.radians(-150),1.0); sun(math.radians(-150),math.radians(26),3.4,(1,.86,.70),2.5)
     m=pbr('box_profile_metal_sheet',.38,(.95,1.35,1.75),True,.80,.60); g=pbr('worn_asphalt',.3,(.75,.8,.9),rough_mul=.75); st=mat('Acero',(.30,.40,.47),.38,.8); R=math.pi/2
     plane('Suelo',40,40,g); plane('ParedFondo',16,4.2,m,(0,5.2,2.1),(R,0,0)); plane('ParedDer',14,4.2,m,(7,-1.2,2.1),(R,0,-1.35)); plane('ParedIzq',14,4.2,m,(-7,-1.2,2.1),(R,0,1.35))
     for x in np.linspace(-6.6,6.6,6): box('Poste',(.10,.10,4.4),(x,5.05,2.2),st)
     for z in(1.5,2.9,4.2): box('Viga',(14,.07,.08),(0,5.06,z),st)
     d=np.load(S+'/lona.npz'); a=math.radians(62); Rz=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]])
-    lon=mat('Satin',(.42,.50,.58),.27,.9,Anisotropic=.35); o=mesh('Lona',d['v']@Rz.T+[.15,1.9,0],d['f'],[lon]); s=o.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=1
+    lon=mat('Satin',(.30,.38,.46),.36,.85,Anisotropic=.35); o=mesh('Lona',d['v']@Rz.T+[.15,1.9,0],d['f'],[lon]); s=o.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=1
     c=mascota(); c.scale=(.92,)*3; c.location=(-.15,-1.75,0); c.rotation_euler=(0,0,.10); actuar(c,TS,N,sem,ref)
-    area((-2.2,-4,3),(-.1,-1.7,1.4),1.6,95,(1,.9,.8)); area((2.5,-.3,3),(0,-1.7,1.5),.8,110,(.55,.80,1))
-    if cerca: camino(((-.75,-3.75,1.40),(-.35,-3.35,1.45)),N,((-.12,-1.75,1.27),(-.12,-1.75,1.30)),32,2.2,(-.15,-2.0,1.45),.05,.008)
-    else: camino(((1.2,-6.2,.95),(.25,-5.1,1.10)),N,((.05,0,1.15),(.0,0,1.18)),33,2.8,(-.15,-1.9,1.4),.03)
-def patio2(): patio(True,3,20.66)
+    area((-2.2,-4,3),(-.1,-1.7,1.4),1.6,70,(1,.9,.8)); area((2.5,-.3,3),(0,-1.7,1.5),.8,110,(.55,.80,1))
+    if cerca:
+        A_=[((-.75,-3.75,1.40),(-.35,-3.35,1.45),.05,32),((.95,-3.7,1.15),(.45,-3.3,1.25),-.06,32),((-.15,-3.1,1.05),(-.10,-3.5,1.15),0,30),((.60,-3.0,1.55),(.95,-3.3,1.45),.09,34)][VAR%4]
+        camino(A_[:2],N,((-.12,-1.75,1.27),(-.12,-1.75,1.30)),A_[3],2.2,(-.15,-2.0,1.45),A_[2],.008)
+    else:
+        A_=[((1.2,-6.2,.95),(.25,-5.1,1.10)),((-2.6,-5.6,.55),(-1.6,-5.2,.70)),((0,-7.0,2.4),(.1,-5.6,1.7))][VAR%3]; camino(A_,N,((.05,0,1.15),(.0,0,1.18)),33,2.8,(-.15,-1.9,1.4),.03)
+def patio2(): patio(True,3+VAR,REF or 20.66)
 def circuito():
     asp=pbr('asphalt_track',.22); blanco=ruido('Blanca',(.75,.75,.72),(.45,.45,.43),6,.6); rojo=ruido('Roja',(.50,.045,.03),(.32,.03,.02),1.5,.75); Lg=1400; y0=-500
     plane('Campo',3000,Lg*2,ruido('Hierba',(.10,.105,.035),(.20,.145,.06),.06),(0,y0,-.03)); plane('Asfalto',19,Lg,asp,(0,y0,0)); plane('Banda',2.4,Lg,rojo,(6.4,y0,.006)); plane('Verde',1.6,Lg,ruido('Verde',(.02,.17,.08),(.03,.11,.06),2,.7),(-8.4,y0,.006))
@@ -155,7 +160,48 @@ def noche():                            # haces volumetricos y linea de luz roja
     for s in(-1,1): spot((s*.66,-2.30,.62),(s*.9,-30,-.1),5000,.62,(.86,.93,1),ch)
     for y in range(-240,30,60): spot((-12.6,y,12.8),(1,y-7,0),42000,.95,(1,.80,.55))
     spot((-6,9,5.5),(.8,1.4,.6),9000,.8,(.35,.55,1)); spot((7,7,4),(.9,1.5,.7),3500,.6,(1,.55,.3)); fog((60,500,16),(0,-200,7.9),.013,color=(.9,.95,1),g=.45); ca=camera((2.4,6.4,1.0),(.5,-6,1.0),34); sigue(ca,tr,(2.4,6.0,1.0),(1.5,4.6,.85),N); rapido()
+def cristal_claro():
+    for m in bpy.data.materials:
+        if m.name.startswith('Cristal'): next(n for n in m.node_tree.nodes if n.type=='FRESNEL').inputs[0].default_value=1.18
+def dia(az=35,el=12,k=.8): cielo(math.radians(az),k); sun(math.radians(az-190),math.radians(el),4.0,(1,.66,.40),1.2)
+def movil(v,x=1.5,amp=1.5,cond=True):
+    circuito(); c=gt(); tr=suspension(c,N,speed=v,accel=lambda t:9*math.sin(t*2.2),amp=amp,seed=3+VAR); c.location.x=x; ch=next(o for o in c.children if o.name.startswith('Chasis')); cristal_claro()
+    if cond: conductor(ch,TS,N)
+    rapido(); return c,ch,tr
+def persecucion(): dia(-60,10); c,ch,tr=movil(52,cond=False); ca=camera((3.6,6.6,.62),(1.0,-4,.75),30); sigue(ca,tr,(3.6,6.9,.62),(2.4,5.2,.70),N)
+def rueda(): dia(35,14); c,ch,tr=movil(56,cond=False); ca=camera((-.75,-2.55,.42),(.72,-1.0,.40),32); sigue(ca,tr,(-.80,-2.70,.42),(-.70,-2.30,.40),N)
+def delante(): dia(100,12); c,ch,tr=movil(46); ca=camera((-.6,-6.2,.50),(1.4,0,.62),34); sigue(ca,tr,(-1.0,-6.6,.45),(.4,-5.2,.62),N)
+def pasa():
+    dia(150,9); c,ch,tr=movil(34,cond=False); y=-tr[int(N*.62)][3]; ca=camera((-3.6,y,.55),(1.5,0,.7),30)
+    for fr in range(N+1): d=Vector((1.5,-tr[fr][3],.7))-ca.location; ca.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); ca.keyframe_insert('rotation_euler',frame=fr)
+def parabrisas():
+    global VIENTO; VIENTO=3; dia(100,18,.6); c,ch,tr=movil(40,x=-1); area((.40,-.62,.98),(.275,.2,.92),.30,5,(1,.9,.8)).parent=ch; ca=camera((-.55,-2.35,1.18),(-.80,.2,.92),40); sigue(ca,tr,(-.45,-2.35,1.18),(-.65,-2.15,1.16),N)
+def cenital():
+    dia(35,16); circuito(); c=gt(); c.location=(1.5,-2,0); m=mascota(); m.scale=(.92,)*3; m.location=(1.1,-5.2,0); actuar(m,TS,N,4,REF or 131.99); camino(((3.4,-9.2,7.4),(2.2,-8.6,5.4)),N,((1.4,-3.2,.4),(1.35,-3.9,.7)),34,mano_=.012)
+def pista_canta():
+    dia(-60,11,.8); circuito(); c=gt(); c.location=(2.2,-3.0,0); c.rotation_euler=(0,0,.55); m=mascota(); m.scale=(.92,)*3; m.location=(.35,-5.4,0); m.rotation_euler=(0,0,-.05); actuar(m,TS,N,2+VAR,REF or 28.08); area((-1.6,-8,2.4),(.35,-5.4,1.4),1.5,110,(1,.93,.85))
+    A_=[((-.9,-8.6,1.0),(-.4,-8.1,1.15)),((1.5,-8.3,.75),(1.0,-7.9,.95))][VAR%2]; camino(A_,N,((.65,-5.0,1.12),(.6,-5.0,1.18)),34,2.8,(.35,-5.6,1.4),.03,.007)
+def garaje():
+    cielo(0,.01); plane('Suelo',30,30,pbr('hangar_concrete_floor',.3,(.6,.65,.7),rough_mul=.55)); m=pbr('box_profile_metal_sheet',.38,(.5,.7,.9),True,.8,.6); plane('F',16,5,m,(0,-6,2.5),(math.pi/2,0,math.pi)); plane('I',16,5,m,(-5.5,0,2.5),(math.pi/2,0,math.pi/2)); plane('D',16,5,m,(5.5,0,2.5),(math.pi/2,0,-math.pi/2)); c=gt()
+    for x in(-1.6,1.6): l=area((x,-.5,4.4),(x,-.5,0),.25,130,(.70,.86,1)); l.data.shape='RECTANGLE'; l.data.size=.18; l.data.size_y=5
+    fog((10.8,14,4.8),(0,0,2.45),.018); b=next(n for n in next(m_ for m_ in bpy.data.materials if m_.name.startswith('PilotoGT') and not m_.name.startswith('PilotoGT2')).node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Emission Strength']
+    for fr in range(N+1): b.default_value=0 if fr<10 else 7*(1-.55*math.exp(-(fr-10)/3)*(1 if fr%4<2 else 0)); b.keyframe_insert('default_value',frame=fr)
+    A_=[((2.0,5.0,.95),(.3,4.6,.85),(0,0,.7)),((-3.2,-4.0,.55),(-1.4,-4.6,.60),(0,-.6,.6))][VAR%2]; camino(A_[:2],N,(A_[2],A_[2]),36,mano_=.004)
+def joyas():
+    patio(True,1,REF or 144.36); c=bpy.context.scene.camera; camino(((.10,-2.62,1.22),(-.30,-2.55,1.18)),N,((-.13,-1.85,1.09),(-.13,-1.85,1.08)),62,1.8,(-.13,-1.95,1.1),.04,.004)
+def lona():
+    patio(True,1,20.66); [setattr(o,'hide_render',True) for o in bpy.data.objects if o.parent and (o.parent.name.startswith('Esqueleto')) or o.name.startswith('Esqueleto')]; camino(((2.9,-2.6,.75),(1.2,-2.9,1.05)),N,((.9,1.3,.65),(.1,1.6,.75)),38,2.8,(.6,.6,.7),.0,.005)
+def apertura(): dia(-60,7); circuito(); camino(((-3.5,6,1.0),(-3.0,-2,2.6)),N,((9,-50,4.5),(9,-55,5.0)),30,mano_=.01)
+FN={'patio':(patio,.20),'patio2':(patio2,.20),'conduce':(conduce,0),'lateral':(lateral,-.25),'noche':(noche,.95),'persecucion':(persecucion,-.1),'rueda':(rueda,.1),'delante':(delante,0),'pasa':(pasa,-.1),'parabrisas':(parabrisas,.3),'cenital':(cenital,0),'pista_canta':(pista_canta,.1),'garaje':(garaje,.6),'joyas':(joyas,.2),'lona':(lona,.2),'apertura':(apertura,-.1)}
 PLANOS={'noche':(noche,28.20,.95),'patio':(patio,25.92,.20),'lateral':(lateral,24.92,-.25),'patio2':(patio2,20.62,.20),'conduce':(conduce,23.04,0)}
+def toma(escena,out,n,ts,ref,var,mudo,w,spp,solo=None):
+    """Renderiza una toma del plan completo (reanudable)."""
+    global N,TS,REF,VAR,MUDO,STILL; N,TS,REF,VAR,MUDO=n,ts,ref,var,mudo; fn,ex=FN[escena]; fs=[f for f in(solo or range(n)) if not os.path.exists(f'{out}_{f:04d}.png')]
+    if not fs: return
+    s=reset(); s.render.fps=24; fn(); s.cycles.volume_max_steps=48; es=[o for o in bpy.data.objects if o.name.startswith('Esqueleto')]; F_=fisica.Fisica(es[0],S+'/mascota.npz',N,VIENTO) if es else None
+    for f in fs: s.frame_set(f); F_ and F_.aplica(f); render(f'{out}_{f:04d}.png',w,w*9//16,spp,ex)
+if len(sys.argv)>2 and sys.argv[1]=='toma':
+    a=sys.argv[2:]; toma(a[0],a[1],int(a[2]),float(a[3]),float(a[4]) or None,int(a[5]),a[6]=='1',int(a[7]),int(a[8]),[int(a[9])] if len(a)>9 else None); sys.exit()
 if __name__=='__main__':
     # uso: escenas.py plano salida n_fotogramas ini fin ancho muestras
     n,out,N,a,b,w,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:8]); fn,TS,ex=PLANOS[n]; s=reset(); s.render.fps=24; fn(); s.cycles.volume_max_steps=48; es=[o for o in bpy.data.objects if o.name.startswith('Esqueleto')]

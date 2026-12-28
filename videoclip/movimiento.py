@@ -44,6 +44,7 @@ def retarget(M,t0,n,BN,HO,mezcla=1.0):
             ut=Y0@nz(f[b]-f[a]); ft=Y0@nz(f[c]-f[b]); sh=Tt@(B['brazo'+s_][0]-B['pecho'][0])+B['pecho'][0]; l1=np.linalg.norm(B['brazo'+s_][1]-B['brazo'+s_][0]); l2=np.linalg.norm(B['antebrazo'+s_][1]-B['antebrazo'+s_][0]); s=1 if s_=='L' else -1
             if ut[0]*s<.10: ut[0]=.10*s; ut=nz(ut)
             el=sh+ut*l1; wr=el+ft*l2; ma=wr+ft*.10
+            if ma[2]>1.40: ma[2]=1.40+(ma[2]-1.40)*.25; ma[1]=min(ma[1],-.33); ft=nz(ma-el); ma=el+ft*(l2+.10)   # gestos a la altura de la cara: mas bajos y adelantados
             for _ in range(6):                       # la mano no atraviesa ni la cabeza ni el pecho
                 q=(ma-HO)/np.array([.285,.265,.260]); r=np.linalg.norm(q)
                 if r<1: ma=HO+q/max(r,.05)*np.array([.285,.265,.260])+np.array([0,-.012,0])
