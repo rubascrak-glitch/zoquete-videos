@@ -10,11 +10,13 @@ En `guion.py`: `VOZ=.82` (habla más despacio), `PAUSA=.19` (respira entre frase
 Chistes que funcionan: remate corto tras la frase, un personaje que contesta al narrador y chistes que vuelven más tarde.
 
 ## Fórmula de los «Día N» desde el Día 4 (la pidió el usuario el 28 de diciembre)
-«Que los shorts sean como el del Día 1, pero presentando algunos seguidores, que si no, no se suscriben» y «sobre todo hay que mejorar la retención». Ejemplo completo: `shorts/35-dia4`.
-1. **Primer segundo: una pregunta que le toca a quien mira** («Esta casa está vacía. Y puede ser la tuya»), no un resumen del vídeo anterior. Se tiene que entender sin haber visto otro Día.
-2. **La regla del Día 1**, en una frase: «aquí, cada suscriptor es un vecino».
-3. **Cinco seguidores reales**, sacados de los comentarios, con su nombre en grande: qué pidió y un remate visual. Unos dos segundos y medio cada uno; ningún chiste necesita conocer el canal.
-4. **Suscríbete con premio** («mañana esta puerta lleva tu nombre»), después «comenta cómo te hago» y la estantería con los nuevos, siempre en ese orden.
-5. **El último segundo contesta la pregunta del primero** y enlaza con él (aquí: «la casa sigue libre» – «¡Ocupado!»).
-6. Entre 24 y 28 segundos, con un cambio de plano o un golpe cada segundo, y «hus hus hus» hacia la mitad.
+«Que los shorts sean como el del Día 1, pero presentando algunos seguidores, que si no, no se suscriben», «que todos los vídeos duren como de 45 s a 1 minuto», «cuida la retención» y «que se parezcan mucho más al Día 1». Ejemplos completos: `shorts/35-dia4`, `36-dia5` y `37-dia6`.
+1. **Arranque del Día 1**: letrero rojo «DÍA N», vuelo sobre el pueblo con el gigante y el cartel de ZOQUETELANDIA con los vecinos que hay (segundo y medio).
+2. **La regla**: «aquí, cada suscriptor es un vecino», con la multitud y el contador.
+3. **La pregunta del día**, antes del segundo 6, y que le toque a quien mira («solo queda una casa vacía, y puede ser la tuya»). Se entiende sin haber visto otro Día.
+4. **Cinco seguidores reales** de los comentarios, con su nombre en grande: qué pidió y un remate visual, unos dos segundos cada uno.
+5. **La historia avanza a la vista** hasta el segundo 35, con un marcador en pantalla (visitas, pistas, campanadas): tres intentos, cada uno más absurdo, y «hus hus hus».
+6. **Suscríbete con premio**, la tapa de los 50.000 con los ojos verdes, y «comenta cómo te hago» con la estantería (corta), en ese orden.
+7. **El último segundo contesta la pregunta** y enlaza con el principio.
+8. Entre 45 y 60 segundos, con un golpe o un plano nuevo cada uno o dos segundos. Música del Día 1 («A Kwela Fella», y «Profound Mystery» en los momentos de misterio).
 No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila o apodo.
