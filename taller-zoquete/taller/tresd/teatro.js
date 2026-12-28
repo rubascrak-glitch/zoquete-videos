@@ -7,6 +7,9 @@ const sol=new T.DirectionalLight('#FFF1D6',3.4),hemi=new T.HemisphereLight('#CFE
 const cie=cielo(esc);pueblo().monta(esc);let conPisa=0;
 const HX={dia:{s:'#FFF1D6',si:3.4,h:'#CFE8FF',hs:'#9A8A5A',hi:1.75,a:'#2E86E8',b:'#C9EAFF',f:'#CFE6FA',nube:'#fff',tinte:'#fff',d:[46,50,24]},
  noche:{s:'#A9BEFF',si:1.5,h:'#7F93E0',hs:'#3A3560',hi:1.25,a:'#0B1238',b:'#3D4A9A',f:'#2E3878',nube:'#5C69B0',tinte:'#B9C2F2',d:[-30,52,30]},
+ abajo:{s:'#E2B8FF',si:2.7,h:'#A98BF2',hs:'#5A357F',hi:1.8,a:'#170833',b:'#A23BB8',f:'#5A2378',nube:'#7A3AA8',tinte:'#DCC6FF',d:[30,50,30]},
+ roja:{s:'#FF9A78',si:2.3,h:'#9A6BC8',hs:'#5A2A34',hi:1.35,a:'#12060C',b:'#12060C',f:'#12060C',nube:'#12060C',tinte:'#FFC8B8',d:[8,40,30]},
+ negra:{s:'#FFE9B8',si:.55,h:'#4A4470',hs:'#120A20',hi:.35,a:'#030208',b:'#0B0618',f:'#030208',nube:'#030208',tinte:'#5A5478',d:[8,50,30]},
  cueva:{s:'#FFD29A',si:2.5,h:'#A8CDB8',hs:'#6A4E38',hi:1.5,a:'#0A0D0A',b:'#0A0D0A',f:'#0A0D0A',nube:'#0A0D0A',tinte:'#F3DDC2',d:[8,40,30]},
  oscura:{s:'#7FA6D8',si:.9,h:'#5E7CB0',hs:'#1A2236',hi:.95,a:'#040605',b:'#040605',f:'#040605',nube:'#040605',tinte:'#8C9ABB',d:[8,40,30]},
  sala:{s:'#FFE9C2',si:2.9,h:'#C4D4F0',hs:'#6A5A5A',hi:1.45,a:'#0E1220',b:'#0E1220',f:'#0E1220',nube:'#0E1220',tinte:'#FFF0D8',d:[6,46,26]},

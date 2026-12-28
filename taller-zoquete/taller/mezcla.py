@@ -24,12 +24,12 @@ for i,(who,tx,_,gap,*cap) in enumerate(L):
         w=tx.split();a,T0=hus.tira(len(w),seed=i,dur=getattr(G,'HUS',{}).get(i));d=getattr(G,'HUS',{}).get(i) or len(a)/SR
         tl.append(dict(who=who,text=tx,t0=round(t,3),t1=round(t+d,3),end=round(t+d+gap,3),words=[dict(w=x,t=round(t+T0[j],3)) for j,x in enumerate(w)]));V.append((t,a*1.15));t+=d+gap;continue
     a,r=sf.read(f'{DIR}/voz/{i:02d}.wav');a=librosa.resample(a,orig_sr=r,target_sr=SR)
-    if who=='Z':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
+    if who in 'ZQ':a=resample_poly(a,100,92)                      # Zoquete: mas grave y grande
     if who in getattr(G,'TONO',{}):a=librosa.effects.time_stretch(resample_poly(a,100,G.TONO[who]).astype(np.float32),rate=100/G.TONO[who]) if G.TONO[who]!=100 else a
     a=veloz(a);gap=gap*AIRE if i<len(L)-1 else .3
     a,ru=pausas(a,getattr(G,'PAUSA',.08 if who=='N' else .1))
     a=filt(a,85,'high');a=a+.35*filt(a,[2600,6500],'band')       # presencia
-    if who=='Z':a=a+.25*filt(a,[110,260],'band')
+    if who in 'ZQ':a=a+.25*filt(a,[110,260],'band')
     rm=np.sqrt(np.maximum(0,U(a**2,960)))+1e-5;ref=np.sqrt((a[abs(a)>.02]**2).mean());a=a*np.clip((rm/ref),.25,4)**-.35
     a=a/np.sqrt((a[abs(a)>.02]**2).mean())*.15;a=np.tanh(a*1.4)/1.4
     if who in getattr(G,'CORO',{}):                             # muchas gargantas

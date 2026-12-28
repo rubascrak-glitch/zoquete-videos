@@ -30,7 +30,7 @@ def ini():
 def oye(y):
     st=R.create_stream();st.set_option('max_tokens_per_second','14');st.accept_waveform(16000,np.pad(y,(3200,8000)));R.decode_stream(st);return st.result.text
 def linea(z):
-    i,(q,tx,*_)=z;B=None;BAJA=getattr(G,'TONO',{}).get(q,92 if q=='Z' else 100)
+    i,(q,tx,*_)=z;B=None;BAJA=getattr(G,'TONO',{}).get(q,92 if q in 'ZQ' else 100)
     for k in range(getattr(G,'TOMAS',len(VEL[q]))):
         v=VEL[q][k%len(VEL[q])];g=s.GenerationConfig();g.sid=SID[q];g.num_steps=14 if k<4 else 22;K=2**(AGU.get(q,0)/12);g.speed=v*getattr(G,'VOZ',1)/K;g.extra['lang']='es'
         a=T.generate(dicho(tx),g);r=a.sample_rate;a=np.array(a.samples,dtype=np.float32);a=librosa.resample(a,orig_sr=int(r*K),target_sr=r) if K!=1 else a;y=librosa.resample(a,orig_sr=int(r*BAJA/100),target_sr=16000)
