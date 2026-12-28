@@ -155,7 +155,7 @@ def noche():                            # haces volumetricos y linea de luz roja
     for s in(-1,1): spot((s*.66,-2.30,.62),(s*.9,-30,-.1),5000,.62,(.86,.93,1),ch)
     for y in range(-240,30,60): spot((-12.6,y,12.8),(1,y-7,0),42000,.95,(1,.80,.55))
     spot((-6,9,5.5),(.8,1.4,.6),9000,.8,(.35,.55,1)); spot((7,7,4),(.9,1.5,.7),3500,.6,(1,.55,.3)); fog((60,500,16),(0,-200,7.9),.013,color=(.9,.95,1),g=.45); ca=camera((2.4,6.4,1.0),(.5,-6,1.0),34); sigue(ca,tr,(2.4,6.0,1.0),(1.5,4.6,.85),N); rapido()
-PLANOS={'noche':(noche,14.42,.95),'patio':(patio,17.33,.20),'lateral':(lateral,19.62,-.25),'patio2':(patio2,20.62,.20),'conduce':(conduce,23.04,0)}
+PLANOS={'noche':(noche,28.20,.95),'patio':(patio,25.92,.20),'lateral':(lateral,24.92,-.25),'patio2':(patio2,20.62,.20),'conduce':(conduce,23.04,0)}
 if __name__=='__main__':
     # uso: escenas.py plano salida n_fotogramas ini fin ancho muestras
     n,out,N,a,b,w,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:8]); fn,TS,ex=PLANOS[n]; s=reset(); s.render.fps=24; fn(); s.cycles.volume_max_steps=48; es=[o for o in bpy.data.objects if o.name.startswith('Esqueleto')]
