@@ -21,3 +21,7 @@ Chistes que funcionan: remate corto tras la frase, un personaje que contesta al 
 8. Entre 45 y 60 segundos, con un golpe o un plano nuevo cada uno o dos segundos. Música del Día 1 («A Kwela Fella», y «Profound Mystery» en los momentos de misterio).
 9. **Miniatura vertical** (`miniaturas/dia-N.jpg`, `taller/minis.py` + `DIA='DÍA N' node taller/portada.js … 1 540 960`): un protagonista y una amenaza, cartel rojo «DÍA N» y dos o tres palabras blancas y amarillas. Todo entre los píxeles 240 y 1680, que es lo que enseña Instagram.
 No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila o apodo.
+
+## Personajes 3D (solo para los videos que lo pidan)
+
+`G3=1` delante de `render3d.js` cambia `teatro.js` por `teatro3.js` + `muneco.js`: personajes con volumen a partir de las mismas opciones de `zq()`, sombras suaves, rayos de luz y mas color. Boca `malo`, `ojoC` (color de ojos) y el monstruo (`mon`,`mt`) solo existen ahi. Los shorts siguen en 2D sin esa variable.
