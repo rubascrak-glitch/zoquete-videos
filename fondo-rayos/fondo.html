@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><title>Fondo de rayos en bucle</title>
+<style>html,body{margin:0;background:#37c6f3;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:cover}</style>
+<canvas id="c"></canvas>
+<script src="rayos.js"></script>
+<script>
+// Todo se mueve en ciclos ENTEROS dentro de T segundos: el ultimo fotograma enlaza con el primero.
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080), T = 10;
+const S = Math.max(H / 463, W / 823);          // escala respecto a la imagen original
+const TAU = Math.PI * 2;
+const mk = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d'), big = mk(), small = mk(), cross = mk();
+const gB = big.getContext('2d'), gS = small.getContext('2d'), gC = cross.getContext('2d');
+const RMAX = Math.hypot(W, H) / 2 / S + 30;
+
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+function radial(ctx, stops, rgb) {             // stops: [radio, alfa, color?]
+  const R = stops[stops.length - 1][0], gr = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+  for (const [r, a, c] of stops) gr.addColorStop(r / R, `rgba(${c || rgb},${a})`);
+  return gr;
+}
+function begin(ctx, z) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, W, H); ctx.setTransform(S * z, 0, 0, S * z, W / 2, H / 2);
+}
+function mask(ctx, stops) {
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.fillStyle = radial(ctx, stops, '0,0,0'); ctx.fillRect(-RMAX, -RMAX, 2 * RMAX, 2 * RMAX);
+}
+
+const rays = RAYS.map(([x, y, a, L, s]) => {
+  const w = s * L * 0.88, s2 = Math.min(s, 0.125);          // punta real: el trozo tenue no se detecta
+  const L2 = Math.min(Math.max(L, w / s2), L + 48), k = L2 - L, an = a * Math.PI / 180;
+  return { x: x - Math.cos(an) * k, y: y - Math.sin(an) * k, an, slope: w / L2,
+    n: 6 + Math.floor(rnd() * 6), m: 13 + Math.floor(rnd() * 6), p: rnd(), p2: rnd(), amp: 20 + rnd() * 20 };
+});
+const streaks = Array.from({ length: 44 }, (_, i) => ({
+  an: (i + rnd() * 0.9) / 44 * TAU, n: 5 + Math.floor(rnd() * 5), p: rnd(), len: 45 + rnd() * 70, w: 1.2 + rnd() * 2 }));
+
+const N = 90, PITCH = 17, FLOW = 14;           // puntos por anillo, separacion, anillos por bucle
+function draw(t) {
+  const u = ((t / T) % 1 + 1) % 1, z = 1 + 0.018 * Math.sin(TAU * 5 * u);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgb(55,198,243)'; g.fillRect(0, 0, W, H);
+
+  // Puntos grandes: anillos que fluyen hacia fuera
+  begin(gB, z); gB.fillStyle = 'rgb(3,141,232)'; gB.beginPath();
+  const f = (u * FLOW) % 1;
+  for (let i = 5; (i + f) * PITCH < RMAX + 20; i++) {
+    const r = (i + f) * PITCH, rx = clamp(5.2 + (355 - r) * 0.026, 3.2, 10);
+    for (let j = 0; j < N; j++) {
+      const a = j / N * TAU, x = r * Math.cos(a), y = r * Math.sin(a);
+      gB.moveTo(x + rx, y); gB.ellipse(x, y, rx, rx * 1.15, 0, 0, TAU);
+    }
+  }
+  gB.fill();
+  // Puntos pequenos: trama fija recorrida por una onda
+  begin(gS, z); gS.fillStyle = 'rgb(18,150,235)'; gS.beginPath();
+  const c = 11.1, nx = Math.ceil(RMAX / c);
+  for (let i = -nx; i <= nx; i++) for (let j = -nx; j <= nx; j++) {
+    if ((i + j) & 1) continue;
+    const x0 = i * c + 1, y0 = j * c - 1, r = Math.hypot(x0, y0); if (r < 80 || r > RMAX) continue;
+    const wv = Math.sin(r / 95 * TAU - TAU * 10 * u), k = 1 + 2.5 * wv / r, R = 3.3 * (1 + 0.38 * wv);
+    gS.moveTo(x0 * k + R, y0 * k); gS.arc(x0 * k, y0 * k, R, 0, TAU);
+  }
+  gS.fill();
+  // Cruce de ambas tramas en azul oscuro
+  begin(gC, z); gC.save(); gC.setTransform(1, 0, 0, 1, 0, 0);
+  gC.drawImage(small, 0, 0); gC.globalCompositeOperation = 'source-in'; gC.drawImage(big, 0, 0);
+  gC.globalCompositeOperation = 'source-in'; gC.fillStyle = 'rgb(4,58,214)'; gC.fillRect(0, 0, W, H); gC.restore();
+
+  mask(gB, [[0, 0], [115, 0], [170, .16], [200, .32], [230, .52], [262, .76], [300, .95], [330, 1], [RMAX, 1]]);
+  mask(gS, [[0, 0], [110, 0], [150, .13], [200, .42], [240, .75], [280, 1], [RMAX, 1]]);
+  mask(gC, [[0, 0], [115, 0], [160, .1], [200, .28], [250, .65], [310, 1], [RMAX, 1]]);
+  for (const l of [big, small, cross]) g.drawImage(l, 0, 0);
+
+  // Rayos
+  g.setTransform(S, 0, 0, S, W / 2, H / 2);
+  g.fillStyle = radial(g, [[0, 0], [95, 0], [140, .6, '105,212,246'], [175, .95, '140,222,248'],
+    [230, 1, '183,234,251'], [280, 1, '235,250,254'], [315, 1], [RMAX, 1]], '255,255,255');
+  for (const s of streaks) {                   // destellos finos que salen disparados
+    const v = (u * s.n + s.p) % 1, r = 150 + v * v * 0.35 * 700 + v * 330, L = s.len * (0.5 + v);
+    const cx = Math.cos(s.an), sy = Math.sin(s.an), h = s.w * (0.4 + v), m = r + L * 0.75;
+    if (r > RMAX) continue;
+    g.beginPath(); g.moveTo(r * cx, r * sy); g.lineTo(m * cx - h * sy, m * sy + h * cx);
+    g.lineTo((r + L) * cx, (r + L) * sy); g.lineTo(m * cx + h * sy, m * sy - h * cx); g.fill();
+  }
+  g.beginPath();
+  for (const r of rays) {
+    const d = r.amp * (0.75 * Math.sin(TAU * (r.n * u + r.p)) + 0.25 * Math.sin(TAU * (r.m * u + r.p2)));
+    const cx = Math.cos(r.an), sy = Math.sin(r.an), x = r.x + cx * d, y = r.y + sy * d, L = 700;
+    const h = r.slope * L / 2 * (1 + 0.12 * Math.sin(TAU * (r.n * u + r.p2)));
+    g.moveTo(x, y); g.lineTo(x + cx * L - sy * h, y + sy * L + cx * h);
+    g.lineTo(x + cx * L + sy * h, y + sy * L - cx * h); g.closePath();
+  }
+  g.fill();
+}
+if (!q.has('render')) (function loop(ms) { draw(ms / 1000); requestAnimationFrame(loop); })(0);
+</script>
