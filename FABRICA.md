@@ -19,4 +19,5 @@ Chistes que funcionan: remate corto tras la frase, un personaje que contesta al 
 6. **Suscríbete con premio**, la tapa de los 50.000 con los ojos verdes, y «comenta cómo te hago» con la estantería (corta), en ese orden.
 7. **El último segundo contesta la pregunta** y enlaza con el principio.
 8. Entre 45 y 60 segundos, con un golpe o un plano nuevo cada uno o dos segundos. Música del Día 1 («A Kwela Fella», y «Profound Mystery» en los momentos de misterio).
+9. **Miniatura vertical** (`miniaturas/dia-N.jpg`, `taller/minis.py` + `DIA='DÍA N' node taller/portada.js … 1 540 960`): un protagonista y una amenaza, cartel rojo «DÍA N» y dos o tres palabras blancas y amarillas. Todo entre los píxeles 240 y 1680, que es lo que enseña Instagram.
 No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila o apodo.
