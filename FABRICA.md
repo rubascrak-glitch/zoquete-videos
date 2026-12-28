@@ -25,3 +25,8 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 ## Personajes 3D (solo para los videos que lo pidan)
 
 `G3=1` delante de `render3d.js` cambia `teatro.js` por `teatro3.js` + `muneco.js`: personajes con volumen a partir de las mismas opciones de `zq()`, sombras suaves, rayos de luz y mas color. Boca `malo`, `ojoC` (color de ojos) y el monstruo (`mon`,`mt`) solo existen ahi. Los shorts siguen en 2D sin esa variable.
+
+## Límite de Windsor y retención (28 de diciembre de 2026)
+- El plan gratis de Windsor deja **10 acciones de escritura al día** en YouTube (subir, cambiar textos, miniatura, contestar: todo cuenta). Se renueva a las 9:00 de España. Orden: primero la subida del «Día N», sus etiquetas y su miniatura; después, programar vídeos largos; lo que sobre, para comentarios.
+- DÍA 1: 82,7 % de retención media y 253 suscriptores con 3.744 visitas. Es el modelo de los «Día N». Los «En Mi Pueblo» quedan entre 68 y 92 %; las curiosidades, entre 57 y 72 % y casi sin suscriptores.
+- Pedidos nuevos para el Día 7 en adelante: Alfredo (trepamuros), Olga (villana de capa verde o monstruo), Lucía, Tito (villano), Antuan (guitarra), Ángela (gatito bebé con chupón), Eider (chancla con su nombre), Gelo y Gela (hielo), Génesis, Javier, Beatriz (bigote y sombrero), Cucho (monstruo de la alcantarilla), «chamba» (caballero), David, Adriana (una sola gafa), Alfred (bombero), Marce (hamburguesa con lentes y sombrero), Anely (boina), Leo.
