@@ -32,7 +32,7 @@ def trabajos(P):
     J=[(k.rstrip('1'),f'p_{k}',LP,13.0,0,v,1) for k,v in POOL.items()]; return J+[(p['escena'],p['clip'],p['b']-p['a'],p['ts'],p['ref'],p['var'],0) for p in P if 'escena' in p]
 def rotulo(txt,sub,h=720):
     from PIL import Image,ImageDraw,ImageFont
-    fs=[x for x in subprocess.run(['fc-list',':bold','file'],capture_output=True,text=True).stdout.replace(': ','').split('\n') if x]; pr=[x for x in fs if any(q in x for q in('LiberationSans-BoldItalic','DejaVuSans-BoldOblique','Bold'))]; pr.sort(key=lambda x:('Mono' in x or 'mono' in x,'BoldItalic' not in x and 'BoldOblique' not in x)); im=Image.new('RGBA',(1280,h)); d=ImageDraw.Draw(im); f=ImageFont.truetype(pr[0],118); g=ImageFont.truetype(pr[0],26); w=d.textlength(txt,font=f); t=Image.new('RGBA',(int(w)+20,150)); ImageDraw.Draw(t).text((10,5),txt,font=f,fill='white'); t=t.resize((int(t.width*1.25),105)); im.alpha_composite(t,((1280-t.width)//2,int(h*.40))); d.text(((1280-d.textlength(sub,font=g))/2,int(h*.40)+125),sub,font=g,fill='white'); return np.asarray(im).astype(float)
+    fs=[x for x in subprocess.run(['fc-list',':bold','file'],capture_output=True,text=True).stdout.replace(': ','').split('\n') if x]; pr=[x for x in fs if any(q in x for q in('LiberationSans-BoldItalic','DejaVuSans-BoldOblique','Bold'))]; pr.sort(key=lambda x:('Mono' in x or 'mono' in x,'BoldItalic' not in x and 'BoldOblique' not in x)); im=Image.new('RGBA',(1280,h)); d=ImageDraw.Draw(im); pr=[x for q in('InterDisplay-BoldItalic','Inter-BoldItalic','LiberationSans-BoldItalic') for x in fs if q in x]+pr; f=ImageFont.truetype(pr[0],118); g=ImageFont.truetype(pr[0],26); w=d.textlength(txt,font=f); t=Image.new('RGBA',(int(w)+20,150)); ImageDraw.Draw(t).text((10,5),txt,font=f,fill='white'); t=t.resize((int(t.width*1.25),105)); im.alpha_composite(t,((1280-t.width)//2,int(h*.40))); d.text(((1280-d.textlength(sub,font=g))/2,int(h*.40)+125),sub,font=g,fill='white'); return np.asarray(im).astype(float)
 def monta(P,song,out,dirs):
     from skimage.io import imread; from skimage.transform import resize; from color import grade
     import re; ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','24','-i','-','-i',song,'-t',str(FIN),'-c:v','libx264','-crf','18','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
@@ -48,7 +48,7 @@ def monta(P,song,out,dirs):
         if not ex(c,o+N-1): falta+=1; c='p_'+hay[p['i']%len(hay)]; o=max(0,min(LP-N,(p['i']*7)%20))
         for k in range(N):
             im=lee(ex(c,min(o+k,LP-1) if c[0]=='p' else k)).astype(float); t=n/FPS; a=max(0,min(1,(t-1.2)/.5,(4.4-t)/.4)) if t<5 else max(0,min(1,(t-(FIN-3.6))/.6)) if t>FIN-3.6 else 0
-            if a: im=im*(1-ti[...,3:]/255*a)+ti[...,:3]*ti[...,3:]/255*a
+            if a: im=im*(1-.55*a); im=im*(1-ti[...,3:]/255*a)+ti[...,:3]*ti[...,3:]/255*a
             im=im*min(1,t/.8,(FIN-t)/1.2); ff.stdin.write(np.clip(im,0,255).astype(np.uint8).tobytes()); n+=1
     ff.stdin.close(); ff.wait(); print('montado',n,'fotogramas; tomas pendientes',falta)
 if __name__=='__main__':
