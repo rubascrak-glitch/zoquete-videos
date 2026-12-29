@@ -9,7 +9,7 @@ def ruido(name,c1,c2,scale,rough=.9):   # material de ruido procedural
     x=N.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=(*c1,1); x.inputs[7].default_value=(*c2,1); r=N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value=.35; r.inputs['From Max'].default_value=.65
     L.new(t.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],r.inputs['Value']); L.new(r.outputs[0],x.inputs[0]); L.new(x.outputs[2],b.inputs['Base Color']); return m
 
-VIENTO=0; MUDO=False; REF=None; VAR=0
+VIENTO=0; GIRO=None; MUDO=False; REF=None; VAR=0
 VOZ=np.load(S+'/voz.npz'); BPM=129.2; T0=.209
 def mascota():
     with bpy.data.libraries.load(S+'/mascota.blend') as (a,b): b.objects=a.objects
@@ -56,7 +56,7 @@ def conductor(ch,t0,n):
     for s,s_ in((1,'L'),(-1,'R')):
         e=ik(m,'antebrazo'+s_,(0,0,0),ch); e.location=(.275+s*.150,-.235,.765); pose(m,{'muslo'+s_:(-78,-s*8,0),'espinilla'+s_:(52,0,0),'pie'+s_:(-10,0,0),'brazo'+s_:(-50,0,0),'antebrazo'+s_:(-60,0,0),'mano'+s_:(-15,0,0)}); pose(m,mano(s_,'puno'))
     for fr in range(n+1):
-        t=t0+fr/24; p1=2*math.pi*(t-T0)*BPM/60; pose(m,{'pecho':(4+2*math.cos(p1),0,2*math.sin(p1/4)),'cabeza':(4*math.cos(p1-.6)-3,3*math.sin(p1/4),(26 if t%5>3.1 else 8)*1.0+4*math.sin(t))},fr); boca(t,fr); ojos(t,fr,5,(-.15,-.05))
+        t=t0+fr/24; p1=2*math.pi*(t-T0)*BPM/60; pose(m,{'pecho':(4+2*math.cos(p1),0,2*math.sin(p1/4)),'cabeza':(4*math.cos(p1-.6)-3,3*math.sin(p1/4),(GIRO if GIRO else 26 if t%5>3.1 else 8)+4*math.sin(t))},fr); boca(t,fr); ojos(t,fr,5,(-.15,-.05))
     return m
 def lineal(o):
     for l in o.animation_data.action.layers:
