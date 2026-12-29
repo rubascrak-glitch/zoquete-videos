@@ -63,7 +63,11 @@ def viento():x=tt(1.4);return filt(rng.standard_normal(len(x)),[250,1100],'band'
 def grillo():x=tt(.5);return np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*24*x)>.1)*np.sin(np.pi*x/.5)
 def campana():x=tt(1.8);return sum(g*np.sin(2*np.pi*620*k*x)*np.exp(-x*d) for k,g,d in[(.5,.5,2),(1,1,2.6),(1.19,.6,3.4),(1.5,.5,4),(2,.6,5),(2.74,.35,7),(3.76,.2,10)])/2.6*np.minimum(1,x/.002)
 def beee():x=tt(.75);f=430*(1-.12*x/.75)*(1+.035*np.sin(2*np.pi*11*x));w=np.sin(np.cumsum(2*np.pi*f/SR));p=np.cumsum(f/SR)%1*2-1;return filt(p,[700,3400],'band')*(.62+.38*np.sin(2*np.pi*11*x))*np.minimum(1,x/.05)*np.minimum(1,(.75-x)/.15)*1.3
-SY=dict(beee=beee,wind=viento,crick=grillo,dong=campana)
+def ronq():
+    x=tt(2.3);a=np.zeros(len(x));k=x<1.25;am=1-.85*(np.sin(2*np.pi*(24+5*np.sin(2.2*x))*x)>.0);n=rng.standard_normal(len(x))
+    a+=filt(np.cumsum(n)*0+n,[90,620],'band')*am*np.sin(np.pi*np.clip(x/1.25,0,1))**.7*k*3.2+np.sin(2*np.pi*78*x)*am*.35*np.sin(np.pi*np.clip(x/1.25,0,1))*k
+    y=np.clip((x-1.4)/.85,0,1);a+=filt(n,[900,2600],'band')*np.sin(np.pi*y)*.35+np.sin(np.cumsum(2*np.pi*(1500-700*y)/SR))*np.sin(np.pi*y)*.16;return a/abs(a).max()
+SY=dict(ronq=ronq,beee=beee,wind=viento,crick=grillo,dong=campana)
 M=dict(pop='pop-small-in pop-medium-bubble pop-medium-in pop-small-bubble pop-large-in pop-large-bubble',whoosh='whoosh-fast-medium swish-hard zip-in-medium whoosh-fast-hard swipe-fast-firm swish-medium zip-in-hard',
  thud='impact-heavy-firm impact-deep-hard impact-heavy-hard boom-hit-medium impact-deep-firm',boing='move-spring move-bounce notification-failure-wobble transform-stretch',ding='tone-ding-high notification-success-pluck tone-ding-mid shimmer-short-bright notification-success-bubble',
  tromb='notification-failure-fall notification-failure-deflate',crack='impact-medium-hard click-snap-firm',scratch='mechanical-ratchet-heavy zip-out-hard',splash='props-splash',freeze='shimmer-medium-sparkle',hit='impact-medium-firm',
