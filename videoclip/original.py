@@ -270,7 +270,7 @@ def tono(e):
     if e in P_: return (.80,.95,1.05)
     return (1,1,1)
 TOPE={'t':1.35,'p':1.6}
-def monta(cancion,salida,fin=FIN):
+def monta(cancion,salida,fin=FIN,ini=0):       # sin cancion: tramo mudo para unir despues
     from PIL import Image; from concurrent.futures import ThreadPoolExecutor; from scipy.ndimage import uniform_filter1d; from color import grade
     R=tabla(); G=ganancias(R); de={}; falta=[]; TON={p['id']:tono(p['e']) for p in R}
     for p in R:
@@ -299,9 +299,9 @@ def monta(cancion,salida,fin=FIN):
         elif p['id'] in(214,215): t=np.maximum(ti3,ti4)
         if t is not None: im=im*(1-.28*(p['id']==3)); im=im*(1-t)+255*t
         n=r-DESF; im=im*min(1,(FIN-n)/30); return np.clip(im,0,255).astype(np.uint8).tobytes()
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','24','-i','-','-i',cancion,'-t',str(fin/24),'-c:v','libx264','-crf','20','-maxrate','7M','-bufsize','14M','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',salida],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','24','-i','-',*(['-ss',str(ini/24),'-i',cancion,'-t',str((fin-ini)/24)] if cancion!='-' else []),'-c:v','libx264','-crf','20','-maxrate','7M','-bufsize','14M','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',salida],stdin=subprocess.PIPE)
     with ThreadPoolExecutor(4) as ex:
-        for s in range(DESF,DESF+fin,48): [ff.stdin.write(b) for b in ex.map(hace,range(s,min(s+48,DESF+fin)))]
+        for s in range(DESF+ini,DESF+fin,48): [ff.stdin.write(b) for b in ex.map(hace,range(s,min(s+48,DESF+fin)))]
     ff.stdin.close(); ff.wait(); print('montado; fotogramas sustituidos o ausentes:',len(falta),sorted({i for i,_ in falta})[:40])
 if __name__=='__main__':
     m=sys.argv[1]; a=sys.argv[2:]
@@ -310,4 +310,4 @@ if __name__=='__main__':
         if a and a[0]=='ver': print(len(R),'planos;',sum(p['canta'] for p in R),'con la mascota;',sum(p['n'] for p in R),'fotogramas;',len({p['e'] for p in R}),'escenas'); print('sin mascota por letra:',[(p['id'],p['e'],round(p['ts'],1)) for p in R if p.get('sin')])
         else: [print(p['id'],a[0],a[1]) for p in R if p['e']!='negro']
     if m=='toma': toma(int(a[0]),int(a[1]),int(a[2]),int(a[3]) if len(a)>3 else None,a[4] if len(a)>4 else None)
-    if m=='monta': monta(a[0],a[1],int(a[2]) if len(a)>2 else FIN)
+    if m=='monta': monta(a[0],a[1],int(a[2]) if len(a)>2 else FIN,int(a[3]) if len(a)>3 else 0)
