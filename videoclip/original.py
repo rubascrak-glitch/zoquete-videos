@@ -6,7 +6,7 @@ C=[round(float(x)*24) for x in open(S+'/cortes.txt').read().split()]
 # --- tabla: indice de corte del original -> (escena, parametros)
 P_={'pe':((.45,-5.6,1.05),(.15,-5.2,1.08),1.02,33,0),'pe2':((-2.4,-5.4,.60),(-1.7,-5.1,.70),1.05,33,.03),'pa':((.45,-4.6,1.15),(.15,-4.3,1.20),1.16,35,0),'pa2':((-1.3,-4.4,.95),(-.9,-4.2,1.05),1.18,35,-.05),'pa3':((1.25,-4.3,1.25),(.85,-4.1,1.25),1.18,35,.04),
     'pm':((-.75,-3.8,1.35),(-.45,-3.5,1.40),1.28,33,.08),'pm2':((.70,-3.75,1.20),(.40,-3.5,1.25),1.28,33,-.06),'pm3':((-.15,-3.5,1.15),(-.10,-3.8,1.20),1.27,32,0),'pp':((.15,-3.25,1.40),(-.05,-3.1,1.42),1.40,33,.03),'pp2':((-.45,-3.2,1.15),(-.30,-3.0,1.22),1.38,33,-.07)}
-T={0:'negro',1:'torre',2:'recta',3:'pista',4:'puerta',6:'puerta2',7:'d_capo',8:'d_aleron',9:'d_faro',10:'d_puerta',11:'d_optica',12:'pa',13:'d_trasera',14:'pe',15:'d_aleron2',16:'n_paso',17:'pm',18:'d_piloto',19:'pa3',20:'pe2',21:'pp',23:'l_balcon',24:'l_ancho',25:'l_monitor',26:'l_teclado',28:'pm2',29:'pa',30:'pm3',31:'l_trio',33:'l_trio',34:'l_silla',35:'pe',36:'pp2',37:'l_silla',38:'l_nuca',39:'l_cable',40:'t_faro',42:'t_espejo',44:'t_aleron',46:'e_torre',48:'e_rueda',49:'e_lado',51:'e_frente',52:'e_aleron',53:'e_capo',54:'e_capo',55:'e_aleron2',
+T={0:'negro',1:'torre',2:'recta',3:'pista',4:'puerta',6:'puerta2',7:'d_capo',8:'d_aleron',9:'d_faro',10:'d_puerta',11:'d_optica',12:'pa',13:'d_trasera',14:'pe',15:'d_aleron2',16:'n_paso',17:'pm',18:'d_piloto',19:'pa3',20:'pe2',21:'pp',23:'l_balcon',24:'l_ancho',25:'l_monitor',26:'l_teclado',28:'pm2',29:'pa',30:'pm3',31:'l_trio',33:'l_silla',34:'l_silla',35:'pe',36:'pp2',37:'l_silla',38:'l_nuca',39:'l_cable',40:'t_faro',42:'t_espejo',44:'t_aleron',46:'e_torre',48:'e_rueda',49:'e_lado',51:'e_frente',52:'e_aleron',53:'e_capo',54:'e_capo',55:'e_aleron2',
    56:'c_lado',57:'c_frente',58:'c_dentro',59:'m_aleron',60:'l_teclado',61:'l_trio2',62:'l_perfil',63:'l_perfil2',64:'m_aleron2',65:'c_lado',67:'m_espejo',68:'m_capo',69:'c_dentro',70:'m_capo',71:'l_perfil2',73:'l_perfil',74:'l_nuca',75:'c_frente',76:'c_lado',77:'pista',78:'m_espejo2',79:'c_mano',81:'d_linea',82:'recta',83:'o_cenital',84:'o_ancho',85:'l_monitor',86:'o_cenital',87:'l_silla2',88:'l_ancho2',89:'b_medio',90:'cartel',92:'o_cenital',93:'n_recta',94:'n_recta',95:'l_aparato',96:'b_medio2',98:'n_lejos',99:'l_ancho',101:'l_trio',103:'l_perfil',104:'l_guante',105:'ojo',106:'n_lado',107:'l_guante',109:'l_perfil',110:'c_frente',111:'l_ventana',112:'o_cenital',113:'n_paso',114:'l_vista',115:'l_ancho2',116:'l_teclado',117:'l_vista',118:'c_frente',120:'c_lado',121:'c_frente2',122:'b_medio',123:'c_dentro',124:'n_lejos2',125:'pp',127:'pp',128:'pe2',129:'pm3',130:'pe',132:'c_frente2',133:'c_frente',134:'pe',135:'n_lejos',136:'n_faros',138:'n_faros2',140:'n_trasera',141:'c_lado',142:'m_capo',143:'pp2',144:'pa3',145:'o_cenital',146:'c_dentro',147:'n_atras',148:'c_lado',149:'pa',150:'c_frente',151:'pp',153:'n_atras2',154:'n_lado2',155:'pm2',156:'e_frente',157:'e_aleron',158:'pm',159:'n_faros',160:'n_atras',161:'pa2',162:'c_frente2',163:'pe2',164:'n_lado2',165:'n_trasera',166:'m_capo',167:'c_lado',168:'o_cenital',169:'n_faros2',170:'n_paso',172:'pm3',173:'pp2',174:'b_box',175:'n_trasera',176:'b_box',177:'o_cenital',178:'pp',179:'b_box',180:'o_cenital',182:'pa2',183:'n_atras3',184:'b_box2',185:'b_box',186:'l_nuca',187:'l_trio2',188:'pe',189:'l_guante',190:'d_linea',191:'ojo',193:'l_monitor',194:'pa3',195:'l_ancho2',196:'l_cara',198:'l_cara2',199:'l_ancho',200:'pe',201:'pm2',202:'e_lado2',204:'e_capo',206:'pe',208:'pm',209:'m_capo',210:'c_lado',211:'c_frente',212:'o_ancho',214:'o_ancho',215:'o_ancho'}
 # frases explicitas (segundos de la cancion): ahi no sale la mascota y se usa un plano equivalente del coche
 VETO=[(6.67,10.65),(18.34,19.8),(41.58,44.35),(53.76,55.58),(61.42,63.11),(95.56,102.65),(117.02,118.73),(124.01,128.52)]
@@ -256,10 +256,23 @@ def ganancias(R):
         if base<4: continue
         for r in list(range(a,min(b,a+6)))+list(range(max(a,b-6),b)): g=L[r]/base; G[r]=np.clip(g,.45,top) if abs(g-1)>.05 else 1
     return G
-DOBLE={781,782,1167,1267,2246,2282,3757}                # fotogramas con la pelicula saltada en el original
+DOBLE={781,1167,1267,2246,2282,3757}                # fotogramas con la pelicula saltada en el original
+def tono(e):
+    """Equilibrio por escena: exteriores de dia hacia el azul verdoso del original y luces contenidas."""
+    f=e.split('_')[0]
+    if e in('l_balcon','l_vista'): return (.42,.62,.76)
+    if e in('torre','recta','pista'): return (.62,.82,.92)
+    if f in('e','m','b'): return (.66,.86,.98)
+    if f in('c','o'): return (.78,.94,1.02)
+    if f=='t': return (.42,.56,.62)
+    if f=='d': return (.62,.78,.86)
+    if f=='l': return (.72,1.0,1.04)
+    if e in P_: return (.80,.95,1.05)
+    return (1,1,1)
+TOPE={'t':1.35,'p':1.6}
 def monta(cancion,salida,fin=FIN):
     from PIL import Image; from concurrent.futures import ThreadPoolExecutor; from scipy.ndimage import uniform_filter1d; from color import grade
-    R=tabla(); G=ganancias(R); de={}; falta=[]
+    R=tabla(); G=ganancias(R); de={}; falta=[]; TON={p['id']:tono(p['e']) for p in R}
     for p in R:
         for k in range(p['n']): de[p['a']+k]=(p,k)
     ti1=letrero('RUBAS EL MEJOR',338,40); ti2=letrero('DAYTONA',300,118); ti3=letrero('DAYTONA',36,150,1.45); ti4=letrero('RUBAS EL MEJOR',640,34)
@@ -268,7 +281,7 @@ def monta(cancion,salida,fin=FIN):
         while not os.path.exists(f) and q>0: q-=1; f=f'{DIR}/{i:03d}_{q:04d}.png'
         if not os.path.exists(f): falta.append((i,k)); return np.zeros((720,1280,3),np.float32)
         if q!=k: falta.append((i,k))
-        return np.asarray(Image.fromarray(grade(np.asarray(Image.open(f).convert('RGB')),i*1000+k)).resize((1280,720),Image.LANCZOS)).astype(np.float32)
+        return np.asarray(Image.fromarray(grade(np.asarray(Image.open(f).convert('RGB')),i*1000+k,TON[i])).resize((1280,720),Image.LANCZOS)).astype(np.float32)
     def hace(r):
         p,k=de[r]; im=lee(p['id'],k) if p['e']!='negro' else np.zeros((720,1280,3),np.float32)
         if p['e']=='e_lado': im=im[::-1]
@@ -277,7 +290,8 @@ def monta(cancion,salida,fin=FIN):
         if p['id']==20 and k<3: im=uniform_filter1d(im,[420,300,120][k],axis=1)          # barrido
         if r==1680: im=.45*im+.55*np.maximum(im,np.roll(im,60,0))
         g=G[r]
-        if r in DOBLE: im=np.clip(.62*im+.55*np.roll(im,-390,0)+18,0,255); g=max(1,min(g,1.35))
+        if r in DOBLE: q=im.copy(); q[375:]=np.clip(.5*im[375:]+.5*im[:345]+38,0,255); im=q; g=max(1,min(g,1.35))
+        g=min(g,TOPE.get(p['e'][0],1.95))
         if g!=1: x=(im/255)**2.2*g**1.9; im=255*np.where(x>.7,.7+.3*np.tanh((x-.7)/.3),x)**(1/2.2)
         t=None
         if p['id']==2: t=ti1
