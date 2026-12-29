@@ -33,3 +33,4 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Cambio de numeración: el usuario publicó el DÍA 4 el 28 de diciembre a las 22:15. DÍA 5 (33) = 29 de diciembre; DÍA 6 = el gigante dormido, para el 30 (posición 36, 36-dia6.mp4, shorts/38-dia6; lo sube el usuario la noche del 29); el de Nochevieja (34, shorts/37-dia6) pasa a ser DÍA 7, el 31; DÍA 8 = 1 de enero.
 - Vecinos ya presentados en el DÍA 6: Chamba, Antuan, Eider, Olga, Ángela, Marce y Alfredo (con escena), y en la estantería Tito, Cucho, Adriana, Leo, Beatriz, Anely, Génesis, Lucía, Javier, David, Gela, Alfred y Crismar.
 - Recurso nuevo del DÍA 6: un medidor («RUIDO») siempre a la vista que sube y baja con cada vecino, y una amenaza (el gigante) presente detrás en todos los planos.
+- El DÍA 6 sale el 29 de diciembre a las 22:00 (lo pidió el usuario). El 30 queda sin «Día»; el DÍA 7 sigue el 31 a las 14:00.
