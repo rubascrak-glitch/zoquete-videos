@@ -346,15 +346,17 @@
  },
  {
   "e": "37-dia6",
-  "n": "Día 6: las doce campanadas",
-  "titulo": "DÍA 7: Si Este Reloj No Da Las 12… NO HAY 2027 😱🔔",
-  "desc": "El reloj del pueblo se ha parado en Nochevieja y faltan doce campanadas. 🔔 Ayudan el juez y su mazo, Rossita y su único diente 🦷, el pollo con gafas 🐔, la empanada con sombrero 🥟 (y el perro de Manu 🐶)… Hasta la dragona y el bombero. 🐉🚒 ¿Quién da la última? ¡Y 20 vecinos en la estantería: búscate!\n\n👉 Suscríbete y comenta cómo te hago: mañana, el DÍA 8.\n🚫 La tapa de la fuente se abre cuando seamos 50.000.\n\n¡Feliz año, vecinos! 🎉\n\nMúsica: «A Kwela Fella» y «Profound Mystery», John Bartmann (CC0). Efectos: SFX Kit de Wyzowl (CC0).\n\n#zoquete #humor #shorts",
+  "n": "Día 8: las doce campanadas",
+  "titulo": "DÍA 8: El RELOJ De Nochevieja Se Ha PARADO 😱🔔",
+  "desc": "El reloj del pueblo se ha parado y, si no da las doce campanadas, no hay 2027. 🔔 Ayudan el juez y su mazo, Rossita y su único diente 🦷, el pollo con gafas 🐔, la empanada con sombrero 🥟 (y el perro de Manu 🐶)… Hasta la dragona y el bombero. 🐉🚒 ¿Quién da la última? ¡Y 20 vecinos en la estantería: búscate!\n\n👉 Suscríbete y comenta cómo te hago: puedes ser el próximo vecino del pueblo.\n🚫 La tapa de la fuente se abre cuando seamos 50.000.\n\n¡Feliz año, vecinos! 🎉\n\nMúsica: «A Kwela Fella» y «Profound Mystery», John Bartmann (CC0). Efectos: SFX Kit de Wyzowl (CC0).\n\n#zoquete #humor #shorts",
   "com": "¿Quién da la última campanada? 🔔👀 Dime cómo te hago y empiezas el año en el pueblo 👇",
   "cat": "23",
-  "at": "2026-12-31T14:00:00+01:00",
+  "at": "2026-12-30T20:00:00+01:00",
   "basado_en": [
    "Ca1pkcdr80o"
-  ]
+  ],
+  "archivo": "34-dia8.mp4",
+  "mini": "miniaturas/dia-8.jpg"
  },
  {
   "e": "51-episodio2",
@@ -395,5 +397,19 @@
    "Ca1pkcdr80o"
   ],
   "id": "22mssKs7POs"
+ },
+ {
+  "e": "39-dia7",
+  "n": "Día 7: penaltis contra el gigante",
+  "titulo": "DÍA 7: El GIGANTE Nos Reta A PENALTIS… ⚽😱",
+  "desc": "El gigante se ha despertado y quiere jugar a penaltis: si los para todos, se queda con el pueblo. ⚽ En este pueblo cada suscriptor es un vecino, así que tiran los vecinos: Arthuro 👞, Martín 💩, el kiwi de los brazos enormes 🥝💪, Luis el mago 🎩… y William, que se ha ido con el gigante. 🧤 ¿Quién mete el último? ¡Y 20 vecinos en la estantería: búscate!\n\n👉 Suscríbete y comenta cómo te hago: esta noche, el DÍA 8.\n🚫 La tapa de la fuente se abre cuando seamos 50.000.\n\nMúsica: «A Kwela Fella» y «Profound Mystery», John Bartmann (CC0). Efectos: SFX Kit de Wyzowl (CC0).\n\n#zoquete #humor #shorts",
+  "com": "¿Fue gol de la patata o de Luis? 🥔🎩 Y dime cómo te hago 👇",
+  "cat": "23",
+  "at": "2026-12-30T14:00:00+01:00",
+  "basado_en": [
+   "Ca1pkcdr80o"
+  ],
+  "archivo": "37-dia7.mp4",
+  "mini": "miniaturas/dia-7.jpg"
  }
 ]

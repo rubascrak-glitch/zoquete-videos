@@ -1,9 +1,9 @@
-# «Día 6» (31 de diciembre): el reloj se ha parado y faltan doce campanadas. El contador 0/12 tira del video hasta el ultimo segundo.
+# «Día 8» (30 de diciembre, segundo del dia; antes iba a ser el 6 y el 7): el reloj se ha parado y faltan doce campanadas. El contador 0/12 tira del video hasta el ultimo segundo.
 VOZ=.86;VELOZ=1.0;AIRE=.8;CLARA=1;TOMAS=6
 AGUDO={'N':3.5}
 DICE={'Manu':'Mánu'}
 SID={'T':8,'M':8};VEL={'T':[1.14,1.08,1.2,1.03],'M':[.98,1.02,1.06,.94]};TONO={'M':94}
-L=[('N', 'Este pueblo ya tiene más de mil vecinos.', 1, 0.05),
+L=[('N', 'El reloj del pueblo se ha parado. Y faltan doce campanadas.', 1, 0.05),
 ('N', 'Si este reloj no da las doce, no hay año nuevo.', 1, 0.05),
 ('N', 'Aquí, cada suscriptor es un vecino. Así que han venido todos.', 1, 0.08),
 ('N', 'El juez da la primera, con su mazo.', 1, 0.2),
@@ -24,7 +24,8 @@ L=[('N', 'Este pueblo ya tiene más de mil vecinos.', 1, 0.05),
 ('N', 'La costurera le hace un vestido a la campana.', 1, 0.08),
 ('N', 'Y el pollo, sigue bailando.', 1, 0.25),
 ('N', '¿Quién da la última?', 1, 0.5),
-('M', '¡Feliz año, vecinos!', 1, 0.7),
+('M', '¡Feliz año, vecinos!', 1, 0.45),
+('N', 'Vaya. Se ha vuelto a parar.', 1, 0.5),
 ]
 HUS={12:.95}
 AVISO=-1
@@ -51,5 +52,5 @@ SFX+=[('whoosh-fast-hard',7,None,.1,.7,3,.3),('impact-heavy-hard',7,'cara',-.04,
 ('impact-deep-hard',16,'quedan',-.1,1),('time-clock',16,None,0,.7),('time-clock',17,None,0,.6),('time-clock',18,None,0,.6),('time-clock',19,None,0,.6),
 ('swish-hard',18,'vestido',-.1,.9),('notification-success-sparkle',18,'vestido',.1,.6),('impact-medium-firm',19,None,.05,.6,5,.21)]
 for i,w,o in((7,'cara',-.02),(8,'fin',.2),(9,'ocho',-.03)):SFX+=[('cinematic-metal-big',i,w,o,.75),('tone-ding-low',i,w,o,1)]
-SFX+=[('impact-heavy-hard',0,None,0,.8),('whoosh-fast-hard',0,'más',-.1,.6),('pop-large-in',0,'mil',0,.8)]
+SFX+=[('impact-heavy-hard',0,None,0,.7),('time-clock-fast',0,None,.1,.7),('whoosh-fast-hard',0,'pueblo',-.1,.6),('mechanical-latch-heavy',0,'parado',-.02,1.1),('digital-power-down',0,'parado',.1,.7),('cinematic-metal-big',0,'doce',0,.6),('mechanical-latch-heavy',22,None,-.12,1.1),('digital-power-down',22,None,0,.7),('bonk',22,'parar',.05,.8)]
 SFX+=[('notification-success-ding-ding',14,'mil',0,.5),('mechanical-ratchet-heavy',14,'abriremos',0,.7),('mechanical-latch-heavy',14,'debajo',-.1,.9),('boom-hit-medium',14,'debajo',0,.8),('bass-sub-drop-short',14,'fuente',0,.8)]
