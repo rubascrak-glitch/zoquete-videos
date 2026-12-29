@@ -26,7 +26,9 @@ def plan():
                     k=orden[ip%len(orden)]; ip+=1
                     if not(veto and k=='joyas'): break
             if u>FIN-5: k='apertura'
-            n=b-a; d=[0,LP-n][uso[k]%2] if n<LP else 0; uso[k]+=1; out.append(dict(i=i,a=a,b=b,clip='p_'+k,off=d))
+            n=b-a; d=[0,LP-n][uso[k]%2] if n<LP else 0; uso[k]+=1
+            if k=='pasa': d=max(0,min(LP-n,44-int(n*.5)))      # que el coche cruce en mitad del plano
+            out.append(dict(i=i,a=a,b=b,clip='p_'+k,off=d))
     return out
 def trabajos(P):
     J=[(k.rstrip('1'),f'p_{k}',LP,13.0,0,v,1) for k,v in POOL.items()]; return J+[(p['escena'],p['clip'],p['b']-p['a'],p['ts'],p['ref'],p['var'],0) for p in P if 'escena' in p]
