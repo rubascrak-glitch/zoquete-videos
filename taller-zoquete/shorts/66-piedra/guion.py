@@ -1,0 +1,55 @@
+# Idea: «Si dices la verdad te vuelves piedra; si mientes, te traga» (5,6 M). Salida propia: una pregunta no es verdad ni mentira.
+PAUSA=.15;VOZ=.88;VELOZ=1.0;AIRE=.85;CLARA=1;TOMAS=6
+AGUDO={'N':3.5}
+DICE={}
+SID={'T':8,'M':8,'Z':7};VEL={'T':[1.14,1.08,1.2,1.03],'M':[.98,1.02,1.06,.94]};TONO={'M':94}
+L=[('N', 'En este pueblo, si dices la verdad, te vuelves piedra. Y si mientes, te come.', 1, 0.1),
+('N', 'Cada noche, elige a uno. Y hoy, me ha tocado a mí.', 1, 0.12),
+('N', 'El panadero le dijo: mi pan está rico. Era mentira.', 1, 0.3),
+('N', 'La abuela le dijo: qué feo eres. Era verdad.', 1, 0.3),
+('N', 'Y el más listo no dijo nada. Se lo comió por maleducado.', 1, 0.15),
+('N', 'El alcalde le dijo: voy a bajar los impuestos. Se lo comió dos veces.', 1, 0.2),
+('N', 'Y el novio le dijo: mi suegra es un encanto. No dejó ni los zapatos.', 1, 0.2),
+('N', 'Me tocó. Abrió la tapa. Y me dijo:', 1, 0.05),
+('M', 'Habla.', 1, 0.3),
+('N', 'Ni verdad, ni mentira. ¿Qué podía decir?', 1, 0.15),
+('N', '¿Tú qué le dirías? ¡Suscríbete, corre!', 1, 0.15),
+('N', 'Y entonces, lo miré a los ojos, y le dije: ¿queda papel?', 1, 0.35),
+('M', '¿Eh?', 1, 0.25),
+('N', 'Una pregunta no es verdad. Y tampoco es mentira.', 1, 0.12),
+('N', 'Lleva pensándolo desde el lunes.', 1, 0.15),
+('N', 'Y ten cuidado. Porque en este pueblo,', 1, 0.1)]
+HUS={}
+AVISO=-1
+CALLA=[]
+SFX=[('impact-heavy-hard', 0, 'piedra', -0.1, 1),
+('foley-wood-touch', 0, 'piedra', 0.0, 0.6, 6, 0.04),
+('swish-hard', 0, 'come', -0.16, 0.8),
+('impact-medium-hard', 0, 'come', 0.14, 1),
+('bass-sub-drop-short', 0, 'come', 0.14, 0.6),
+('pop', 1, None, 0.0, 0.5, 8, 0.15),
+('impact-medium-firm', 1, 'tocado', -0.4, 0.9),
+('swish-hard', 2, 'mentira', -0.1, 0.8),
+('impact-medium-hard', 2, 'mentira', 0.2, 1),
+('impact-heavy-hard', 3, 'verdad', -0.08, 1),
+('notification-failure-deflate', 3, 'feo', 0.35, 0.4),
+('swish-hard', 4, 'comió', -0.16, 0.8),
+('impact-medium-hard', 4, 'comió', 0.14, 1),
+('notification-failure-wobble', 4, 'maleducado', 0.1, 0.5),
+('swish-hard', 5, 'voy', 1.0, 0.7),
+('impact-medium-hard', 5, 'dos', -0.35, 0.9),
+('impact-heavy-hard', 5, 'dos', 0.75, 1),
+('swish-hard', 6, 'encanto', 0.55, 0.7),
+('impact-medium-hard', 6, 'dejó', -0.2, 1),
+('pop', 6, 'zapatos', -0.1, 0.8),
+('bass-rumble-short', 7, 'abrió', -0.05, 1),
+('impact-heavy-hard', 8, None, -0.05, 1.1),
+('bass-sub-drop-short', 8, None, 0, 0.8),
+('swish-soft', 9, 'qué', -0.1, 0.5),
+('click-snap-firm', 10, 'suscríbete', 0.45, 0.8),
+('notification-success-ding-ding', 10, 'suscríbete', 0.52, 0.4),
+('whoosh-fast-medium', 11, 'ojos', -0.3, 0.5),
+('pop', 12, None, -0.05, 0.9),
+('notification-success-ding-ding', 13, 'tampoco', 0.0, 0.4),
+('swish-soft', 14, None, -0.05, 0.5),
+('bass-rumble-short', 15, None, 0, 0.6)]

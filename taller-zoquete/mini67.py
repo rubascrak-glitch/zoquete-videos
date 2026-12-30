@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/home/user/taller-tmp')
+from minigen import mini
+mini('67-nube',67,r'''
+const NUB=`<path d="M-240 90Q-330 80-310-10-290-90-210-80-200-190-80-190-30-260 70-230 150-220 170-140 270-150 290-50 340 60 240 90z" fill="#8E9AC4" ${st(18)}/><path d="M-226 66H236Q300 50 286-20 250 30 160 24 60 60-60 30-180 50-296 10-296 60-226 66z" fill="#6C78A6"/><circle cx="-80" cy="-50" r="58" fill="#fff" ${st(13)}/><circle cx="90" cy="-50" r="58" fill="#fff" ${st(13)}/><circle cx="-70" cy="-30" r="26"/><circle cx="80" cy="-30" r="26"/><path d="M-160-130L-30-90M170-130L40-90" fill="none" ${st(28)}/><path d="M-40 44Q6 8 52 44" fill="none" ${st(16)}/>`;
+pl(0,()=>({cam:[0,1.5,24],ve:[0,2.1,12],fov:56,actores:[{id:'ra',svg:`<path d="M-110-330H110L290 330H-290z" fill="#FFF07A" opacity=".75"/>`,x:0,y:.4,z:13.6,s:2.0,sombra:0,suelo:-9},{id:'nu',svg:NUB,x:0,y:2.2,z:14.4,s:1.75,sombra:0,suelo:-9},{id:'yo',svg:zq({...YO,mouth:'o',lid:0,brow:-28,py:-.7,armL:[-140,-90],armR:[140,-90],run:2}),x:.05,y:.8,z:15.4,s:1.2,rz:.16,sombra:0}],gente:[]}));''')
