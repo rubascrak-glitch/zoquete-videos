@@ -58,3 +58,10 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Virales 61 a 70 (posiciones 40 en adelante) hechos con estas reglas.
 
 **Duración de los Shorts (petición del 30 de diciembre): de 30 a 50 segundos.** Sustituye a cualquier duración anterior.
+
+## Revisión del 30 de diciembre por la noche (datos hasta el 28)
+- **Día 3: 107 % de media** (se ve más de una vez). 24 s, 13 frases, peligro en la primera frase y final que engancha con el principio. Su única caída fuerte (-14 puntos) está en «Hoy salen cien. ¡Para el vídeo y búscate!».
+- **Día 4: 61 %.** Pierde unos 35 puntos entre los segundos 4 y 14, que es la lista de vecinos con nombre; otros 9 con «cuando seamos cincuenta mil».
+- **Día 1: 76 %, y 10,5 suscriptores por cada 100 visitas.** Día 4: 2,6. Día 2: 1. Día 3: 0,4.
+- Regla: arrancar y acabar como el Día 3, prometer como el Día 1 («cada suscriptor es un vecino») y nunca leer listas de nombres.
+- Peticiones nuevas: salchicha con patas, porrista con bigote y sombrero, vecina de la chancla voladora, Nils (monstruo morado), Elliot pasa a pizza, Enzo con corona, Abril con vestido rosa, Agustina rosa de pelo largo, Zoe con moño, Sopitas 2 (amarillo, orejas de gato, pescado), gamer, pizza con matcha, Misty (gata), unicornio, Tacorín (reparte tacos), Riki (boina de artista), Nacho (repetir cómo lo quería).
