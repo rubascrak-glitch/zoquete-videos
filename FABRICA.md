@@ -56,3 +56,5 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Lo que aguanta: el peligro (tapa, mano) y una historia con principio y final (La Haces Tú: 64 % cerca del final; Día 1: 39 %).
 - Reglas: peligro antes del segundo 4; nada de listas de nombres; «suscríbete» de 2 s como mucho, en plena tensión y con el mejor chiste DESPUÉS; plano nuevo cada 1,5 s o menos; el final enlaza con el principio.
 - Virales 61 a 70 (posiciones 40 en adelante) hechos con estas reglas.
+
+**Duración de los Shorts (petición del 30 de diciembre): de 30 a 50 segundos.** Sustituye a cualquier duración anterior.
