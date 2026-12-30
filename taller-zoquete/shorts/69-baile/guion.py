@@ -1,0 +1,55 @@
+# Idea: «En este pueblo, si bailas mal, te lleva» (3 M).
+PAUSA=.15;VOZ=.88;VELOZ=1.0;AIRE=.85;CLARA=1;TOMAS=6
+AGUDO={'N':3.5}
+DICE={}
+SID={'T':8,'M':8,'Z':7};VEL={'T':[1.14,1.08,1.2,1.03],'M':[.98,1.02,1.06,.94]};TONO={'M':94}
+L=[('N', 'En este pueblo, si bailas mal, te lleva el gigante.', 1, 0.1),
+('N', 'Y yo, bailo como un armario.', 1, 0.15),
+('N', 'Al panadero, se lo llevó por mover solo una ceja.', 1, 0.15),
+('N', 'Mi abuela bailó sentada. Se la llevó con silla y todo.', 1, 0.12),
+('N', 'Ayer sonó la música. Me escondí detrás de un árbol. Y el árbol, bailaba mejor que yo.', 1, 0.2),
+('N', 'Bajó la mano. Me cogió. Y me dijo:', 1, 0.05),
+('M', 'Baila.', 1, 0.2),
+('N', 'Bailé.', 1, 0.6),
+('N', 'El gigante se puso blanco. Luego verde. Y se tapó los ojos.', 1, 0.2),
+('N', 'Llamó a su madre. Y su madre, también se puso verde.', 1, 0.15),
+('N', 'Y me dejó otra vez en mi casa. Con dinero para clases.', 1, 0.2),
+('N', 'Ahora, cuando viene, me ponen a mí en la puerta del pueblo.', 1, 0.15),
+('N', 'Y ahora, somos el pueblo más seguro del mundo. Y el que peor baila.', 1, 0.15),
+('N', '¡Suscríbete, y no te muevas! Que está sonando.', 1, 0.35)]
+HUS={}
+AVISO=-1
+CALLA=[]
+SFX=[('foley-wood-touch', 0, None, 0.1, 0.7, 5, 0.22),
+('whoosh-fast-hard', 0, 'lleva', -0.15, 1),
+('boom-hit-medium', 0, 'lleva', 0, 0.9),
+('faller-1s-soft', 0, 'gigante', 0, 0.5),
+('pop', 1, 'armario', -0.4, 0.8),
+('foley-wood-touch', 1, 'armario', -0.3, 0.6, 3, 0.2),
+('pop', 2, 'ceja', -0.45, 0.9),
+('impact-heavy-hard', 2, 'ceja', 0.3, 1),
+('foley-wood-touch', 3, None, 0.1, 0.6, 6, 0.2),
+('impact-heavy-hard', 3, 'silla', -0.5, 0.9),
+('whoosh-fast-hard', 3, 'silla', -0.3, 0.8),
+('bass-rumble-short', 4, None, 0, 0.7),
+('whoosh-fast-medium', 4, 'me', -0.1, 0.7),
+('notification-success-ding-ding', 4, 'mejor', -0.7, 0.5),
+('foley-wood-touch', 4, 'mejor', -0.6, 0.5, 6, 0.2),
+('bass-rumble-short', 5, None, 0, 0.8),
+('impact-medium-hard', 5, 'cogió', -0.25, 1),
+('impact-heavy-hard', 6, None, 0.36, 0.5),
+('foley-wood-touch', 7, None, 0.15, 0.9, 3, 0.22),
+('pop', 8, 'blanco', -0.05, 0.9),
+('notification-failure-wobble', 8, 'verde', -0.1, 0.6),
+('impact-medium-firm', 8, 'tapó', -0.1, 0.9),
+('pop', 9, 'madre', 0, 0.6),
+('impact-medium-hard', 9, 'verde', -0.2, 0.9),
+('impact-medium-hard', 10, None, 0.4, 0.9),
+('pop', 10, 'dinero', -0.2, 0.8),
+('bass-rumble-short', 11, None, 0, 0.7),
+('whoosh-fast-hard', 11, 'ponen', -0.3, 0.8),
+('transform-grow', 12, None, 0, 0.5),
+('foley-wood-touch', 12, 'peor', -0.4, 0.7, 7, 0.13),
+('click-snap-firm', 13, None, 0.95, 0.8),
+('impact-medium-hard', 13, 'muevas', -0.45, 0.9),
+('boom-hit-medium', 13, 'sonando', -0.5, 1)]

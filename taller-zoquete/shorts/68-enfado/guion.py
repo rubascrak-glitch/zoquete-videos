@@ -1,0 +1,55 @@
+# Idea: «En este pueblo si te enfadas envejeces» (1,9 M).
+PAUSA=.15;VOZ=.88;VELOZ=1.0;AIRE=.85;CLARA=1;TOMAS=6
+AGUDO={'N':3.5}
+DICE={}
+SID={'T':8,'M':8,'Z':7};VEL={'T':[1.14,1.08,1.2,1.03],'M':[.98,1.02,1.06,.94]};TONO={'M':94}
+L=[('N', 'En este pueblo, cada vez que te enfadas, cumples un año.', 1, 0.1),
+('N', 'Yo tengo doce. Y no pienso enfadarme nunca.', 1, 0.12),
+('N', 'Se me ha caído el helado.', 1, 0.2),
+('N', 'Bueno. Trece.', 1, 0.12),
+('N', 'Mi hermana pequeña, tiene ochenta.', 1, 0.15),
+('N', 'Pisé una pieza de juguete. Veinte. Se acabó el papel. Treinta.', 1, 0.15),
+('N', 'El vecino aprendió a tocar la flauta. Cincuenta. Y luego, el tambor. Setenta.', 1, 0.15),
+('N', 'Y luego, llamé para dar de baja internet.', 1, 0.3),
+('N', 'Noventa y nueve.', 1, 0.25),
+('N', 'Me quedaba un solo enfado. Así que respiré. Sonreí. Y fui feliz.', 1, 0.2),
+('N', 'Se me cayó el pelo. Y no me enfadé. Se me cayó un diente. Y no me enfadé.', 1, 0.15),
+('T', '¡Oye, abuelo! ¡Que estás en medio!', 1, 0.35),
+('N', '¡Cien!', 1, 0.35),
+('N', 'Y al llegar a cien, vuelves a empezar.', 1, 0.2),
+('N', 'Ahora soy un bebé, y no llego al botón de suscribirse. ¿Le das tú?', 1, 0.15),
+('N', 'Y si no le das, no me voy a enfadar.', 1, 0.35),
+('N', 'Uno.', 1, 0.4)]
+HUS={}
+AVISO=-1
+CALLA=[]
+SFX=[('bass-rumble-short', 0, None, 0, 0.6),
+('impact-medium-hard', 0, 'cumples', -0.08, 0.9),
+('impact-medium-hard', 0, 'cumples', 0.34, 0.9),
+('impact-heavy-hard', 0, 'cumples', 0.76, 1),
+('pop', 1, None, 0, 0.5),
+('faller-1s-soft', 2, None, -0.1, 0.5),
+('impact-medium-firm', 2, None, 0.38, 1),
+('pop', 3, 'trece', -0.05, 1),
+('notification-failure-wobble', 4, 'ochenta', -0.1, 0.6),
+('impact-medium-hard', 5, 'pieza', -0.1, 1),
+('pop', 5, 'veinte', -0.05, 0.9),
+('pop', 5, 'treinta', -0.05, 0.9),
+('notification-success-ding-ding', 6, 'flauta', -0.2, 0.4),
+('pop', 6, 'cincuenta', -0.05, 0.9),
+('foley-wood-touch', 6, 'tambor', -0.3, 0.9, 14, 0.07),
+('pop', 6, 'setenta', -0.05, 0.9),
+('click-snap-firm', 7, None, 0.2, 0.6, 4, 0.3),
+('impact-heavy-hard', 8, None, -0.05, 1.1),
+('bass-sub-drop-short', 8, None, 0, 0.8),
+('swish-soft', 9, 'respiré', -0.2, 0.6),
+('notification-success-ding-ding', 9, 'feliz', -0.3, 0.4),
+('swish-soft', 10, None, 0.35, 0.6),
+('pop', 10, 'diente', -0.3, 0.8),
+('whoosh-fast-hard', 11, None, -0.05, 0.9),
+('impact-heavy-hard', 12, None, -0.05, 1.3),
+('bass-sub-drop-short', 12, None, 0, 1),
+('transform-grow', 13, None, 0.2, 0.7),
+('pop', 14, None, 0.1, 0.6, 4, 0.45),
+('click-snap-firm', 14, 'botón', 0.45, 0.8),
+('impact-heavy-hard', 16, None, -0.05, 1)]
