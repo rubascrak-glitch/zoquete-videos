@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/home/user/taller-tmp')
+from minigen import mini
+mini('61-carrera',61,r'''
+FL.zz=['',`<rect width="300" height="200" fill="#FF1F3D"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${[[INK,54],['#fff',32]].map(([c,w])=>`<path d="M112 72Q112 30 150 30 190 30 190 66 190 92 150 106V120M150 164v1" stroke="${c}" stroke-width="${w}"/>`).join('')}</g>`];
+pl(0,()=>({cam:[.1,.8,39.4],ve:[.05,1.2,30],fov:58,cosas:PIS,fondo:PIS,actores:[{id:'mx',svg:corre('mx',{piel:'cerezo',mouth:'laugh',lid:.25,run:1.2,armR:[70,-130],manoR:band('mx',.95,-14)}),x:-2.35,y:1.35,z:30,s:1.1,rz:.1},{id:'es',svg:corre('es',{piel:'verde',mouth:'laugh',lid:.25,run:2.4,armL:[-70,-130],armR:[70,110],manoR:'',manoL:band('es',.95,-14)}),x:2.5,y:1.35,z:30,s:1.1,rz:-.08},{id:'bz',svg:G('translate(-120 190) rotate(9) scale(1.0)',band('zz',.95,0)),x:.92,y:1.42,z:34.35,s:1.04,suelo:-9,sombra:0},{id:'yo',svg:corre('mx',{piel:'pino',mouth:'o',lid:0,browL:-24,browR:-24,py:-.15,armL:[-130,-110],armR:[80,-150],manoR:'',run:.9,sweat:.5}),x:-.12,y:.16,z:34.4,s:1.12,rz:.06}],gente:[]}));''')

@@ -48,3 +48,11 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - DATO CLAVE (29 de diciembre): el Día 1 dio 1.212 suscriptores con 11.720 visitas (10 de cada 100) y se ve un 75,6 %; el Día 2, 34 con 3.214 (1 de cada 100) y un 68,3 %. El Día 1 promete en el título y en la primera frase que CADA SUSCRIPTOR ES UN VECINO; los siguientes no. El Día 9 debe volver a esa promesa: título con «suscriptor» y «vecino», primera frase igual de directa y ver cómo aparece un vecino nuevo por cada suscriptor. Faltan datos de los Días 3 a 6.
 - VÍDEO DEL BAÑO (`40-dia9`, 30 de diciembre, posición 39): calcado al Día 1 plano a plano, pero al revés: allí eran tan POCOS que…, aquí son TANTOS que… Sin número de Día: el usuario lo sube a mano. El próximo Día con número sigue siendo el 9. Vecinos ya usados: Rafael, Pancho, Mimi, Leo, Juanito, Alex, Amaro, Cristian, Salomé, Stevan, Samuel y Marta. Chistes usados: torre de dormidos y estornudo, buenos días a todos hasta la noche, cola de tres vueltas, empujar el baño a otro pueblo, «ojalá sea otro baño» y «¿queda papel?». Quien está en el baño es lo que vive debajo de la fuente (ojos verdes): al abrir la tapa, no hay nadie.
 - Comparar sus suscriptores por cada 100 visitas con los del Día 1 (unos 10): si se acerca, la fórmula es la promesa «cada suscriptor es un vecino» en título y primera frase.
+
+## Retención: lo que dicen los datos reales (30 dic)
+- Casi todas las visitas vienen del feed de Shorts: si el arranque no engancha, YouTube deja de enseñarlo.
+- Fuga 1: segundos 4 a 8, cuando se presenta a vecinos por su nombre (Día 1: -21 puntos; Día 2: -31).
+- Fuga 2: el «suscríbete y comenta» largo (-14 a -17 puntos cada vez).
+- Lo que aguanta: el peligro (tapa, mano) y una historia con principio y final (La Haces Tú: 64 % cerca del final; Día 1: 39 %).
+- Reglas: peligro antes del segundo 4; nada de listas de nombres; «suscríbete» de 2 s como mucho, en plena tensión y con el mejor chiste DESPUÉS; plano nuevo cada 1,5 s o menos; el final enlaza con el principio.
+- Virales 61 a 70 (posiciones 40 en adelante) hechos con estas reglas.
