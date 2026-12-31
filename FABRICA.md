@@ -65,3 +65,8 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - **Día 1: 76 %, y 10,5 suscriptores por cada 100 visitas.** Día 4: 2,6. Día 2: 1. Día 3: 0,4.
 - Regla: arrancar y acabar como el Día 3, prometer como el Día 1 («cada suscriptor es un vecino») y nunca leer listas de nombres.
 - Peticiones nuevas: salchicha con patas, porrista con bigote y sombrero, vecina de la chancla voladora, Nils (monstruo morado), Elliot pasa a pizza, Enzo con corona, Abril con vestido rosa, Agustina rosa de pelo largo, Zoe con moño, Sopitas 2 (amarillo, orejas de gato, pescado), gamer, pizza con matcha, Misty (gata), unicornio, Tacorín (reparte tacos), Riki (boina de artista), Nacho (repetir cómo lo quería).
+
+## Suscriptores por vídeo (31 de diciembre, 10:20)
+- Dato clave: el Día 1 trajo 1.425 suscriptores con 13.569 visitas (10,5 de cada 100): el 80 % de los 1.775 que se atribuyen a vídeos. Con «Cada suscriptor es un ladrillo» (132), los dos «cada suscriptor es…» suman el 88 %.
+- Día 2: 46. Día 3: 27, aunque se ve un 107 %. Día 4: 95 (61 % de media). Curiosidades y «En Mi Pueblo»: de 0 a 8 cada uno. Faltan los datos del vídeo del baño y de los Días 5 a 8.
+- Enviados a YouTube el 31 de diciembre: coche Z0qRJIQ7RNU, boxeo 7s1nqkVFzTU, programa gipUW0O543A, con sus portadas; también puestas las de carrera, nube y enfado.
