@@ -1,0 +1,57 @@
+# Idea de referencia: si dices «al rato» te sale un clon (reel DgW).
+PAUSA=.15;VOZ=.9;VELOZ=0.97;AIRE=.85;CLARA=1;TOMAS=6
+AGUDO={'N':3.5}
+DICE={}
+SID={'T':8,'M':8,'Z':7};VEL={'T':[1.14,1.08,1.2,1.03],'M':[.98,1.02,1.06,.94]};TONO={'M':94}
+L=[('N', 'En este pueblo, si dices luego lo hago, te sale un clon.', 1, 0.16),
+('N', 'Y el clon, sí que lo hace.', 1, 0.16),
+('N', 'Mi madre me dijo: friega los platos. Y yo dije: luego. ¡Pum!', 1, 0.55),
+('N', 'Mi primo lo dice para todo. Ya tiene cuarenta.', 1, 0.16),
+('N', 'Uno estudia. Otro se ducha. Y otro, corta las uñas. De los cuarenta.', 1, 0.2),
+('N', 'El alcalde dijo: luego arreglo la carretera. Ahora hay dos alcaldes. Y la misma carretera.', 1, 0.4),
+('N', 'Le pregunté a mi abuela, cómo se distingue a un clon.', 1, 0.16),
+('M', 'Muy fácil. El clon, lo hace todo a la primera.', 1, 0.16),
+('N', 'Esta mañana, hice la cama a la primera. Y fregué, a la primera.', 1, 0.3),
+('N', 'Abuela. ¿Yo quién soy?', 1, 0.6),
+('N', 'Y desde el sofá, alguien dijo:', 1, 0.1),
+('Z', 'Luego te lo explico.', 1, 0.15),
+('N', '¡Pum!', 1, 0.45),
+('N', 'Suscríbete ahora. Que si dices luego, ya sabes.', 1, 0.16)]
+HUS={}
+AVISO=-1
+CALLA=[]
+SFX=[('swish-soft', 0, None, 0.02, 0.6),
+('appear-poof', 0, 'clon', -0.22, 1),
+('pop-large-in', 0, 'clon', -0.1, 0.8),
+('whoosh-fast-medium', 1, None, -0.05, 0.7),
+('foley-fabric-slide', 1, None, 0.2, 0.8, 4, 0.17),
+('foley-glass-touch', 2, 'platos', -0.1, 0.8, 3, 0.1),
+('appear-poof', 2, 'pum', -0.06, 1.1),
+('cinematic-drum-big', 2, 'pum', -0.04, 0.5),
+('props-splash', 2, 'pum', 0.18, 0.5),
+('appear-poof', 3, None, 0.15, 0.6, 5, 0.28),
+('data-countup-short', 3, None, 0.2, 0.5),
+('impact-medium-firm', 3, 'cuarenta', -0.1, 0.8),
+('foley-paper-slide', 4, None, 0.05, 0.8),
+('props-splash', 4, 'ducha', -0.5, 0.7),
+('props-scissors', 4, 'corta', -0.2, 0.9, 3, 0.33),
+('notification-failure-deflate', 4, 'cuarenta', 0.1, 0.6),
+('swish-soft', 5, None, 0, 0.6),
+('appear-poof', 5, 'dos', -0.1, 1.1),
+('faller-1s-strong', 5, 'misma', 0.4, 0.7),
+('impact-heavy-hard', 5, 'misma', 0.95, 0.9),
+('foley-wood-slide', 6, None, 0.1, 0.5, 3, 0.9),
+('sting-minimal-short', 7, 'primera', -0.4, 0.5),
+('mechanical-shutter-light', 8, 'cama', -0.1, 0.9),
+('mechanical-shutter-light', 8, 'fregué', -0.1, 0.9),
+('bass-rumble-medium', 8, 'fregué', 0.2, 0.6),
+('bass-sub-drop-long', 9, None, 0.35, 0.8),
+('digital-glitch-subtle', 9, 'quién', -0.05, 0.5),
+('whoosh-slow-hard', 10, None, 0.05, 0.8),
+('foley-paper-touch', 10, 'alguien', 0.1, 0.6, 3, 0.2),
+('appear-poof', 12, None, -0.04, 1.1),
+('cinematic-drum-big', 12, None, -0.02, 0.5),
+('click-snap-firm', 13, 'suscríbete', 0.97, 0.8),
+('notification-success-ding-ding', 13, 'suscríbete', 1.03, 0.4),
+('appear-poof', 13, 'luego', -0.1, 0.9, 5, 0.13),
+('pop', 13, 'luego', 0, 0.6, 8, 0.09)]
