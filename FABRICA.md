@@ -70,3 +70,4 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Dato clave: el Día 1 trajo 1.425 suscriptores con 13.569 visitas (10,5 de cada 100): el 80 % de los 1.775 que se atribuyen a vídeos. Con «Cada suscriptor es un ladrillo» (132), los dos «cada suscriptor es…» suman el 88 %.
 - Día 2: 46. Día 3: 27, aunque se ve un 107 %. Día 4: 95 (61 % de media). Curiosidades y «En Mi Pueblo»: de 0 a 8 cada uno. Faltan los datos del vídeo del baño y de los Días 5 a 8.
 - Enviados a YouTube el 31 de diciembre: coche Z0qRJIQ7RNU, boxeo 7s1nqkVFzTU, programa gipUW0O543A, con sus portadas; también puestas las de carrera, nube y enfado.
+- Portadas de Shorts: en la pestaña Shorts, la imagen «sardefault» es la portada propia y «oar2» es un fotograma automático. Las puestas por Windsor sí salen. El 31 de diciembre faltaban las de los Días 5 y 7.
