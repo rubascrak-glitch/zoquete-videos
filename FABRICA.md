@@ -71,3 +71,11 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Día 2: 46. Día 3: 27, aunque se ve un 107 %. Día 4: 95 (61 % de media). Curiosidades y «En Mi Pueblo»: de 0 a 8 cada uno. Faltan los datos del vídeo del baño y de los Días 5 a 8.
 - Enviados a YouTube el 31 de diciembre: coche Z0qRJIQ7RNU, boxeo 7s1nqkVFzTU, programa gipUW0O543A, con sus portadas; también puestas las de carrera, nube y enfado.
 - Portadas de Shorts: en la pestaña Shorts, la imagen «sardefault» es la portada propia y «oar2» es un fotograma automático. Las puestas por Windsor sí salen. El 31 de diciembre faltaban las de los Días 5 y 7.
+
+## Revisión del 31 de diciembre por la noche
+- 2.370 suscriptores. Carrera: 1.400 visitas en 8 horas; nube: 1.100 en 3 horas.
+- **El vídeo del baño NO repite al Día 1:** con la misma promesa («cada suscriptor es un vecino») lleva 7.100 visitas, pero 2,1 suscriptores por cada 100 (el Día 1, 10,5) y se ve un 55,6 % (el Día 1, 76 %). Dura 46 s; el Día 1, 29 s. La frase trae visitas; por sí sola no trae suscriptores.
+- Suscriptores por cada 100 visitas y retención: Día 2, 1,0 y 70 %; Día 3, 0,4 y 106 %; Día 4, 3,5 y 63 %; Día 5, 1,7 y 74 %; Día 6, 1,5 y 52 %. El Día 4 es el segundo mejor: enseña una casa VACÍA que puede ser la tuya.
+- Hipótesis para el próximo: menos de 30 s y un hueco vacío que ocupa quien se suscribe (Día 1 y Día 4 juntos). Una sola acción pedida.
+- **Carrera, países por personas distintas (hasta las 22:15): Perú 6, Argentina 4, Colombia 4, Venezuela 3, Ecuador 3, Chile 2, México 2, Honduras 2, República Dominicana 2, España 1, Puerto Rico 1, Bolivia 1.** 31 personas de 12 países con unas 1.400 visitas: el que más comentarios da para lo que se ha visto. Buena base para una segunda parte con el marcador real.
+- Peticiones nuevas: abuelo gruñón, lobo gris (Mateo), tele, Mr. K (sombrero de copa y bigote), rollo de papel usado, capitán «XD» con 50 soldados de rojo, poni, Pilu, morado con superpoderes, patata en la cabeza, tiara de flores (Valeria), Carmen, Nico, Aaron (hus), regalo, pizzero, alien Venezolo, marciano con gafas, guerrero (Nacho, lo repite mucho), corona (muchos), Misty (la repite mucho). Pedir personajes o famosos con derechos (CR7, Messi, Freddy, Stitch, Spiderman): no.
