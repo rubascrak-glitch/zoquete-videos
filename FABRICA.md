@@ -79,3 +79,7 @@ No repetir nombres ni chistes de los días anteriores. Los nombres, solo de pila
 - Hipótesis para el próximo: menos de 30 s y un hueco vacío que ocupa quien se suscribe (Día 1 y Día 4 juntos). Una sola acción pedida.
 - **Carrera, países por personas distintas (hasta las 22:15): Perú 6, Argentina 4, Colombia 4, Venezuela 3, Ecuador 3, Chile 2, México 2, Honduras 2, República Dominicana 2, España 1, Puerto Rico 1, Bolivia 1.** 31 personas de 12 países con unas 1.400 visitas: el que más comentarios da para lo que se ha visto. Buena base para una segunda parte con el marcador real.
 - Peticiones nuevas: abuelo gruñón, lobo gris (Mateo), tele, Mr. K (sombrero de copa y bigote), rollo de papel usado, capitán «XD» con 50 soldados de rojo, poni, Pilu, morado con superpoderes, patata en la cabeza, tiara de flores (Valeria), Carmen, Nico, Aaron (hus), regalo, pizzero, alien Venezolo, marciano con gafas, guerrero (Nacho, lo repite mucho), corona (muchos), Misty (la repite mucho). Pedir personajes o famosos con derechos (CR7, Messi, Freddy, Stitch, Spiderman): no.
+
+## 1 de enero de 2027, 11:37
+- **LA NUBE («En Mi Pueblo Si Haces LLORAR A Alguien, Te Lleva La NUBE») pasó de 1.100 a 11.000 visitas en una noche** (publicada el 31 a las 19:00). Es el tercer Short que pasa de 10.000. Mirar su retención y sus suscriptores en cuanto lleguen y pensar una segunda parte. La carrera: 1.900. Canal: 2.430 suscriptores.
+- En YouTube desde hoy: escalera C6h0NZAa7pY, piedra UOBCAPnTgS8, gato 4O4Vx3u3XYo, con portada. También las portadas de clones, Día 5 y Día 7.
